@@ -32,6 +32,6 @@ The skills name folders under `~/Development/worktrees/<Project>/` for the workt
 
 The skills are drawn from Lucidex Group's development standards, and each says in its last line when. The guide to the method, with every figure, is the site in the same repository.
 
-## Licence
+## License
 
 Copyright (c) 2026 Lucidex Group. The skills are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): use, adapt and share them, with credit to Lucidex Group. The full text is at <https://creativecommons.org/licenses/by/4.0/legalcode>.

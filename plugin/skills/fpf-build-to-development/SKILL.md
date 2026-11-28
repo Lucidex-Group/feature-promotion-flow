@@ -9,7 +9,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 
 ## The fast standard
 
-- Work the user has said to work is built, code reviewed and merged into `development` without waiting for a plan to be approved. A standing instruction ("work the backlog") is enough. The exception is work where a wrong call would be costly after it is merged: new behaviour nobody has asked for, a change to a format or a schema that other features depend on, anything that cannot be undone, and anything that contradicts a recorded decision. That waits for a plan the user approves.
+- Work the user has said to work is built, code reviewed and merged into `development` without waiting for a plan to be approved. A standing instruction ("work the backlog") is enough. The exception is work where a wrong call would be costly after it is merged: new behavior nobody has asked for, a change to a format or a schema that other features depend on, anything that cannot be undone, and anything that contradicts a recorded decision. That waits for a plan the user approves.
 - Several agents may work at once, each on its own piece of work, its own branch and its own folder.
 - A lower standard means the features on `development` have not been run together: nothing is run there, and the release is proved on `stage`. It does not mean placeholders, stubs or unfinished work.
 - Say what the work is: built and on `development`. Do not call it verified.
@@ -75,4 +75,4 @@ A feature is eligible only when all of these hold. Say what a feature lacks; nev
 
 A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
 
-Drawn from Lucidex Group's development standards, as they stood on November 24, 2026.
+Drawn from Lucidex Group's development standards, as they stood on November 28, 2026.
