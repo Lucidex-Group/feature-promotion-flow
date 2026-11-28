@@ -35,6 +35,6 @@ This project is run by the method it describes. `main` is what is released, and 
 python3 tools/test.py
 ```
 
-## Licence
+## License
 
 Copyright (c) 2026 Lucidex Group. The guide and the skills are under CC BY 4.0, and the code is under the MIT License. See [LICENSE.md](LICENSE.md).

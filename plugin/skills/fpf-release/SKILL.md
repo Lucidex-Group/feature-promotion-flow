@@ -23,7 +23,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
    - it meets every line of "Eligible for `stage`" in the `fpf-build-to-development` skill;
    - it stands alone: for each other unreleased feature, `git rev-list $(git merge-base --all origin/feature/<a> origin/feature/<b>) --not origin/main` prints nothing, which says the two share no commit that is not already on `main`. A commit printed means one was cut from, or merged with, the other. Looking for merge commits alone does not show this: a feature cut from another holds its commits with no merge. Members of a coordination stay on their own branches and pass.
 
-   Tell the maintainer either that every feature on the list has all of it, or which feature lacks what, and how much churn each feature's code review caused. A feature below the bar goes in only on the maintainer's word, given with what the feature lacked in front of the maintainer; QA reports what it lacked as not verified.
+   Tell the maintainer either that every feature on the list has all of it, or which feature lacks what, naming each feature by what it does and not by its id or branch alone, and how much churn each feature's code review caused. A feature below the bar goes in only on the maintainer's word, given with what the feature lacked in front of the maintainer; QA reports what it lacked as not verified.
 6. **Build `stage` from the list,** once every feature on it meets the bar, or is on it by the maintainer's word with what it lacks in front of the maintainer, and the maintainer has confirmed the list. Say what the maintainer's confirmation covers: the pull requests into `stage`, and every reset and rebuild of `stage` until it can be merged. Promotion is a separate word.
    - If `stage` holds anything `main` does not (`git fetch origin`, then `git rev-list --count origin/main..origin/stage` is not 0), reset it: `git push --force-with-lease origin origin/main:stage`.
    - Merge the features one by one, in the order they first went into `development`, each by its own pull request:
@@ -60,9 +60,20 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
     ```
     The first tag is the version, the number of the pull request that promoted `stage`, and the date, such as `v0.6.0-pr142-2026-11-21`. The second is the bare version, for tools.
 
-    Then `development`, which the maintainer's word to promote covers. Usually it is rebuilt. Note first which unreleased features are on it (`git log --merges --first-parent --format=%s origin/main..origin/development` lists the merges it holds that `main` does not); reset it; and merge each of those features again from its own branch by pull request, as in step 4 of the `fpf-build-to-development` skill, without testing or reviewing them again. Tell everyone, so that anyone with a copy takes it from GitHub again:
+    Then `development`, which the maintainer's word to promote covers. Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
     ```
     git fetch origin
+    dev=$(git rev-list --first-parent origin/development)
+    git log --merges --first-parent --format=%H origin/main..origin/development \
+      | while read m; do
+          c=$m
+          while git rev-parse -q --verify "$c^2^2" >/dev/null && echo "$dev" | grep -qx "$(git rev-parse "$c^2^1")"; do c="$c^2"; done
+          git merge-base --is-ancestor "$c^2" origin/main || git log -1 --format=%s "$c"
+        done | sed -n -e "s/^Merge branch '\(.*\)' into development$/\1/p" \
+                 -e "s/^Merge branch '\(.*\)' into merge\/.*$/\1/p" | sort -u
+    ```
+    It prints each feature still to be released. It reads the commits each merge brought in, not the branches' names, so a released feature is not listed even where its branch has since been deleted; and where a feature came in through a `merge/…` branch, which was cut from `development` itself, it follows that branch to the feature's own merge and prints the feature. Then reset `development`, and merge each of those features again from its own branch by pull request, as in step 4 of the `fpf-build-to-development` skill, without testing or reviewing them again. Where the list is empty, the reset is the whole of it. Tell everyone, so that anyone with a copy takes it from GitHub again:
+    ```
     git push --force-with-lease origin origin/main:development
     ```
     Where the project keeps `development` running across releases, merge `main` into it by pull request instead:
@@ -99,4 +110,4 @@ Do this:
 Fix nothing, commit nothing and push nothing. Do not write in any message file the project's agents share. Report to the agent that started you: the commit checked, the result for each scenario, what you checked by hand, and what you could not do.
 ```
 
-Drawn from Lucidex Group's development standards, as they stood on November 24, 2026.
+Drawn from Lucidex Group's development standards, as they stood on November 28, 2026.

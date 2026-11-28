@@ -1,6 +1,6 @@
 """Feature Promotion Flow on its own: the words, figures and tables for a project that does not use Docket.
 
-Written from Lucidex Group's development standards as they stood on November 24, 2026.
+Written from Lucidex Group's development standards as they stood on November 28, 2026.
 It follows the guide kept with Docket section by section, so the two can be read side by side.
 """
 import drawing
@@ -95,7 +95,7 @@ def dot_tip(cls, bid, kind):
     return f'A commit on {bid}. Commit as often as needed.', None
 
 
-READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behaviour. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
+READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
 SUITE_SAY = 'The suite\'s run: the project\'s whole suite is run on stage, once, by the agent assembling the release. It is mechanical, and each command and its result is noted. It is run again only if stage changes.'
 SUITE_TIP = 'The suite\'s run: the project\'s whole suite, run once on the named commit of stage, taken from GitHub without a local branch. Each command and its result is noted.'
 QA_SAY = 'QA: a fresh agent that has built nothing in the project reads each scenario the release names against the tests that name it, checks by hand what they do not check, and gives a result for each. It starts from the suite\'s results and does not run the suite. It reports to the agent that started it, and fixes nothing and pushes nothing.'
@@ -436,7 +436,7 @@ CHECKS = [
     ('main', 'Plan review', 'A reading of the plan against the code.', 'A second agent', 'when', 'When a plan needs further input or a second opinion'),
     ('feat', 'Test', 'The feature\'s own tests, those that name its scenarios, run on its committed code in the feature\'s own folder, after it has pulled main.', 'The agent that built it', 'always', 'Before its code review, and whenever its code changes. A pull does not start it'),
     ('feat', 'Code review', 'A reading of the feature\'s own code and tests, on the feature\'s own branch. The builder checks each finding against the source, classifies it, and deals with it by its kind. A rework is code reviewed again only when it fixed a defect or a risk, and that code review reads the fix. Nothing is code reviewed on stage.', 'An agent that did not write it', 'always', 'Before the first merge into development, and for every hotfix'),
-    ('stage', 'The suite\'s run', 'The project\'s whole suite, run once on the named commit of stage, with each command and its result noted, and reported with its regression count. It is mechanical: no judgement is used. It is the one run of the whole suite.', 'The agent assembling the release', 'always', 'Once the release list is merged into stage, and again only when stage changes'),
+    ('stage', 'The suite\'s run', 'The project\'s whole suite, run once on the named commit of stage, with each command and its result noted, and reported with its regression count. It is mechanical: no judgment is used. It is the one run of the whole suite.', 'The agent assembling the release', 'always', 'Once the release list is merged into stage, and again only when stage changes'),
     ('stage', 'QA', 'The independent check of stage. Each scenario the release names is read against the tests that name it, and what the tests do not check is checked by hand. It gives a result for each: verified by a test, partly verified, no test found, checked by hand, or failed, saying what failed and what kind of fault it is. It also confirms the list of what each feature has and lacks. It does not run the suite. Its brief is fixed text, sent as written with its blanks filled in.', 'A fresh agent that has built nothing in the project', 'always', 'After the suite has passed on stage'),
     ('main', 'Acceptance', 'The maintainer\'s word to promote stage to main, given with QA\'s report in front of them.', 'The maintainer', 'always', 'After QA'),
 ]
@@ -573,8 +573,9 @@ def see():
 
 
 def rebuild():
-    return ('<p class="note">On the maintainer\'s word to promote, once <code>stage</code> is promoted and tagged. First list the unreleased features <code>development</code> holds, the merges it has that <code>main</code> does not:</p>'
-            '<pre class="cmd">git fetch origin\ngit log --merges --first-parent --format=%s origin/main..origin/development</pre>'
+    return ('<p class="note">On the maintainer\'s word to promote, once <code>stage</code> is promoted and tagged. First list the unreleased features <code>development</code> holds: the branches merged into it that <code>main</code> does not hold. Reading the merges on <code>development</code> alone is not enough, since a released feature reached <code>main</code> through <code>stage</code>, and its merge into <code>development</code> is never in <code>main</code>\'s history:</p>'
+            '<pre class="cmd">git fetch origin\ndev=$(git rev-list --first-parent origin/development)\ngit log --merges --first-parent --format=%H origin/main..origin/development \\\n  | while read m; do\n      c=$m\n      while git rev-parse -q --verify "$c^2^2" &gt;/dev/null &amp;&amp; echo "$dev" | grep -qx "$(git rev-parse "$c^2^1")"; do c="$c^2"; done\n      git merge-base --is-ancestor "$c^2" origin/main || git log -1 --format=%s "$c"\n    done | sed -n -e "s/^Merge branch \'\\(.*\\)\' into development$/\\1/p" \\\n             -e "s/^Merge branch \'\\(.*\\)\' into merge\\/.*$/\\1/p" | sort -u</pre>'
+            '<p class="note">It prints each feature still to be released. It reads the commits each merge brought in, not the branches\' names, so a released feature is not listed even where its branch has since been deleted; and where a feature came in through a <code>merge/…</code> branch, which was cut from <code>development</code> itself, it follows that branch to the feature\'s own merge and prints the feature.</p>'
             '<p class="note">Reset it to <code>main</code>:</p>'
             '<pre class="cmd">git push --force-with-lease origin origin/main:development</pre>'
             '<p class="note">Merge each of those features again, from its own branch by pull request, as any feature is merged into <code>development</code>, without testing or code reviewing it again. Tell everyone, so that anyone with a copy takes it from GitHub again. Where nothing unreleased was on it, the reset is the whole of it.</p>'
@@ -603,7 +604,7 @@ def history():
 RULES = [
     ('Cut work from development or stage, or pull from either.', 'Work starts only from main, a hotfix included. A feature takes what is released by pulling main: before it is first tested, and as it is merged into development.'),
     ('Commit on development or stage, or merge into either on your own machine.', 'Both change only by a pull request on GitHub, merged as a real merge.'),
-    ('Cut a branch for work that is not ready.', 'What is to be built is written down first, with a story and scenarios where it is new behaviour. A fix names the scenario it restores, or adds one for the fault. A standing instruction to keep working does not change this.'),
+    ('Cut a branch for work that is not ready.', 'What is to be built is written down first, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault. A standing instruction to keep working does not change this.'),
     ('Change anything in a merge beyond its conflict.', 'A merge resolves its conflict and nothing else. Any other change features need in order to work together is written on a feature\'s own branch, and the feature is merged again. Where the change is only right with the other features present, they are tied in a coordination.'),
     ('Merge a feature into development before its code review.', 'It is code reviewed on its own branch, and the findings answered, first, so that it is merged once.'),
     ('Commit work on a coordination branch, or merge it anywhere.', 'The work is done on the member\'s own branch, and the member is merged into the coordination branch again. The members go onward one by one.'),
@@ -621,7 +622,7 @@ def rules():
 
 
 STEPS = [
-    ('main', 'Readied', 'What is to be built is placed under its use case and written down, with a story and scenarios where it is new behaviour. A fix names the scenario it restores, or adds one for the fault.', ''),
+    ('main', 'Readied', 'What is to be built is placed under its use case and written down, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault.', ''),
     ('feat', 'Cut and built', 'A branch is cut from main as it is on GitHub and named for its work, one piece of work to a branch, in a folder of its own. Commits as often as needed.', ''),
     ('feat', 'Tested and code reviewed', 'It pulls main, and its own tests, those that name its scenarios, pass in its own folder. Then its code is reviewed on its own branch by an agent that did not write it, and each finding is answered.', ''),
     ('dev', 'Merged into development', 'It pulls main, and a pull request into development is merged without asking. Nothing is run there. Being here does not mean it will be released.', ''),
@@ -714,7 +715,7 @@ def limits():
 
 ADDUP = [
     ('Reliable release dates', 'The maintainer may change the release list at any time, so the date does not wait on one unfinished feature: it comes off the list. stage is rebuilt and not patched, so a late failure removes one feature, not the release. The date is the promise; the contents are whatever is ready by then.'),
-    ('Fewer regressions', 'Scenarios are written before the branch exists, so behaviour is pinned down first. The whole suite runs on the exact combination that ships, so every released scenario is tested again at every release. And after a hotfix main is merged into development, so the next release cannot quietly lose the fix.'),
+    ('Fewer regressions', 'Scenarios are written before the branch exists, so behavior is pinned down first. The whole suite runs on the exact combination that ships, so every released scenario is tested again at every release. And after a hotfix main is merged into development, so the next release cannot quietly lose the fix.'),
     ('Checking by someone who did not build', 'A feature\'s code is reviewed by an agent that did not write it, and stage is checked by a fresh agent that has built nothing in the project. The agent that starts QA does not write its brief.'),
     ('A history that answers questions', 'Every merge is a real merge that names both branches and its pull request. Which of development, stage and main hold a piece of work is read from the history, not set by hand.'),
 ]
@@ -812,7 +813,7 @@ SETUP = [
      'git config worktree.useRelativePaths true'),
 ]
 KEPT = [
-    ('Before a branch exists', 'What is to be built, with a story and scenarios where it is new behaviour. A fix names the scenario it restores, or adds one for the fault.'),
+    ('Before a branch exists', 'What is to be built, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault.'),
     ('At the feature', 'The test run and the commit it was run on. The code review: the decision, and each finding with its kind and how it ended, and how much rework it caused.'),
     ('The release list', 'The features the release is to hold, as the maintainer named them, kept where the maintainer and the agents read the same list.'),
     ('At stage', 'The suite\'s run: the commit, each command with its result, and the regression count. QA\'s report: the result for each scenario, what was checked by hand, and what could not be done.'),
@@ -843,7 +844,7 @@ def first():
 
 SOURCES = [
     ('The method', [
-        ('The development standards this guide is drawn from', '', 'The rules and the steps, as they stood on November 24, 2026. They are Lucidex Group\'s own and are not published; every rule and figure here is drawn from them.', 'source'),
+        ('The development standards this guide is drawn from', '', 'The rules and the steps, as they stood on November 28, 2026. They are Lucidex Group\'s own and are not published; every rule and figure here is drawn from them.', 'source'),
         ("gitworkflows, in Git's manual", 'https://git-scm.com/docs/gitworkflows', "The Git project's own method, and the parent of this one: topic branches that graduate through integration branches, throw-away integration, tagged releases.", 'named in the standards; read at its source'),
         ('gitworkflow, explained for other teams', 'https://github.com/rocketraman/gitworkflow', 'The same method set out for teams outside the Git project.', 'named in the standards; not opened in this check'),
         ('Branch Per Feature, Adam Dymitruk, 2012', 'https://dymitruk.com/blog/2012/02/05/branch-per-feature/', 'The closest published method: every feature starts from the same commit, and a release is assembled from the features that are ready.', 'named in the standards; not opened in this check'),
@@ -932,7 +933,7 @@ def doc():
          rebuild()),
         (4, 'loop', 'The whole cycle, as a loop',
          'The same release, drawn as rings. Time runs clockwise from the top, and one turn is one release. Where the linear picture ends, this one begins again.',
-         '<div class="loopwrap">' + fig(loop(), 'The rings are the branches, with <code>main</code> at the centre. A feature that is released ends when it reaches <code>stage</code>. A feature that waits goes all the way round, and an ordinary release breaks no ring.') + '</div>'),
+         '<div class="loopwrap">' + fig(loop(), 'The rings are the branches, with <code>main</code> at the center. A feature that is released ends when it reaches <code>stage</code>. A feature that waits goes all the way round, and an ordinary release breaks no ring.') + '</div>'),
         (4, 'testing', 'The testing process',
          'What is tested, where, and what starts it, as twelve steps. A step is taken when what starts it has happened, and not otherwise: nothing is run again on code that has not changed.',
          testing()),
@@ -990,5 +991,5 @@ def doc():
         'sections': S,
         'sources': sources(),
         'sources_desc': 'Where the method comes from, and where each claim about other teams comes from, with how far each was checked.',
-        'footer': 'Drawn from Lucidex Group\'s development standards, November 24, 2026. Branch names are the standard ones.',
+        'footer': 'Drawn from Lucidex Group\'s development standards, November 28, 2026. Branch names are the standard ones.',
     }

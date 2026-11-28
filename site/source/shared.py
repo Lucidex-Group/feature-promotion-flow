@@ -206,7 +206,7 @@ def mergeonly():
 
 
 WHO3 = [
-    ('The maintainer', 'Decides what is released: names the release list, answers code review findings, gives the word to promote, and authorises resets, tags and repository settings.'),
+    ('The maintainer', 'Decides what is released: names the release list, answers code review findings, gives the word to promote, and authorizes resets, tags and repository settings.'),
     ('The product owner', 'Decides what is built: orders the backlog, agrees stories and scenarios, and accepts decisions about how the product behaves.'),
     ('The user', 'The person directing the work in the conversation: the one an agent asks, whose word governs, and under whose name commits are made.'),
 ]
