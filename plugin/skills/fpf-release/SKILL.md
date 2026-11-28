@@ -69,7 +69,8 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
           c=$m
           while git rev-parse -q --verify "$c^2^2" >/dev/null && echo "$dev" | grep -qx "$(git rev-parse "$c^2^1")"; do c="$c^2"; done
           git merge-base --is-ancestor "$c^2" origin/main || git log -1 --format=%s "$c"
-        done | sed -n "s/^Merge branch '\(.*\)' into development$/\1/p" | sort -u
+        done | sed -n -e "s/^Merge branch '\(.*\)' into development$/\1/p" \
+                 -e "s/^Merge branch '\(.*\)' into merge\/.*$/\1/p" | sort -u
     ```
     It prints each feature still to be released. It reads the commits each merge brought in, not the branches' names, so a branch since deleted is still read; and where a feature came in through a `merge/…` branch, which was cut from `development` itself, it follows that branch to the feature's own merge and prints the feature. Then reset `development`, and merge each of those features again from its own branch by pull request, as in step 4 of the `fpf-build-to-development` skill, without testing or reviewing them again. Where the list is empty, the reset is the whole of it. Tell everyone, so that anyone with a copy takes it from GitHub again:
     ```
