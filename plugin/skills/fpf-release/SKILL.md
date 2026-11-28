@@ -72,7 +72,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
         done | sed -n -e "s/^Merge branch '\(.*\)' into development$/\1/p" \
                  -e "s/^Merge branch '\(.*\)' into merge\/.*$/\1/p" | sort -u
     ```
-    It prints each feature still to be released. It reads the commits each merge brought in, not the branches' names, so a branch since deleted is still read; and where a feature came in through a `merge/…` branch, which was cut from `development` itself, it follows that branch to the feature's own merge and prints the feature. Then reset `development`, and merge each of those features again from its own branch by pull request, as in step 4 of the `fpf-build-to-development` skill, without testing or reviewing them again. Where the list is empty, the reset is the whole of it. Tell everyone, so that anyone with a copy takes it from GitHub again:
+    It prints each feature still to be released. It reads the commits each merge brought in, not the branches' names, so a released feature is not listed even where its branch has since been deleted; and where a feature came in through a `merge/…` branch, which was cut from `development` itself, it follows that branch to the feature's own merge and prints the feature. Then reset `development`, and merge each of those features again from its own branch by pull request, as in step 4 of the `fpf-build-to-development` skill, without testing or reviewing them again. Where the list is empty, the reset is the whole of it. Tell everyone, so that anyone with a copy takes it from GitHub again:
     ```
     git push --force-with-lease origin origin/main:development
     ```
