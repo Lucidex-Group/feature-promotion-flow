@@ -63,14 +63,15 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
     Then `development`, which the maintainer's word to promote covers. Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
     ```
     git fetch origin
+    dev=$(git rev-list --first-parent origin/development)
     git log --merges --first-parent --format=%H origin/main..origin/development \
       | while read m; do
           c=$m
-          while git rev-parse -q --verify "$c^2^2" >/dev/null && git merge-base --is-ancestor "$c^2^1" "$m^1"; do c="$c^2"; done
+          while git rev-parse -q --verify "$c^2^2" >/dev/null && echo "$dev" | grep -qx "$(git rev-parse "$c^2^1")"; do c="$c^2"; done
           git merge-base --is-ancestor "$c^2" origin/main || git log -1 --format=%s "$c"
         done | sed -n "s/^Merge branch '\(.*\)' into development$/\1/p" | sort -u
     ```
-    It prints each feature still to be released. It reads the commits each merge brought in, not the branches' names, so a branch since deleted is still read; and where a feature came in through a `merge/…` branch, it follows that branch to the feature's own merge and prints the feature. Then reset `development`, and merge each of those features again from its own branch by pull request, as in step 4 of the `fpf-build-to-development` skill, without testing or reviewing them again. Where the list is empty, the reset is the whole of it. Tell everyone, so that anyone with a copy takes it from GitHub again:
+    It prints each feature still to be released. It reads the commits each merge brought in, not the branches' names, so a branch since deleted is still read; and where a feature came in through a `merge/…` branch, which was cut from `development` itself, it follows that branch to the feature's own merge and prints the feature. Then reset `development`, and merge each of those features again from its own branch by pull request, as in step 4 of the `fpf-build-to-development` skill, without testing or reviewing them again. Where the list is empty, the reset is the whole of it. Tell everyone, so that anyone with a copy takes it from GitHub again:
     ```
     git push --force-with-lease origin origin/main:development
     ```
