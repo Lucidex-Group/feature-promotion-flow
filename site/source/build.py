@@ -19,7 +19,7 @@ from drawing import esc  # noqa: E402
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
-# The Lucidex Group mark: an orange triangle, a second triangle and a dot, the last two in the colour of the text around them.
+# The Lucidex Group mark: an orange triangle, a second triangle and a dot, the last two in the color of the text around them.
 MARK = ('<svg class="mark" viewBox="0 0 56 40" aria-hidden="true"><path d="M0 2 L0 36 L34 36 Z" fill="#F25C1F"/>'
         '<path d="M30 16 L52 16 L52 38 Z" fill="currentColor"/><circle cx="50.3" cy="4.3" r="4.3" fill="currentColor"/></svg>')
 

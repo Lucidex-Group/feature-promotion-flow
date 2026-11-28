@@ -45,4 +45,4 @@ A project that already has work in progress on other branches is a different mat
 
 Start the first piece of work with the `fpf-start-feature` skill.
 
-Drawn from Lucidex Group's development standards, as they stood on November 22, 2026.
+Drawn from Lucidex Group's development standards, as they stood on November 28, 2026.

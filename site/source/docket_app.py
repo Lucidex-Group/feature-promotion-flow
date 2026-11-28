@@ -1,6 +1,6 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
-The screenshots are files in site/images/docket/, taken of Docket v0.14.0, the released program, on November 25, 2026,
+The screenshots are files in site/images/docket/, taken of Docket v0.16.0, the released program, on November 28, 2026,
 serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
@@ -8,11 +8,11 @@ from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.14.0'
+VERSION = 'v0.16.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 FILES = [
-    ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarised.'),
-    ('macOS, Intel', f'docket-{VERSION}-darwin-amd64', 'macOS 13.0 or later. Not signed by Apple, not notarised.'),
+    ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
+    ('macOS, Intel', f'docket-{VERSION}-darwin-amd64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
     ('Linux, 64-bit ARM', f'docket-{VERSION}-linux-arm64', 'Statically linked: it needs no other libraries.'),
     ('Linux, x86-64', f'docket-{VERSION}-linux-amd64', 'Statically linked: it needs no other libraries.'),
     ('Windows, x86-64', f'docket-{VERSION}-windows-amd64.exe', 'Never run by anyone. Untested.'),
@@ -29,6 +29,10 @@ LIMITS = [
     'Docket\'s pages fetch their fonts from Google\'s servers, so the program reaches the internet, and looks different without a connection.',
     'After a fetch from the Git host that failed, the time of the last fetch shown at the top of Docket\'s pages is more recent than the last fetch that succeeded.',
     'Two lines of advice from docket assess still say stage is reset to main after a production deployment; the method has stage stay as it is after a release.',
+    'An agent\'s call that does several things at once, such as starting or ending an attempt, or assigning a work item, can write part of what it was asked before it is refused.',
+    'The kind of a refusal (stale, not found, invalid argument, no project, refused) is given in the call\'s structured result, not in its words, so a client that shows only the text does not see it.',
+    'An argument needed only in some cases is refused with the kind "refused", not "invalid argument".',
+    'For an agent on an older revision of the Model Context Protocol, the name and version of its software are left out of the record; only the newest revision carries them on each call.',
 ]
 SHOT_SIZE = (800, 692)
 
@@ -49,7 +53,7 @@ DOES = [
     ('It keeps the backlog', 'Use cases and their flows, the stories sliced from them, the work items that deliver each story, and the scenarios each one has to meet. Each item carries its status, its order and who it is assigned to.'),
     ('It keeps the decisions and the evidence', 'Decisions are kept in the words of whoever made them, beside the thing they are about. Estimates, attempts, test runs and code reviews are kept on the work item they belong to.'),
     ('It shows where work stands', 'Where each work item is, on <code>development</code>, <code>stage</code> or <code>main</code>, is read from the merges of the branch named for it. It is not a status someone sets.'),
-    ('It serves a person and an agent the same record', 'Web pages for a person, and a connection for an agent (the Model Context Protocol). Both call the same code, and an agent is told the rules of the flow when it connects.'),
+    ('It serves a person and an agent the same record', 'Web pages for a person, and a connection for an agent (the Model Context Protocol). Both call the same code. An agent is given the rules of the flow in the instructions Docket gives every agent that connects, and names itself and its model on every call that writes the record: nothing is remembered between calls.'),
     ('It checks the record', '<code>docket check</code> reports slips against the flow. <code>docket assess</code> says what adopting a project would involve, and changes nothing.'),
     ('It reports', 'On delivery, quality, agents, effort and coverage, read out of the record. The reports are partly built.'),
 ]
@@ -81,7 +85,7 @@ OWN_SKILLS = [
 ]
 START = [
     ('Assess the project', '<code>docket assess &lt;folder&gt;</code> reports what adopting the project would involve: what is in place, what is missing, and what waits on a decision. It changes nothing.'),
-    ('Adopt it', 'The adoption skill proposes the changes, and applies them only after the project\'s owner agrees: <code>.docket/config.yaml</code>, the <code>docket-record</code> branch and its folder, a section in the instructions for agents, the agent connection and the commit hook. It takes each template, the hook and the schemas from the program, with <code>docket carries</code>.'),
+    ('Adopt it', 'The adoption skill proposes the changes, and applies them only after the project\'s owner agrees: <code>.docket/config.yaml</code>, the <code>docket-record</code> branch and its folder, a section in the instructions for agents, the agent connection and the commit hook. It takes each template, the hook and the schemas from the program, with <code>docket carries</code>. What the adoption set up is kept in <code>.docket/setup.yaml</code>; a later change to the project\'s setup that is not record goes on a <code>setup/…</code> branch, which needs no work item.'),
     ('Serve it', '<code>docket serve</code>, from any folder of the project, finds the folder where <code>docket-record</code> is checked out and serves it on the project\'s own port. <code>docket ports</code> lists the projects served on the machine.'),
     ('Connect an agent', 'An agent connects to Docket at <code>/mcp</code> on the same address. For Claude Code: <code>claude mcp add --transport http docket http://127.0.0.1:&lt;port&gt;/mcp</code>.'),
 ]
@@ -98,7 +102,7 @@ def get_docket():
             f'<pre class="cmd">shasum -a 256 -c --ignore-missing docket-{VERSION}-checksums.txt</pre>'
             '<p>It should say OK for each file you downloaded. On Linux, <code>sha256sum -c --ignore-missing</code> does the same.</p>'
             '<h3 class="sk">The first run on macOS</h3>'
-            '<p>The macOS programs are not signed by Apple and not notarised, and macOS blocks a program from the web that is not. These commands make the file runnable, clear the block, and run it:</p>'
+            '<p>The macOS programs are not signed by Apple and not notarized, and macOS blocks a program from the web that is not. These commands make the file runnable, clear the block, and run it:</p>'
             f'<pre class="cmd">chmod +x {mac}\nxattr -d com.apple.quarantine {mac}\n./{mac} version</pre>'
             f'<p>The last line prints <code>{VERSION}</code>. If your browser did not mark the file, the second prints <code>No such xattr: com.apple.quarantine</code>: that is not an error, there was nothing to clear. For an Intel Mac, use the <code>darwin-amd64</code> file the same way.</p>'
             '<h3 class="sk">On Linux</h3>'
@@ -110,8 +114,8 @@ def get_docket():
             f'<code>docket-{VERSION}-linux-amd64</code> on Linux on x86-64. <code>/usr/local/bin</code> belongs to the system, hence <code>sudo</code>. A folder on your <code>PATH</code> that you own, such as <code>~/bin</code>, needs none.</p>'
             '<h3 class="sk">Windows</h3>'
             '<p>The Windows program is offered as built, but no one has yet run it. The command Docket gives to install its commit hook is written for a Unix shell.</p>'
-            '<h3 class="sk">Licence</h3>'
-            '<p>The program is under the MIT License, copyright (c) 2026 Lucidex Group. The skills and the guide it carries are under CC BY 4.0. The names Docket, Feature Promotion Flow and Lucidex Group are not licensed beyond credit. The release carries the licence and the notices of what Docket is built with, and <code>docket licence</code> prints them.</p>'
+            '<h3 class="sk">License</h3>'
+            '<p>The program is under the MIT License, copyright (c) 2026 Lucidex Group. The skills and the guide it carries are under CC BY 4.0. The names Docket, Feature Promotion Flow and Lucidex Group are not licensed beyond credit. The release carries the license and the notices of what Docket is built with, and <code>docket license</code> prints them.</p>'
             '<p class="note"><b>Known limits.</b> Recorded in Docket\'s own backlog, and taken off this list as each is fixed:</p>'
             '<ul class="limits">' + ''.join(f'<li>{esc(x)}</li>' for x in LIMITS) + '</ul>')
 
@@ -135,7 +139,7 @@ def doc():
         ]),
         ('Its pages', 'What a person sees, page by page.', [
             ('layout', 'How the pages are arranged',
-             '<p class="say">The pages follow the life of the work. <b>Define:</b> Principles and Decisions. <b>Do:</b> Work, the backlog as one table, with what needs attention. <b>Deliver:</b> Environments, History and Reports. <b>Project:</b> Artifacts, Participants, Record health and the Guide. <b>You:</b> Settings.</p>'
+             '<p class="say">The pages follow the life of the work. <b>Define:</b> Principles and Decisions. <b>Do:</b> Work, the backlog as one table, with what needs attention. <b>Deliver:</b> Environments, History and Reports. <b>Project:</b> Setup, Artifacts, Participants, Record health and the Guide. <b>You:</b> Settings.</p>'
              '<p class="note">Everything in the backlog opens where it is, in the Work table: choose a row and it unfolds beneath itself, with what can be done to it.</p>'),
             ('work-item', 'A work item',
              '<p class="say">A work item, opened in the Work table, shows where it stands, how it got there and what it was tested against.</p>'
@@ -150,7 +154,7 @@ def doc():
             ('decisions', 'Decisions',
              '<p class="say">The Decisions page lists the project\'s design decisions, each with whether it is in force, proposed, decided against or replaced. It reads them from the project\'s own numbered decision files, and an agent is given those that bear on its work when it asks for its brief.</p>'
              + shot('decisions', 'Docket\'s Decisions page for the made-up lending library: two decisions in force and one decided against, each with its number and state.',
-                    '<b>The decisions.</b> Each numbered decision file, with its title and its state as the project wrote it: keeping one catalogue for every branch library and identifying members by card number are in force; charging late fines was decided against. Choose a row to read the decision. Smaller decisions about a story are kept beside it in the Work table.')),
+                    '<b>The decisions.</b> Each numbered decision file, with its title and its state as the project wrote it: keeping one catalog for every branch library and identifying members by card number are in force; charging late fines was decided against. Choose a row to read the decision. Smaller decisions about a story are kept beside it in the Work table.')),
             ('environments', 'Where work is',
              '<p class="say">The Environments page shows what each branch carries, read from the merges each time.</p>'
              + shot('environments', 'Docket\'s Environments page: Development carries Reservations and Borrowing at the desk; Stage carries Borrowing at the desk; Released below.',
@@ -159,8 +163,12 @@ def doc():
              '<p class="say">The History page lists the releases, newest first, as an agent reported each one after the promotion.</p>'
              + shot('history', 'Docket\'s History page: release v0.1.0 with its date, commit, the pull request that promoted it, its two tags on the release\'s commit, its work item, QA, what was verified, and who accepted it.',
                     '<b>A release.</b> The pull request that promoted it, its two tags, the work items it brought and the pull request of each, the commit QA tested, what was verified, and who accepted it. Docket checked against Git that the commit, the tags and the merges are where the agent said; the rest is as the agent stated it, and the page says which is which.')),
+            ('setup-page', 'The project\'s setup',
+             '<p class="say">The Setup page checks the project against the Docket build serving it, beside what the project\'s setup file records, and gives the command that puts each missing step right.</p>'
+             + shot('setup', 'Docket\'s Setup page for the made-up lending library: each step of the project\'s setup, with whether it is in place.',
+                    '<b>The setup.</b> Each step of putting a project on Docket, checked against the build serving it: the branches, the record\'s folder, the commit hook, the instructions for agents, the agent connection, reuse of recorded resolutions, the mailmap, and the skills the build carries. Beside each, what the setup file records, and for a step that is missing, the command that puts it right.')),
             ('guide', 'The guide inside Docket',
-             '<p class="say">Docket carries its own guide to what a project on it has to be, and to Feature Promotion Flow, for a person on the Guide page and for an agent when it connects.</p>'
+             '<p class="say">Docket carries its own guide to what a project on it has to be, and to Feature Promotion Flow, for a person on the Guide page, and for an agent through the <code>get_guide</code> call, which Docket\'s instructions tell it to read before its first work in a project.</p>'
              + shot('guide', 'The Guide page inside Docket: one guide in eight parts, each a page of its own, with its contents in the navigation on the left.',
                     '<b>The guide.</b> One guide in eight parts, from what a project on Docket has to be to who decides what, each a page of its own, with its contents in the navigation on the left. The same text is given to a person here, to an agent through its connection, and at a terminal: <code>docket guide</code> lists its parts, and <code>docket guide &lt;part&gt;</code> gives one.')),
         ]),
