@@ -1,20 +1,20 @@
-"""Build the Feature Promotion Flow site: one page, four tabs.
+"""Build the Feature Promotion Flow site: one page, five tabs.
 
     python3 build.py                 writes ../index.html, a whole page
     python3 build.py --body <file>   also writes the page without its document tags, for a host that supplies its own
 
 The tabs, in order: the flow on its own (flow.py); the skills delivered with it (skills.py), read from plugin/skills/; the
-flow in a project on Docket (docket.py); and Docket itself, the application (docket_app.py), with screenshots from
-site/images/docket/. Each is laid out the same way: the contents on the left, and a page for each part, the first page
+flow in a project on Docket (docket.py); Docket itself, the application (docket_app.py), with screenshots from
+site/images/docket/; and the guide's releases (releases.py), from releases.json, which also gives the version line in the header. Each is laid out the same way: the contents on the left, and a page for each part, the first page
 being the overview with the first part below it. The two guides to the flow follow each other section by section; the
-Skills and Docket tabs have sections of their own.
+Skills, Docket and Releases tabs have sections of their own.
 """
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-import docket, docket_app, flow, skills  # noqa: E402
+import docket, docket_app, flow, releases, skills  # noqa: E402
 from drawing import esc  # noqa: E402
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -32,7 +32,7 @@ def place(html, prefix):
     """Name every place in one guide's pages with that guide's prefix, and make every link inside it lead there."""
     html = re.sub(r' data-go="[^"]*"', '', html)
     html = re.sub(r' id="([\w-]+)"', lambda m: f' id="{prefix}{m.group(1)}"', html)
-    return re.sub(r' href="#([\w-]+)"', lambda m: f' href="#{m.group(1)}" data-go="{m.group(1)}"' if re.match(r'(d|a|s)-', m.group(1)) and prefix != m.group(1)[:2]
+    return re.sub(r' href="#([\w-]+)"', lambda m: f' href="#{m.group(1)}" data-go="{m.group(1)}"' if re.match(r'(d|a|s|r)-', m.group(1)) and prefix != m.group(1)[:2]
                   else f' href="#{prefix}{m.group(1)}" data-go="{prefix}{m.group(1)}"', html)
 
 
@@ -93,12 +93,12 @@ def guide(key, prefix, d):
 
 
 def app_guide(key, prefix, d):
-    """A tab with parts of its own (Skills, Docket): the overview with the first part below it, then a page to each later part, with its own contents tree."""
+    """A tab with parts of its own (Skills, Docket, Releases): the overview with the first part below it, then a page to each later part, with its own contents tree."""
     views = [(f'part-{i}', t, f'Part {i}') for i, (t, _, _) in enumerate(d['parts'], 1)]
     cards = ''.join(f'<li><a href="#{v}"><span>{label}</span><b>{esc(title)}</b></a></li>' for v, title, label in views)
     home = (f'<div class="home" id="overview"><header class="page-head"><h1>{esc(d["title"])}</h1>'
             f'<p class="muted">{esc(d["lede"])}</p><p class="repoline"><span>Repository</span>{esc(d["repo"])}</p></header>'
-            f'<p class="intro">{d["intro"]}</p><ol class="partcards">{cards}</ol></div>')
+            f'<p class="intro">{d["intro"]}</p>' + (f'<ol class="partcards">{cards}</ol>' if len(views) > 1 else '') + '</div>')
     tree, pages = ['<a class="ov" href="#overview">Overview</a>'], []
     for i, (title, desc, secs) in enumerate(d['parts'], 1):
         head = f'<header class="part"{" id=" + chr(34) + "part-1" + chr(34) if i == 1 else ""}><span>Part {i}</span><h2>{esc(title)}</h2><p>{esc(desc)}</p></header>'
@@ -118,13 +118,14 @@ def app_guide(key, prefix, d):
 
 def body():
     flow_doc, docket_doc = flow.doc(), docket.doc()
-    guides = [('flow', '', flow_doc), ('skills', 's-', {'title': 'Skills'}), ('docket', 'd-', docket_doc), ('app', 'a-', {'title': 'Docket'})]
-    built = [guide('flow', '', flow_doc), app_guide('skills', 's-', skills.doc()), guide('docket', 'd-', docket_doc), app_guide('app', 'a-', docket_app.doc())]
+    guides = [('flow', '', flow_doc), ('skills', 's-', {'title': 'Skills'}), ('docket', 'd-', docket_doc), ('app', 'a-', {'title': 'Docket'}), ('releases', 'r-', {'title': 'Releases'})]
+    built = [guide('flow', '', flow_doc), app_guide('skills', 's-', skills.doc()), guide('docket', 'd-', docket_doc), app_guide('app', 'a-', docket_app.doc()), app_guide('releases', 'r-', releases.doc())]
     tabs = ''.join(f'<a href="#{p}overview" data-go="{p}overview" data-doc="{k}"{" class=" + chr(34) + "on" + chr(34) if k == "flow" else ""}>{esc(d["title"])}</a>'
                    for k, p, d in guides)
     return (f'<header class="masthead"><p class="brand">{MARK}<b>Lucidex</b> <span>Group</span></p>'
             '<p class="name">Feature Promotion Flow</p>'
-            '<p class="tagline">A way of branching and releasing with Git, in which features are merged on development and each release is built on stage from the features listed for it, where the whole suite runs once.</p></header>'
+            '<p class="tagline">A way of branching and releasing with Git, in which features are merged on development and each release is built on stage from the features listed for it, where the whole suite runs once.</p>'
+            + releases.masthead() + '</header>'
             f'<div class="bar"><nav class="tabs" aria-label="Which guide">{tabs}</nav></div>'
             '<div class="shell"><nav class="rail" id="rail" aria-label="Contents"><button type="button" class="fold" aria-expanded="false" aria-controls="trees">Contents</button>'
             '<div id="trees">' + ''.join(t for t, _ in built) + '</div><div class="copyright">' + MARK + '© 2026 Lucidex Group</div></nav>'
