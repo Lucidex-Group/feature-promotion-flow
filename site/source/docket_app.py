@@ -1,6 +1,6 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
-The screenshots are files in site/images/docket/, taken of Docket v0.16.0, the released program, on November 28, 2026,
+The screenshots are files in site/images/docket/, taken of Docket v0.18.0, the released program, on November 28, 2026,
 serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
@@ -8,7 +8,7 @@ from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.16.0'
+VERSION = 'v0.18.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 FILES = [
     ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
@@ -33,6 +33,10 @@ LIMITS = [
     'The kind of a refusal (stale, not found, invalid argument, no project, refused) is given in the call\'s structured result, not in its words, so a client that shows only the text does not see it.',
     'An argument needed only in some cases is refused with the kind "refused", not "invalid argument".',
     'For an agent on an older revision of the Model Context Protocol, the name and version of its software are left out of the record; only the newest revision carries them on each call.',
+    'WebMCP is a trial of a draft standard: no stable browser offers it, and Claude in Chrome does not call it. A call that writes is marked for the agent to confirm with the person, but that is advice to the agent, not a lock: any agent the browser lets act on the page can write to the record.',
+    'An agent that stays connected while Docket is upgraded keeps the older description of each call\'s answer. A client that checks answers against those descriptions, as Claude Code does, refuses the new answers of the order of work and the work until it reconnects. Docket keeps no connection, so it cannot tell clients the calls changed.',
+    'The work, asked for with no status, leaves out finished work items but still lists the decisions kept with them and the stories whose work is all finished.',
+    'The work, asked only for items that need attention, reports that it left out nothing, though finished work was never weighed.',
 ]
 SHOT_SIZE = (800, 692)
 
@@ -55,6 +59,8 @@ DOES = [
     ('It shows where work stands', 'Where each work item is, on <code>development</code>, <code>stage</code> or <code>main</code>, is read from the merges of the branch named for it. It is not a status someone sets.'),
     ('It serves a person and an agent the same record', 'Web pages for a person, and a connection for an agent (the Model Context Protocol). Both call the same code. An agent is given the rules of the flow in the instructions Docket gives every agent that connects, and names itself and its model on every call that writes the record: nothing is remembered between calls.'),
     ('It checks the record', '<code>docket check</code> reports slips against the flow. <code>docket assess</code> says what adopting a project would involve, and changes nothing.'),
+    ('It gives an agent the open work', 'An agent reading the work is given the open work items, with done and cancelled ones left out and counted unless it asks for them.'),
+    ('It offers its calls in the browser', 'Where a browser offers WebMCP (a draft in a Chrome trial), Docket\'s pages offer Docket\'s calls to an agent in the browser.'),
     ('It reports', 'On delivery, quality, agents, effort and coverage, read out of the record. The reports are partly built.'),
 ]
 WORKS = [
