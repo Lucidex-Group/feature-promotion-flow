@@ -1,5 +1,17 @@
 [
   {
+    "version": "v0.7.3",
+    "date": "2026-11-29",
+    "title": "Docket v0.19.1",
+    "skills": "0.3.0",
+    "docket": "v0.19.1",
+    "summary": "Get Docket offers Docket v0.19.1 in place of v0.19.0. It changes only the skills Docket delivers; its pages, its guide and its known limits are as in v0.19.0.",
+    "changes": [
+      "Docket v0.19.1's programs, published as a release of this repository, linked from Get Docket.",
+      "Screenshots of v0.19.1. Its Setup page shows the made-up project's skills as they were installed from an earlier Docket, differing from the ones v0.19.1 delivers."
+    ]
+  },
+  {
     "version": "v0.7.2",
     "date": "2026-11-29",
     "title": "Docket v0.19.0",
