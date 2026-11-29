@@ -4,13 +4,16 @@
 
 Reads site/images/icon.svg, which the build writes from site/source/mark.py, and writes, with a headless Chrome:
 site/images/icon-32.png, the browser-tab icon for a browser that takes no SVG icon; site/images/icon-180.png, the
-icon a phone shows on its home screen; and plugin/icon.png, 512 pixels, the skills package's icon. Run it after the
-mark changes, and commit what it writes. Without an argument it looks for Chrome where macOS and Linux install it.
+icon a phone shows on its home screen; and plugin/icon.png, 512 pixels, the skills package's icon. It also writes
+site/images/icon-png.sha256, the digest of the SVG they came from. Run it after the mark changes, and commit what it
+writes. Without an argument it looks for Chrome where macOS and Linux install it.
 """
-import os, shutil, subprocess, sys, tempfile
+import hashlib, os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SOURCE = os.path.join(ROOT, 'site', 'images', 'icon.svg')
+# The SHA-256 of the icon.svg the PNGs were rendered from, so the suite can tell when they are out of date.
+RENDERED_FROM = os.path.join(ROOT, 'site', 'images', 'icon-png.sha256')
 OUTPUTS = [(os.path.join(ROOT, 'site', 'images', 'icon-32.png'), 32),
            (os.path.join(ROOT, 'site', 'images', 'icon-180.png'), 180),
            (os.path.join(ROOT, 'plugin', 'icon.png'), 512)]
@@ -50,6 +53,9 @@ def main():
     for out, size in OUTPUTS:
         render(program, svg, out, size)
         print(os.path.relpath(out, ROOT))
+    with open(RENDERED_FROM, 'w') as f:
+        f.write(hashlib.sha256(svg.encode()).hexdigest() + '\n')
+    print(os.path.relpath(RENDERED_FROM, ROOT))
 
 
 main()

@@ -206,7 +206,7 @@ def every_release_has_its_notes():
 
 def the_icons_are_there():
     """The package's manifest names its icon, and every icon is a PNG of the size it is named for."""
-    import json, struct
+    import hashlib, json, struct
     manifest = json.load(open(os.path.join(PLUGIN, '.claude-plugin', 'plugin.json')))
     if not manifest.get('icon'):
         return 'the package\'s manifest names no icon'
@@ -219,6 +219,10 @@ def the_icons_are_there():
         head = open(path, 'rb').read(24)
         if head[:8] != b'\x89PNG\r\n\x1a\n' or struct.unpack('>II', head[16:24]) != (size, size):
             return f'{os.path.relpath(path, ROOT)} is not a {size} by {size} PNG'
+    svg = open(os.path.join(ROOT, 'site', 'images', 'icon.svg')).read()
+    stamp = os.path.join(ROOT, 'site', 'images', 'icon-png.sha256')
+    if not os.path.isfile(stamp) or open(stamp).read().strip() != hashlib.sha256(svg.encode()).hexdigest():
+        return 'the PNG icons were not rendered from the current icon.svg; run python3 tools/icons.py'
     return ''
 
 
@@ -228,7 +232,7 @@ check('Switching tabs leads to the same place, the same part, or the overview, a
 check('The package is a valid plugin, and the repository a valid marketplace', the_plugin_is_valid())
 check('Every skill loads: a name matching its folder and a description that says when to use it', every_skill_loads())
 check('The package stands alone: no private reference, and every file it points to is inside it', the_package_stands_alone())
-check('The package names its icon, and every icon is a PNG of its size', the_icons_are_there())
+check('The package names its icon, and every icon is a PNG of its size, rendered from the current mark', the_icons_are_there())
 check('A zip can be made that unpacks to the plugin and nothing else', a_zip_can_be_made())
 check('Every version tag has its release notes, on the date of its tagged commit, every older release has its tag, and every entry\'s notes can be written', every_release_has_its_notes())
 sys.exit(1 if failures else 0)
