@@ -1,5 +1,19 @@
 [
   {
+    "version": "v0.7.2",
+    "date": "2026-11-29",
+    "title": "Docket v0.19.0",
+    "skills": "0.3.0",
+    "docket": "v0.19.0",
+    "summary": "Get Docket offers Docket v0.19.0 in place of v0.18.0, so that what a reader downloads is the newest release, with what it now does and does not yet do.",
+    "changes": [
+      "Docket v0.19.0's programs, published as a release of this repository, linked from Get Docket.",
+      "What Docket does: an agent can read the work as counts alone, a page at a time, or narrowed, and asks for the long parts only when it needs them.",
+      "Two known limits fixed in v0.19.0 are gone, and six are new, making twenty-three.",
+      "Screenshots true of v0.19.0, whose pages look as v0.18.0's did."
+    ]
+  },
+  {
     "version": "v0.7.1",
     "date": "2026-11-28",
     "title": "Docket v0.18.0",
