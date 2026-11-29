@@ -1,5 +1,19 @@
 [
   {
+    "version": "v0.7.1",
+    "date": "2026-11-28",
+    "title": "Docket v0.18.0",
+    "skills": "0.3.0",
+    "docket": "v0.18.0",
+    "summary": "Get Docket offers Docket v0.18.0 in place of v0.16.0, so that what a reader downloads is the newest release, with what it now does and does not yet do.",
+    "changes": [
+      "Docket v0.18.0's programs, published as a release of this repository, linked from Get Docket.",
+      "What Docket does: its pages offer Docket's calls to an agent in a browser that supports WebMCP, and an agent reading the work is given the open work items unless it asks for finished ones.",
+      "Four new known limits, making nineteen.",
+      "Screenshots of v0.18.0, whose pages look as v0.16.0's did."
+    ]
+  },
+  {
     "version": "v0.7.0",
     "date": "2026-11-28",
     "title": "A history of releases",
