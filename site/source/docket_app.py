@@ -1,6 +1,6 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
-The screenshots are files in site/images/docket/, taken of Docket v0.18.0, the released program, on November 28, 2026, and found unchanged in v0.19.0,
+The screenshots are files in site/images/docket/, taken of Docket v0.19.0, the released program, on November 28, 2026,
 serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
