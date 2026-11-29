@@ -33,11 +33,11 @@
     "title": "Docket v0.14.0",
     "skills": "0.2.0",
     "docket": "v0.14.0",
-    "summary": "Get Docket offers Docket v0.14.0 in place of v0.13.0.",
+    "summary": "Get Docket offers Docket v0.14.0 in place of v0.13.0, so that what a reader downloads is the newest release.",
     "changes": [
       "Docket v0.14.0's programs, published as a release of this repository, linked from Get Docket.",
-      "Screenshots of v0.14.0, which shows the four branches on every page and a regression count on its Environments page.",
-      "The known limits brought up to v0.14.0, which fixed two of them."
+      "Screenshots of v0.14.0, which shows the four branches on every page.",
+      "The known limits brought up to v0.14.0."
     ]
   },
   {
@@ -73,7 +73,7 @@
     "title": "The Skills tab",
     "skills": "0.1.0",
     "docket": "its development build, not yet released",
-    "summary": "A tab for the skills delivered with the flow, read from the package when the page is built.",
+    "summary": "A tab for the skills delivered with the flow, read from the package when the page is built, so that a reader can see what an agent is given without opening the package, and the page cannot fall behind it.",
     "changes": [
       "The Skills tab, second among the tabs: each of the six skills, with when it is used, what it does, its outline and its whole text.",
       "Docket's own two skills, in summary, on the Docket tab."
@@ -85,7 +85,7 @@
     "title": "The Docket tab, and the guide on GitHub Pages",
     "skills": "0.1.0",
     "docket": "its development build, not yet released",
-    "summary": "A third tab on Docket itself, and the guide published on GitHub Pages.",
+    "summary": "A third tab on Docket itself, for a reader deciding whether to use it, and the guide published on GitHub Pages so it can be read without downloading anything.",
     "changes": [
       "The Docket tab: what Docket is, what it does and what it looks like, with screenshots.",
       "The guide is published on GitHub Pages each time <code>main</code> changes, after a check that the page is the one its sources build."
@@ -97,7 +97,7 @@
     "title": "The Lucidex Group look",
     "skills": "0.1.0",
     "docket": null,
-    "summary": "The guide takes Lucidex Group's look. Its wording and the skills are unchanged.",
+    "summary": "The guide takes Lucidex Group's look, so that it reads as the company's own. Its wording and the skills are unchanged.",
     "changes": [
       "A new header, type and colors for the guide, in light and dark."
     ]
