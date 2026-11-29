@@ -14,14 +14,15 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-import docket, docket_app, flow, releases, skills  # noqa: E402
+import docket, docket_app, flow, mark, releases, skills  # noqa: E402
 from drawing import esc  # noqa: E402
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
-# The Lucidex Group mark: an orange triangle, a second triangle and a dot, the last two in the color of the text around them.
-MARK = ('<svg class="mark" viewBox="0 0 56 40" aria-hidden="true"><path d="M0 2 L0 36 L34 36 Z" fill="#F25C1F"/>'
-        '<path d="M30 16 L52 16 L52 38 Z" fill="currentColor"/><circle cx="50.3" cy="4.3" r="4.3" fill="currentColor"/></svg>')
+MARK = mark.inline()
+ICONS = ('<link rel="icon" href="images/icon.svg" type="image/svg+xml">'
+         '<link rel="icon" href="images/icon-32.png" sizes="32x32" type="image/png">'
+         '<link rel="apple-touch-icon" href="images/icon-180.png">')
 
 
 def read(name):
@@ -135,8 +136,9 @@ def body():
 def main():
     css = read('figures.css') + read('shell.css')
     js = read('figures.js') + read('tabs.js') + read('shell.js')
-    top = f'<title>Feature Promotion Flow</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n<style>{css}</style>\n'
+    top = f'<title>Feature Promotion Flow</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{ICONS}\n{FONTS}\n<style>{css}</style>\n'
     page = body()
+    open(mark.ICON, 'w').write(mark.icon())
     open(os.path.join(HERE, '..', 'index.html'), 'w').write(
         '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
         f'{top}</head><body>\n{page}\n<script>{js}</script></body></html>\n')
