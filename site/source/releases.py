@@ -46,7 +46,7 @@ def slug(e):
 
 
 def docket(e):
-    return f'Docket {e["docket"]}' if e['docket'] and e['docket'].startswith('v') else (f'Docket, {e["docket"]}' if e['docket'] else 'No Docket tab')
+    return f'Docket {e["docket"]}' if e['docket'] and e['docket'].startswith('v') else (f'Docket, {e["docket"]}' if e['docket'] else 'Docket not yet published')
 
 
 def latest():

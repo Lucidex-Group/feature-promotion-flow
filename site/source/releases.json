@@ -18,7 +18,7 @@
     "title": "Docket v0.16.0, and the standards of November 28",
     "skills": "0.3.0",
     "docket": "v0.16.0",
-    "summary": "The skills and the guide follow Lucidex Group's standards as they stood on November 28, 2026, in American spelling, and the Docket tab follows Docket v0.16.0.",
+    "summary": "The skills and the guide follow Lucidex Group's standards as they stood on November 28, 2026, in American spelling, and the Docket tab follows Docket v0.16.0, so that what a reader follows and downloads is the method and the program as they now are.",
     "changes": [
       "Starting a feature: search what users receive before writing scenarios; a scenario that only says something is not said is weak; each scenario is agreed word for word; and work that needs something only on <code>development</code> stops, never building on another feature's branch.",
       "Making a release names each feature by what it does, not by its id or branch alone.",
@@ -46,7 +46,7 @@
     "title": "The twelve-step testing process, and Docket published",
     "skills": "0.2.0",
     "docket": "v0.13.0",
-    "summary": "The guide and the skills state the testing process once, as twelve steps, and Docket's programs are published through the guide for the first time.",
+    "summary": "The guide and the skills state the testing process once, as twelve steps, so that each check is run once, in the right place, and Docket's programs are published through the guide for the first time.",
     "changes": [
       "The testing process, as twelve steps: nothing is run on <code>development</code>, no candidate is built before <code>stage</code>, the whole suite runs once on <code>stage</code> with a regression count, and QA checks by hand without running the suite.",
       "Every released scenario is tested again at every release.",
