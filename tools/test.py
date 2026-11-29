@@ -55,29 +55,32 @@ def switching_tabs_leads_where_it_should():
     # A section of the Skills or Docket tab may share its place name with one in another tab only where it shares its title
     # too, because switching tabs goes to the section of the same place name.
     titles = dict(re.findall(r' id="([\w-]+)"><header>(?:<span class="num">\d+</span>)?<h2>(.*?)</h2>', page))
-    tabs = {'': {i for i in ids if not re.match(r'[das]-', i)}, 'd-': {i[2:] for i in ids if i.startswith('d-')},
-            's-': {i[2:] for i in ids if i.startswith('s-')}, 'a-': {i[2:] for i in ids if i.startswith('a-')}}
+    tabs = {'': {i for i in ids if not re.match(r'[dasr]-', i)}}
+    tabs.update({p: {i[2:] for i in ids if i.startswith(p)} for p in ('d-', 's-', 'a-', 'r-')})
     common = {'overview'} | {i for i in ids if re.fullmatch(r'part-\d+', i)}
-    shared = sorted({f'{p}{k}' for p in ('s-', 'a-') for q in tabs if q != p and not (p == 'a-' and q == 's-')
+    shared = sorted({f'{p}{k}' for p in ('s-', 'a-', 'r-') for q in tabs if q != p and not (p == 'a-' and q == 's-') and not (p == 'r-' and q in ('s-', 'a-'))
                      for k in (tabs[p] & tabs[q]) - common if titles.get(p + k) != titles.get(q + k)})
     if shared:
-        return 'the Skills or Docket tab has sections named as in another tab but titled differently, so switching would land on an unrelated one: ' + ', '.join(shared)
-    # Each case: the place the reader is at, its part, and where each of the three tabs should then lead.
+        return 'the Skills, Docket or Releases tab has sections named as in another tab but titled differently, so switching would land on an unrelated one: ' + ', '.join(shared)
+    # Each case: the place the reader is at, its part, and where each of the five tabs should then lead.
     cases = [
-        ('', 'overview', 'part-1', ['overview', 's-overview', 'd-overview', 'a-overview']),
-        ('road', 'road', 'part-3', ['road', 's-overview', 'd-road', 'a-overview']),
-        ('d-why', 'why', 'part-2', ['why', 's-overview', 'd-why', 'a-overview']),
-        ('part-2', 'part-2', 'part-2', ['part-2', 's-overview', 'd-part-2', 'a-overview']),
-        ('d-adds', 'adds', 'part-1', ['part-1', 's-overview', 'd-adds', 'a-overview']),
-        ('a-releases', 'releases', 'part-2', ['overview', 's-overview', 'd-overview', 'a-releases']),
-        ('a-part-3', 'part-3', 'part-3', ['overview', 's-overview', 'd-overview', 'a-part-3']),
-        ('d-docket', 'docket', 'part-1', ['part-1', 's-overview', 'd-docket', 'a-docket']),
-        ('a-docket', 'docket', 'part-1', ['overview', 's-overview', 'd-docket', 'a-docket']),
-        ('s-install', 'install', 'part-1', ['overview', 's-install', 'd-overview', 'a-overview']),
-        ('s-part-3', 'part-3', 'part-3', ['overview', 's-part-3', 'd-overview', 'a-overview']),
+        ('', 'overview', 'part-1', ['overview', 's-overview', 'd-overview', 'a-overview', 'r-overview']),
+        ('road', 'road', 'part-3', ['road', 's-overview', 'd-road', 'a-overview', 'r-overview']),
+        ('d-why', 'why', 'part-2', ['why', 's-overview', 'd-why', 'a-overview', 'r-overview']),
+        ('part-2', 'part-2', 'part-2', ['part-2', 's-overview', 'd-part-2', 'a-overview', 'r-overview']),
+        ('d-adds', 'adds', 'part-1', ['part-1', 's-overview', 'd-adds', 'a-overview', 'r-overview']),
+        ('a-releases', 'releases', 'part-2', ['overview', 's-overview', 'd-overview', 'a-releases', 'r-overview']),
+        ('a-part-3', 'part-3', 'part-3', ['overview', 's-overview', 'd-overview', 'a-part-3', 'r-overview']),
+        ('d-docket', 'docket', 'part-1', ['part-1', 's-overview', 'd-docket', 'a-docket', 'r-overview']),
+        ('a-docket', 'docket', 'part-1', ['overview', 's-overview', 'd-docket', 'a-docket', 'r-overview']),
+        ('s-install', 'install', 'part-1', ['overview', 's-install', 'd-overview', 'a-overview', 'r-overview']),
+        ('s-part-3', 'part-3', 'part-3', ['overview', 's-part-3', 'd-overview', 'a-overview', 'r-overview']),
+        ('r-overview', 'overview', 'part-1', ['overview', 's-overview', 'd-overview', 'a-overview', 'r-overview']),
+        ('r-v0-6-0', 'v0-6-0', 'part-1', ['overview', 's-overview', 'd-overview', 'a-overview', 'r-v0-6-0']),
+        ('r-every-release', 'every-release', 'part-1', ['overview', 's-overview', 'd-overview', 'a-overview', 'r-every-release']),
     ]
     script = ("const T = require(process.argv[1]); const ids = new Set(JSON.parse(process.argv[2])); const cases = JSON.parse(process.argv[3]);"
-              "const out = cases.map(([id, key, part]) => { const p = T.parts(id); return [p.doc, p.key, ['flow', 'skills', 'docket', 'app'].map(t => T.target(t, p.doc, key, part, x => ids.has(x)))]; });"
+              "const out = cases.map(([id, key, part]) => { const p = T.parts(id); return [p.doc, p.key, ['flow', 'skills', 'docket', 'app', 'releases'].map(t => T.target(t, p.doc, key, part, x => ids.has(x)))]; });"
               "console.log(JSON.stringify(out));")
     import json
     done = run('node', '-e', script, os.path.join(ROOT, 'site', 'source', 'tabs.js'), json.dumps(ids), json.dumps(cases))
@@ -176,6 +179,31 @@ def the_docket_tab_stops_on_what_it_does_not_know():
     return '; '.join(problems)
 
 
+def every_release_has_its_notes():
+    """Every version tag of the guide has an entry in site/source/releases.json, on the date of its tagged commit; every entry but the newest, the release being made, has its tag; and each entry's notes can be written."""
+    import importlib
+    sys.path.insert(0, os.path.join(ROOT, 'site', 'source'))
+    releases = importlib.import_module('releases')
+    try:
+        entries = {e['version']: e for e in releases.load()}
+        for v in entries:
+            releases.notes(v)
+    except SystemExit as stop:
+        return str(stop)
+    tags = [t for t in run('git', 'tag', '-l', 'v*').stdout.split() if re.fullmatch(r'v\d+\.\d+\.\d+', t)]
+    if not tags:
+        return 'the repository has no version tags to check against; fetch them (git fetch --tags)'
+    missing = sorted((t for t in tags if t not in entries), key=releases.key)
+    if missing:
+        return 'version tags with no entry in releases.json: ' + ', '.join(missing)
+    untagged = [v for v in list(entries)[1:] if v not in tags]
+    if untagged:
+        return 'releases older than the newest with no version tag: ' + ', '.join(untagged)
+    wrong = [f'{t} is dated {entries[t]["date"]} but its commit {run("git", "log", "-1", "--format=%cs", t).stdout.strip()}'
+             for t in tags if run('git', 'log', '-1', '--format=%cs', t).stdout.strip() != entries[t]['date']]
+    return '; '.join(wrong)
+
+
 check('The site builds, with no place named twice, no link that leads nowhere and no image missing', the_site_builds())
 check('The tab built from Docket\'s guide stops the build, naming what it does not know: a section, an in-app link, a missing part', the_docket_tab_stops_on_what_it_does_not_know())
 check('Switching tabs leads to the same place, the same part, or the overview, as the guide says', switching_tabs_leads_where_it_should())
@@ -183,4 +211,5 @@ check('The package is a valid plugin, and the repository a valid marketplace', t
 check('Every skill loads: a name matching its folder and a description that says when to use it', every_skill_loads())
 check('The package stands alone: no private reference, and every file it points to is inside it', the_package_stands_alone())
 check('A zip can be made that unpacks to the plugin and nothing else', a_zip_can_be_made())
+check('Every version tag has its release notes, on the date of its tagged commit, every older release has its tag, and every entry\'s notes can be written', every_release_has_its_notes())
 sys.exit(1 if failures else 0)
