@@ -21,7 +21,7 @@ html,body{margin:0}
 body{min-height:100vh;background:var(--ground);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:var(--rx)}
 .muted{color:var(--muted)}
-.mark{display:block;width:30px;height:22px;flex:none}
+.mark{display:block;width:26px;height:26px;flex:none}
 
 /* The header, in Lucidex ink whatever the theme, and under it the two tabs. The header scrolls away; the tabs stay. */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:6;background:var(--ink)}
@@ -54,7 +54,7 @@ color:var(--slate);font:500 14px var(--head);letter-spacing:.01em;text-decoratio
 padding:20px 12px 20px max(12px,env(safe-area-inset-left,0px));background:var(--rail);border-right:1px solid var(--border)}
 .rail .fold{display:none}
 .rail .copyright{display:flex;align-items:center;gap:10px;margin:22px 8px 4px;padding-top:16px;border-top:1px solid var(--border);font:400 12px var(--mono);color:var(--dim)}
-.rail .copyright .mark{width:22px;height:16px;color:var(--text)}
+.rail .copyright .mark{width:18px;height:18px}
 .content{flex:1 1 0;min-width:0}
 .content main{width:100%;max-width:1680px;padding-block:40px 72px;padding-left:40px;padding-right:max(40px,env(safe-area-inset-right,0px))}
 @media (max-width:860px){

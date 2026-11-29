@@ -204,12 +204,31 @@ def every_release_has_its_notes():
     return '; '.join(wrong)
 
 
+def the_icons_are_there():
+    """The package's manifest names its icon, and every icon is a PNG of the size it is named for."""
+    import json, struct
+    manifest = json.load(open(os.path.join(PLUGIN, '.claude-plugin', 'plugin.json')))
+    if not manifest.get('icon'):
+        return 'the package\'s manifest names no icon'
+    named = os.path.normpath(os.path.join(PLUGIN, manifest['icon']))
+    if not named.startswith(PLUGIN + os.sep):
+        return f'the manifest\'s icon {manifest["icon"]} is outside the package'
+    for path, size in [(named, 512), (os.path.join(ROOT, 'site', 'images', 'icon-32.png'), 32), (os.path.join(ROOT, 'site', 'images', 'icon-180.png'), 180)]:
+        if not os.path.isfile(path):
+            return f'{os.path.relpath(path, ROOT)} is not there'
+        head = open(path, 'rb').read(24)
+        if head[:8] != b'\x89PNG\r\n\x1a\n' or struct.unpack('>II', head[16:24]) != (size, size):
+            return f'{os.path.relpath(path, ROOT)} is not a {size} by {size} PNG'
+    return ''
+
+
 check('The site builds, with no place named twice, no link that leads nowhere and no image missing', the_site_builds())
 check('The tab built from Docket\'s guide stops the build, naming what it does not know: a section, an in-app link, a missing part', the_docket_tab_stops_on_what_it_does_not_know())
 check('Switching tabs leads to the same place, the same part, or the overview, as the guide says', switching_tabs_leads_where_it_should())
 check('The package is a valid plugin, and the repository a valid marketplace', the_plugin_is_valid())
 check('Every skill loads: a name matching its folder and a description that says when to use it', every_skill_loads())
 check('The package stands alone: no private reference, and every file it points to is inside it', the_package_stands_alone())
+check('The package names its icon, and every icon is a PNG of its size', the_icons_are_there())
 check('A zip can be made that unpacks to the plugin and nothing else', a_zip_can_be_made())
 check('Every version tag has its release notes, on the date of its tagged commit, every older release has its tag, and every entry\'s notes can be written', every_release_has_its_notes())
 sys.exit(1 if failures else 0)
