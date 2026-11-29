@@ -180,7 +180,7 @@ def the_docket_tab_stops_on_what_it_does_not_know():
 
 
 def every_release_has_its_notes():
-    """Every version tag of the guide has an entry in site/source/releases.json, on the date of its tagged commit, and each entry's notes can be written."""
+    """Every version tag of the guide has an entry in site/source/releases.json, on the date of its tagged commit; every entry but the newest, the release being made, has its tag; and each entry's notes can be written."""
     import importlib
     sys.path.insert(0, os.path.join(ROOT, 'site', 'source'))
     releases = importlib.import_module('releases')
@@ -196,6 +196,9 @@ def every_release_has_its_notes():
     missing = sorted((t for t in tags if t not in entries), key=releases.key)
     if missing:
         return 'version tags with no entry in releases.json: ' + ', '.join(missing)
+    untagged = [v for v in list(entries)[1:] if v not in tags]
+    if untagged:
+        return 'releases older than the newest with no version tag: ' + ', '.join(untagged)
     wrong = [f'{t} is dated {entries[t]["date"]} but its commit {run("git", "log", "-1", "--format=%cs", t).stdout.strip()}'
              for t in tags if run('git', 'log', '-1', '--format=%cs', t).stdout.strip() != entries[t]['date']]
     return '; '.join(wrong)
@@ -208,5 +211,5 @@ check('The package is a valid plugin, and the repository a valid marketplace', t
 check('Every skill loads: a name matching its folder and a description that says when to use it', every_skill_loads())
 check('The package stands alone: no private reference, and every file it points to is inside it', the_package_stands_alone())
 check('A zip can be made that unpacks to the plugin and nothing else', a_zip_can_be_made())
-check('Every version tag has its release notes, on the date of its tagged commit, and every entry\'s notes can be written', every_release_has_its_notes())
+check('Every version tag has its release notes, on the date of its tagged commit, every older release has its tag, and every entry\'s notes can be written', every_release_has_its_notes())
 sys.exit(1 if failures else 0)
