@@ -1,5 +1,20 @@
 [
   {
+    "version": "v0.8.0",
+    "date": "2026-11-30",
+    "title": "Coordinations, lighter testing, working in parallel, and the Lucidex mark",
+    "skills": "0.4.0",
+    "docket": "v0.19.1",
+    "summary": "Features that need each other are now tied in a coordination and never wait for a release, testing while a feature is being built is lighter, and the flow says how work can run side by side. The guide and the skills package also carry Lucidex Group's mark.",
+    "changes": [
+      "Features that need each other are tied in a coordination without asking anyone, and the later one never waits for the first to be released. A coordination lasts as long as it is needed, a feature may join it at any time, and it is where dependent features are built and reworked; the work is still committed on each feature's own branch.",
+      "While a feature is being written, only the tests of the scenarios a change touches are run, with a quick build. Its whole set runs once when it is ready for code review, and again after a rework, and each scenario is proved at the lowest layer that can prove it.",
+      "A new section on working in parallel: one session refines work ahead of the builders, several build at once, and the release is tested from a folder of its own.",
+      "The guide's list of working folders shows the coordination branch's own folder.",
+      "Lucidex Group's mark, an L inside a G drawn as a maze, in the guide's header and footer, as its browser and home-screen icon, and as the skills package's icon."
+    ]
+  },
+  {
     "version": "v0.7.3",
     "date": "2026-11-29",
     "title": "Docket v0.19.1",
