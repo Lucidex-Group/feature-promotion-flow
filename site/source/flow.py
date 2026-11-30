@@ -471,6 +471,7 @@ def holds():
 FOLDERS = [
     ('main', 'The project\'s own folder', '~/Development/<Project>', 'The user works here, on checked-out branches. An agent does not.'),
     ('feat', 'A folder for each feature', '~/Development/worktrees/<Project>/<kind>-<id>-<name>', 'An agent works here, one folder to a branch, and never in a checkout someone else is using. The feature is built and tested here.'),
+    ('coord', 'A folder for each coordination', '~/Development/worktrees/<Project>/coordination-<id>-<name>', 'The coordination branch has a folder of its own, apart from its members\' folders. The members are merged and tested together here, for as long as the coordination lasts; their work is done in their own folders.'),
 ]
 
 
