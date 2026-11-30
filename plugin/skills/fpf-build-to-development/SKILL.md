@@ -10,16 +10,18 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 ## The fast standard
 
 - Work the user has said to work is built, code reviewed and merged into `development` without waiting for a plan to be approved. A standing instruction ("work the backlog") is enough. The exception is work where a wrong call would be costly after it is merged: new behavior nobody has asked for, a change to a format or a schema that other features depend on, anything that cannot be undone, and anything that contradicts a recorded decision. That waits for a plan the user approves.
-- Several agents may work at once, each on its own piece of work, its own branch and its own folder.
+- Several agents may work at once, each on its own piece of work, its own branch and its own folder. How refining, building and release testing are set up to run side by side is under "Working in parallel" in the reasons for the flow, `reference/why.md` in the `feature-promotion-flow` skill.
 - A lower standard means the features on `development` have not been run together: nothing is run there, and the release is proved on `stage`. It does not mean placeholders, stubs or unfinished work.
 - Say what the work is: built and on `development`. Do not call it verified.
 
 ## Steps 1 and 2: pull `main`, then test the feature
 
 1. **Pull `main` into the feature before it is first tested** (`git fetch origin`, then `git merge origin/main`, in the feature's folder), so that it is tested on what is released.
-2. **Commit the feature's code and run its own tests in its own folder:** the tests that name its scenarios. Note the commit they were run on. They pass before anything else here.
+2. **Commit the feature's code and run all of its own tests in its own folder:** the tests that name its scenarios. Note the commit they were run on. They pass before anything else here.
 
-The tests are run again only when the feature's code changes. A pull does not start them, and neither does a release made since: the suite's run on `stage` covers how the feature sits with later releases.
+While the code is being written, run only the tests of the scenarios the change touches, with a quick build; the feature's whole set is run here, once, when the code is ready for review. Prove each scenario at the lowest layer that can prove it: a unit test where one is enough, a slower test only for what needs the parts together.
+
+The whole set is run again only when a rework changes the feature's code. A pull does not start them, and neither does a release made since: the suite's run on `stage` covers how the feature sits with later releases.
 
 ## Step 3: the code review, before the first merge
 
@@ -75,4 +77,4 @@ A feature is eligible only when all of these hold. Say what a feature lacks; nev
 
 A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
 
-Drawn from Lucidex Group's development standards, as they stood on November 28, 2026.
+Drawn from Lucidex Group's development standards, as they stood on November 30, 2026.

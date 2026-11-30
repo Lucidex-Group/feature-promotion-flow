@@ -1,6 +1,6 @@
 # Features that require each other: a coordination
 
-Sometimes one feature cannot be built or tested without another that is not yet released. One answer is to wait: the second is cut once the first is released. The other is a coordination, which lets them be worked on together while each stays on its own branch. Which is the maintainer's to decide.
+Sometimes one feature cannot be built or tested without another that is not yet released. The answer is a coordination, which lets them be worked on together while each stays on its own branch. The second is not left waiting for the first to be released, and no one's word is needed to make the coordination.
 
 A coordination has two parts.
 
@@ -26,9 +26,9 @@ The rules for it:
 - **A member goes into `development` or `stage` only with, or after, the members it requires,** in the order they require. Its passing result was earned with them present and holds only with them present.
 - **The members may be released together, or held until they are ready.** That is the maintainer's choice of release list, as for any feature.
 - **One agent may hold every member and the coordination branch.** Where several agents hold the members, one of them holds the coordination branch's folder, and the coordination says which.
-- **It is temporary.** When every member has been released, the coordination is closed and the branch has done its work.
+- **It lasts as long as it is needed, and a feature may join it at any time,** a new one included. It is where features that depend on unreleased work are built and reworked; the work itself is still committed on each feature's own branch and merged into the coordination branch to be built and tested together. When every member has been released, the coordination is closed and the branch has done its work.
 - **Conflicts between members are met here first.** With reuse of recorded resolutions on, a conflict resolved on the coordination branch is replayed when the members meet again on `development` and `stage`.
 
 Two kinds of branch hold merges and no work of their own, and differ in where they end: the coordination branch, which is never merged anywhere; and the `merge/<feature id>-into-<branch>` branch made to resolve a conflict, which exists to be merged into `development` or `stage` by pull request.
 
-Drawn from Lucidex Group's development standards, as they stood on November 28, 2026.
+Drawn from Lucidex Group's development standards, as they stood on November 30, 2026.
