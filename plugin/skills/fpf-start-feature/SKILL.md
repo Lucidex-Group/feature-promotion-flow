@@ -20,11 +20,11 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
    git worktree add -b feature/<id>-<name> ~/Development/worktrees/<Project>/feature-<id>-<name> origin/main
    ```
 
-   Use `fix/` in place of `feature/` where that is what the work is. If the work truly needs another unreleased feature, or something that is only on `development`, stop: say so and let the maintainer decide. Nothing is ever cut from or built on `development`. Do not work around it by building on another feature's branch.
+   Use `fix/` in place of `feature/` where that is what the work is. If the work needs another unreleased feature, or something that is only on `development` (which came there from a feature's own branch), do not stop and do not wait for a release, and ask no one. Cut this feature as above and tie it to the feature it needs in a coordination (the `feature-promotion-flow` skill): the two are tested together on the coordination branch, and each goes to `development`, `stage` and `main` from its own branch. Nothing is ever cut from or built on `development`, or on another feature's branch.
 6. **Turn on reuse of recorded resolutions** in this clone if it is not on: `git config rerere.enabled true`.
 7. **Work in the feature's folder.** It is where the feature is built and tested. Commit there as often as you need to.
 8. **Where a person wants to see the work, run the feature's build for them** from the feature's folder, before or after it is tested. Run it apart from anything released that is in use, with data of its own and never the real data, say how to reach it, and build it again when the code changes. It is what a developer does while working on a feature, and it is not a step of the testing process.
 
 When the feature's code is written, go on with the `fpf-build-to-development` skill: the feature pulls `main` before it is first tested.
 
-Drawn from Lucidex Group's development standards, as they stood on November 28, 2026.
+Drawn from Lucidex Group's development standards, as they stood on November 30, 2026.
