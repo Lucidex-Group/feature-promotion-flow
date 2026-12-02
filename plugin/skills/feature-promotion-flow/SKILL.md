@@ -13,7 +13,7 @@ This skill and its procedures are the process alone. A project may add to it in 
 
 A project uses Feature Promotion Flow when it has `development` and `stage` branches, or its instruction file says so. The maintainer can say it is not necessary for a particular project. There, none of this applies.
 
-**Three words for who decides.** *The maintainer* decides what is released: names the release list, answers code review findings, gives the word to promote, and authorizes resets, tags and repository settings. *The product owner* decides what is built: orders the backlog, agrees stories and scenarios, and accepts decisions about how the product behaves. *The user* is the person directing the work in the conversation: the one an agent asks, and whose word governs. On a project where one person holds all three, that person is the user, and an agent takes the user's word for each. Where a project names someone else as maintainer or product owner, that decision is theirs.
+**Three words for who decides.** *The maintainer* decides what is released: confirms or changes the release list an agent recommends, answers code review findings, gives the word to promote, and authorizes resets, tags and repository settings. *The product owner* decides what is built: orders the backlog, agrees stories and scenarios, and accepts decisions about how the product behaves. *The user* is the person directing the work in the conversation: the one an agent asks, and whose word governs. On a project where one person holds all three, that person is the user, and an agent takes the user's word for each. Where a project names someone else as maintainer or product owner, that decision is theirs.
 
 ## The branches
 
@@ -125,7 +125,7 @@ Both can be reset to `main` when that serves the work. This is guidance, not a l
 Cases where a reset is usually right:
 
 - **Something has to come out.** A feature on `development` is abandoned, or its merge is in the others' way; a feature has failed on `stage`.
-- **After a release, for `development`.** What it held is by then mostly released; it is reset to `main` and the features still in progress are merged again. The maintainer's word to promote covers it.
+- **After a release, for `development`.** What it held is by then mostly released; it is reset to `main` and the features still in progress are merged again. It is named in the question to promote, so that the maintainer's word covers it.
 - **A clean start is needed.** Before a hotfix, `stage` is reset so that the fix travels alone. Before a release is built on it, `stage` is reset if it holds anything `main` does not.
 - **The branch is to show one thing.** `development` is rebuilt from a release list so that people can look at that release wherever `development` is deployed. No test is run there.
 - **The branch can no longer be trusted.** It has taken a merge it should not have, or so much has gone wrong on it that finding the cause costs more than building it again.
@@ -152,4 +152,4 @@ The Git features the method uses, with what each does, are in [reference/git-fea
 
 Every step is plain Git.
 
-Drawn from Lucidex Group's development standards, as they stood on November 30, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.
