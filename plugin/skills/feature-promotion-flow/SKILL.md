@@ -65,7 +65,7 @@ Building to `development` is fast and choosing for `stage` is strict, on purpose
 
 This table is the one statement of what is tested, where, and what starts it. The procedures give the commands for each step and name the step by its number; where anything else disagrees with this table, the table is right. A step is taken when what starts it has happened, and not otherwise: nothing here is run again on code that has not changed.
 
-Before the work, where possible, the maintainer names the release list: the features the release is to hold. It is kept where the project's instruction file says; where that names no place, the agent assembling the release keeps it as the maintainer gave it and says it back at each check.
+Before the work, where possible, an agent recommends the release list, the features the release is to hold, and the maintainer confirms or changes it (the `fpf-release` skill). It is kept where the project's instruction file says; where that names no place, the agent assembling the release keeps it as the maintainer gave it and says it back at each check.
 
 | Step | Where | What starts it | Who | What is done |
 | --- | --- | --- | --- | --- |

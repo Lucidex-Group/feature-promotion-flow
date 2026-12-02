@@ -510,7 +510,7 @@ ELIGIBLE = [
 
 
 def eligible():
-    return (f'<ul class="gives five">{cards(ELIGIBLE)}</ul><p class="note">The release list is recommended by an agent, from the work that is ready or further along, its priority and its size, each feature with a reason of its own, and the maintainer confirms or changes it. It binds nothing: a feature on no list can still be released. Each time a feature on it is merged into <code>development</code>, and each time the list changes, it is checked against this bar, and the maintainer is told that every feature meets it or which lacks what. That agent may have built part of the release, so the fresh QA agent confirms what it said. '
+    return (f'<ul class="gives five">{cards(ELIGIBLE)}</ul><p class="note">The release list is recommended by an agent, from the work that is ready or further along, its priority and its size, each feature with a reason of its own, and the maintainer confirms or changes it. It binds nothing: the maintainer may put on it a feature that was on no list, and it is checked like the rest. Each time a feature on it is merged into <code>development</code>, and each time the list changes, it is checked against this bar, and the maintainer is told that every feature meets it or which lacks what. That agent may have built part of the release, so the fresh QA agent confirms what it said. '
             'If the maintainer includes a feature below the bar, that is the maintainer\'s decision, given with what the feature lacked in front of them, and QA reports what it lacked as not verified.</p>')
 
 
@@ -557,7 +557,7 @@ TESTING = [
 
 def testing():
     rows = ''.join(f'<tr class="c-{c}"><td><b>{esc(s)}</b></td><td>{esc(w)}</td><td>{esc(who_)}</td><td>{esc(d)}</td></tr>' for c, s, w, who_, d in TESTING)
-    return ('<p class="note">Before the work, where possible, an agent recommends the release list, the features the release is to hold, each with a reason, and the maintainer confirms or changes it. The list binds nothing: a feature on no list can still be released. It is kept where the project\'s own instructions say; where they name no place, the agent assembling the release keeps it as the maintainer gave it and says it back at each check.</p>'
+    return ('<p class="note">Before the work, where possible, an agent recommends the release list, the features the release is to hold, each with a reason, and the maintainer confirms or changes it. The list binds nothing: the maintainer may put on it a feature that was on no list, and it is checked like the rest, so that a release can always be made, even of one feature. It is kept where the project\'s own instructions say; where they name no place, the agent assembling the release keeps it as the maintainer gave it and says it back at each check.</p>'
             '<div class="tablewrap"><table class="testing"><thead><tr><th>Step</th><th>What starts it</th><th>Who</th><th>What is done</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>'
             '<p class="note"><b>Every released scenario is tested again at every release.</b> Not every piece of work is worked on in every release, but the suite run on <code>stage</code> holds the tests of everything already released, so all of it is tested each time. That is a feature of the method, and it is why the whole suite runs on <code>stage</code> and nowhere earlier.</p>'
