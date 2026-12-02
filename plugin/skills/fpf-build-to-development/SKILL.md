@@ -27,7 +27,7 @@ The whole set is run again only when a rework changes the feature's code. A pull
 
 A feature is code reviewed on its own branch, and its findings answered, before it goes into `development`, so that it is merged once. A code review is required before a feature is eligible for `stage`.
 
-1. **Have the code reviewed** by an agent that did not write it. A second model is better than a second session of the same one.
+1. **Have the code reviewed** by an agent that did not write it, of a different kind of model from the one that wrote it wherever one is available. Where none is available, another session of the same model reviews it, and the review says so.
    - It reads the feature's own code and tests: what changed on the branch since it was cut. It runs nothing.
    - The reviewer first reads what is already settled: the project's decisions and the code reviews of earlier features. A finding already rejected is not raised again unless something has changed.
 2. **Verify every finding against the source** before accepting it: the file and the line.
@@ -67,7 +67,7 @@ A rework is code reviewed again only when it fixed a defect or a risk. That code
 
 ## Eligible for `stage`
 
-A feature is eligible only when all of these hold. Say what a feature lacks; never choose the release list.
+A feature is eligible only when all of these hold. Say what a feature lacks. The release list is recommended when the release is planned, and is the maintainer's to confirm (the `fpf-release` skill).
 
 - Its work names its scenarios, or says why it has none; naming none, with no reason, does not meet this. Its tests pass in the feature's own folder for the feature's own code as it stands: a run made before the feature's code last changed does not count, and the tests are run again. A pull that brought in what was released does not make a run out of date.
 - Its code has been reviewed by an agent that did not write it, and each finding has been dealt with as its kind requires.
@@ -77,4 +77,4 @@ A feature is eligible only when all of these hold. Say what a feature lacks; nev
 
 A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
 
-Drawn from Lucidex Group's development standards, as they stood on November 30, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.
