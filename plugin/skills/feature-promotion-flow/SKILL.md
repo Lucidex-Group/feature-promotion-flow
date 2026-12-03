@@ -56,6 +56,7 @@ Where a piece of work stands is read from the merges, not set by hand: which of 
 - **For work the user has said to work,** push the feature branch, open its pull request into `development` and merge it.
 - **Everything else on a Git host waits for the maintainer's word:** pull requests into `stage` and `main`, resets, tags and settings. The maintainer's confirmation of the release list covers its pull requests into `stage` and each reset and rebuild of `stage` until it can be merged. Promotion waits for its own word.
 - Clear a shared branch with `git push --force-with-lease`, never a plain force.
+- **A point that waits on the maintainer's or the product owner's word may be switched off for a project,** by the maintainer, in the project's settings. Each is on unless the maintainer has switched it off. Switched off, it is passed by the rule or the judge's question the project records for it, and every passing is recorded with what decided it. Two refuse when switched off and never accept: a risk is fixed, never accepted, and a feature below the bar never reaches `stage`. The points and their off rules are in [reference/points-that-wait.md](reference/points-that-wait.md).
 
 ## Two standards
 
@@ -154,4 +155,4 @@ The Git features the method uses, with what each does, are in [reference/git-fea
 
 Every step is plain Git.
 
-Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 3, 2026.

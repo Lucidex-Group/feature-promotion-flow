@@ -110,4 +110,4 @@ Do this:
 Fix nothing, commit nothing and push nothing. Do not write in any message file the project's agents share. Report to the agent that started you: the commit checked, the result for each scenario, what you checked by hand, and what you could not do.
 ```
 
-Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 3, 2026.
