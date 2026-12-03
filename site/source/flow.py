@@ -95,7 +95,7 @@ def dot_tip(cls, bid, kind):
     return f'A commit on {bid}. Commit as often as needed.', None
 
 
-READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
+READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behavior. A ready feature holds three to six scenarios and can be built and released on its own, or, as a member of a coordination, with the members it requires; bigger work is split while it is refined. A fix is not held to this: it may restore a single scenario. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
 SUITE_SAY = 'The suite\'s run: the project\'s whole suite is run on stage, once, by the agent assembling the release. It is mechanical, and each command and its result is noted. It is run again only if stage changes.'
 SUITE_TIP = 'The suite\'s run: the project\'s whole suite, run once on the named commit of stage, taken from GitHub without a local branch. Each command and its result is noted.'
 QA_SAY = 'QA: a fresh agent that has built nothing in the project reads each scenario the release names against the tests that name it, checks by hand what they do not check, and gives a result for each. It starts from the suite\'s results and does not run the suite. It reports to the agent that started it, and fixes nothing and pushes nothing.'
@@ -147,7 +147,7 @@ def road():
     f.link('feat', 542, A, 610, D); f.dot('dev', 610, D, 'm')
     f.link('feat', 622, B, 668, D); f.dot('dev', 668, D, 'm')
     f.label(640, D + 28, 'merged; nothing is run')
-    f.step('Feature A is on the release list the maintainer named. Once it is on development and meets the bar for stage, and the maintainer has confirmed the list, it is merged into stage from its own branch, so it arrives without feature B. Nothing is built or run anywhere first.')
+    f.step('Feature A is on the release list the maintainer confirmed. Once it is on development and meets the bar for stage, and the maintainer has confirmed the list, it is merged into stage from its own branch, so it arrives without feature B. Nothing is built or run anywhere first.')
     f.link('feat', 690, A, 760, S); f.dot('stage', 760, S, 'm')
     f.label(752, A + 5, 'on the release list', 'start')
     f.step(SUITE_SAY)
@@ -180,7 +180,7 @@ def release():
     f.lane('dev', D, [(X0, 912)]); f.lane('stage', S); f.lane('main', M)
     for x, y in ((200, A), (212, B), (224, C)):
         f.dot('feat', x, y)
-    f.step('Before the work, the maintainer names the release list: A and C. Each of three features pulls main, passes its own tests in its own folder and is code reviewed on its own branch, with the findings answered. Then each pulls main again and is merged into development by its own pull request, once. Nothing is run on development; it is where any conflict between them shows. Each time a feature on the list lands, the list is checked: is each feature on development, and does it meet the bar for stage.')
+    f.step('Before the work, an agent recommends a release list, A and C, with a reason for each, and the maintainer confirms it. Each of three features pulls main, passes its own tests in its own folder and is code reviewed on its own branch, with the findings answered. Then each pulls main again and is merged into development by its own pull request, once. Nothing is run on development; it is where any conflict between them shows. Each time a feature on the list lands, the list is checked: is each feature on development, and does it meet the bar for stage.')
     for x, y in ((224, A), (238, B), (298, C)):
         f.dot('feat', x, y, 'q')
     for x, y in ((246, A), (306, B), (366, C)):
@@ -212,7 +212,7 @@ def rework():
     f.lane('feat', A, [(X0, 800)], 'feature A'); f.lane('dev', D); f.lane('stage', S)
     for x in (206, 244):
         f.dot('feat', x, A)
-    f.step('The feature is built, pulls main, and its own tests pass in its own folder. Before it is merged anywhere, its code is reviewed on its own branch by an agent that did not write it. The code review reads the feature\'s own code and tests, and reports findings.')
+    f.step('The feature is built, pulls main, and its own tests pass in its own folder. Before it is merged anywhere, its code is reviewed on its own branch by an agent that did not write it, of a different kind of model wherever one is available. The code review reads the feature\'s own code and tests, and reports findings.')
     f.dot('feat', 310, A, 'x', tip='The code review reports findings. The builder checks each one against the source, the file and the line, before accepting it.')
     f.label(310, A - 20, 'code review: findings', strong=True)
     f.step('The builder classifies each finding, and acts on its kind: a defect, a risk, a missing or weak test, untrue wording, design or style, or wrong. The reviewer\'s own label, blocking or not, is not the classification. The table below says what happens to each kind.')
@@ -266,7 +266,7 @@ def coordination():
     f.link('main', 394, M, 450, K); f.lane('coord', K, [(450, 850)])
     f.link('feat', 470, A, 516, K); f.dot('coord', 516, K, 'm')
     f.link('feat', 500, B, 556, K); f.dot('coord', 556, K, 'm')
-    f.step('The members are tested together in the coordination branch\'s folder. A run made here says that it was made here, and names the commit of each member it was run with.')
+    f.step('The members are tested together in the coordination branch\'s folder. A run made here says that it was made here, and names the commit of each member it was run with. Each member is merged as soon as its own tests pass, so that clashes show early, and each merge runs only that member\'s tests and those of what it touches; the run together that counts is made once every member on the release list has been code reviewed, and again only if a member changes after that.')
     f.dot('coord', 612, K, 'q'); f.label(612, K - 20, 'tested together')
     f.step('A fix is never written on the coordination branch. It is written on the member\'s own branch, and the member is merged into the coordination branch again, until they work together. The earlier result is then out of date, and the tests are run there again.')
     f.dot('feat', 650, A)
@@ -364,7 +364,7 @@ def loop():
     f.rdot('feat', .24, A, 'q')
     f.rlink('feat', .272, A, .30, D); f.rdot('dev', .30, D, 'm')
     f.num(.318, D + 21, 2); f.out(.29, '2  tested, code reviewed,\nmerged into development')
-    f.step('The maintainer has named the release list. Once every feature on it meets the bar and the list is confirmed, each is merged into stage from its own branch, in the order it first went into development.')
+    f.step('The maintainer has confirmed the release list an agent recommended. Once every feature on it meets the bar, each is merged into stage from its own branch, in the order it first went into development.')
     f.rlink('feat', .415, A, .455, S); f.rdot('stage', .455, S, 'm')
     f.num(.478, S + 21, 3); f.out(.44, '3  on the\nrelease list')
     f.step(SUITE_SAY + ' ' + QA_SAY)
@@ -483,7 +483,7 @@ def folders():
 WHO = [
     ('Commit on a feature', 'free', 'As often as needed'),
     ('Push a feature, then open and merge its pull request into development', 'free', 'For work the user has said to work, once its code review is answered. A feature already on development is merged again after rework'),
-    ('Open a pull request into stage', 'word', 'The maintainer names the release list. The maintainer\'s confirmation of the list covers its pull requests into stage. Including a feature below the bar is the maintainer\'s decision'),
+    ('Open a pull request into stage', 'word', 'An agent recommends the release list and the maintainer confirms or changes it. The maintainer\'s confirmation of the list covers its pull requests into stage. Including a feature below the bar is the maintainer\'s decision'),
     ('Promote stage to main, and tag the release', 'word', 'The maintainer\'s word to promote is acceptance. The agent that assembled stage performs it'),
     ('Rebuild development after a release, or bring main into it after a hotfix', 'word', 'Covered by the maintainer\'s word to promote'),
     ('Reset development', 'word', 'When that serves the work: usually after a release, when something has to come out of it, or to show a release running before stage is built'),
@@ -502,20 +502,20 @@ def who():
 
 ELIGIBLE = [
     ('Its scenarios pass', 'Its work names its scenarios, or says why it has none; naming none, with no reason, does not meet this. Its tests pass in the feature\'s own folder for the feature\'s own code as it stands: a run made before the feature\'s code last changed does not count, and the tests are run again. A pull that brought in what was released does not make a run out of date. For a member of a coordination whose tests cannot pass alone, a passing run from the coordination branch\'s folder stands in its place when it names the commit of each member and no member has changed since.'),
-    ('Its code is reviewed', 'By an agent that did not write it, with each finding dealt with as its kind requires. A finding put to the maintainer keeps the feature out until it is answered, to fix it or to accept it as it is.'),
+    ('Its code is reviewed', 'By an agent that did not write it, of a different kind of model wherever one is available, with each finding dealt with as its kind requires. A finding put to the maintainer keeps the feature out until it is answered, to fix it or to accept it as it is.'),
     ('It stands alone', 'It holds no other unreleased feature\'s commits. A member of a coordination is chosen only with, or after, the members it requires.'),
     ('No open defect', 'None is known against it.'),
-    ('Its decisions are accepted, and its story agreed', 'Every decision it rests on is accepted by the product owner. Any story an agent wrote for it has been seen and agreed by the product owner: a feature built from a story an agent wrote itself may be built to development, and waits at stage until then.'),
+    ('Its decisions are accepted, and its story agreed', 'Every decision it rests on is accepted by the product owner. Any story an agent wrote for it has been seen and agreed by the product owner: a feature built from a story an agent wrote itself may be built to development, and waits at stage until then. It is put to the product owner before building starts wherever possible.'),
 ]
 
 
 def eligible():
-    return (f'<ul class="gives five">{cards(ELIGIBLE)}</ul><p class="note">The release list is the maintainer\'s choice. Each time a feature on it is merged into <code>development</code>, and each time the list changes, it is checked against this bar, and the maintainer is told that every feature meets it or which lacks what; the agent never chooses the list. That agent may have built part of the release, so the fresh QA agent confirms what it said. '
+    return (f'<ul class="gives five">{cards(ELIGIBLE)}</ul><p class="note">The release list is recommended by an agent, from the work that is ready or further along, its priority and its size, each feature with a reason of its own, and the maintainer confirms or changes it. It binds nothing: the maintainer may put on it a feature that was on no list, and it is checked like the rest. Each time a feature on it is merged into <code>development</code>, and each time the list changes, it is checked against this bar, and the maintainer is told that every feature meets it or which lacks what. That agent may have built part of the release, so the fresh QA agent confirms what it said. '
             'If the maintainer includes a feature below the bar, that is the maintainer\'s decision, given with what the feature lacked in front of them, and QA reports what it lacked as not verified.</p>')
 
 
 RESET_USUALLY = [
-    ('After a release, for development', 'What it held is by then mostly released. It is reset to main and the features still in progress are merged again. The maintainer\'s word to promote covers it.'),
+    ('After a release, for development', 'What it held is by then mostly released. It is reset to main and the features still in progress are merged again. It is named in the question to promote, so that the maintainer\'s word covers it.'),
     ('Something has to come out', 'A feature on development is abandoned, or its merge is in the others\' way; a feature has failed on stage.'),
     ('A clean start is needed', 'Before a hotfix, stage is reset so that the fix travels alone. Before a release is built on it, stage is reset if it holds anything main does not.'),
     ('The branch is to show one thing', 'development is rebuilt from a release list so that people can look at that release wherever development is deployed. No test is run there.'),
@@ -536,12 +536,13 @@ def resets():
             f'<ul class="gives two">{cards(RESET_USUALLY)}</ul>'
             '<h3 class="sub">It is usually better left running</h3>'
             f'<ul class="gives plain">{cards(RESET_SELDOM)}</ul>'
+            '<p class="note">Before <code>development</code> is reset, for any reason, what it taught is recorded, where the project\'s instruction file says its work is kept: the conflicts met there and how they were resolved, what failed, and anything that surprised. The reset removes the evidence.</p>'
             '<p class="note">After a reset, the features that should still be there are merged again, each from its own branch by pull request, and everyone is told, so that anyone with a copy takes it from GitHub again.</p>')
 
 
 TESTING = [
     ('feat', '1. Pull main into the feature', 'The feature\'s code is written, and it is about to be tested for the first time.', 'The agent that built it', 'main as it is on GitHub is merged into the feature, so that it is tested on what is released.'),
-    ('feat', '2. Test the feature', 'The feature\'s code is written and about to be reviewed, or a rework has changed it. A pull does not start it.', 'The agent that built it', 'The code is committed, and all of the feature\'s own tests, those that name its scenarios, are run in its folder. While the code is being written, only the tests of the scenarios a change touches are run, with a quick build.'),
+    ('feat', '2. Test the feature', 'The feature\'s code is written and about to be reviewed, or a rework has changed it. A pull does not start it.', 'The agent that built it', 'The code is committed, and all of the feature\'s own tests, those that name its scenarios, are run in its folder. Each scenario\'s test is written first, from the scenario\'s words, and seen to fail before the code that makes it pass. While the code is being written, only the tests of the scenarios a change touches are run, with a quick build. The project\'s whole suite is never run for a feature or a merge, only on stage.'),
     ('feat', '3. Review the feature\'s code', 'Its tests pass and its code has not been reviewed. Or a rework has fixed a defect or a risk.', 'An agent that did not write the code; the builder answers', 'The feature\'s own code and tests are read, and each finding is answered by its kind. Nothing is run.'),
     ('dev', '4. Merge the feature into development', 'Its tests pass and every finding is answered. Or a feature already there has been reworked.', 'The agent that built it', 'The feature pulls main, is pushed, and is merged by pull request. Nothing is run on development.'),
     ('dev', '5. Check the release list', 'A feature on the list has just been merged into development. Or the maintainer has changed the list.', 'The agent that merged the feature; the maintainer owns the list', 'Each feature on the list is checked: it is on development, and it meets the bar for stage. The maintainer is told that all do, or which lacks what. Nothing is run.'),
@@ -550,14 +551,14 @@ TESTING = [
     ('stage', '8. QA', 'The suite has passed on stage.', 'A fresh agent that has built nothing in the project', 'Each scenario is read against the tests that name it; what the tests do not check is checked by hand; a result is given for every scenario. It does not run the suite.'),
     ('stage', '9. A failure on stage', 'Step 7 or step 8 reports a failure.', 'The agent assembling the release, without waiting; the feature\'s builder fixes', 'The failure is recorded against its feature. Usually the feature comes off and stage is rebuilt; a small fix may be merged on top. Then step 7 again, and step 8 for the feature that was fixed; after a feature comes off, QA\'s results for the rest stand.'),
     ('stage', '10. What QA observed outside the scenarios', 'QA\'s report names something wrong that fails no scenario.', 'The maintainer', 'The maintainer says: release as it is and put it in the backlog, or treat it as a failure (step 9).'),
-    ('main', '11. Acceptance', 'QA has reported and every failure is dealt with.', 'The maintainer', 'QA\'s report is put in front of the maintainer, who gives the word to promote. It covers step 12.'),
-    ('main', '12. Promote', 'The maintainer\'s word.', 'The agent that assembled stage', 'stage is merged into main by pull request and tagged. development is usually rebuilt: reset to main, with the features still in progress merged again; where it is left running, main is merged into it. Nothing is run.'),
+    ('main', '11. Acceptance', 'QA has reported and every failure is dealt with.', 'The maintainer', 'QA\'s report is put in front of the maintainer, who is asked for the word to promote in one question that names what step 12 does, the reset of development included. The answer covers step 12.'),
+    ('main', '12. Promote', 'The maintainer\'s word.', 'The agent that assembled stage', 'stage is merged into main by pull request and tagged. What development taught is recorded, and it is usually rebuilt: reset to main, with the features still in progress merged again; where it is left running, main is merged into it. Nothing is run.'),
 ]
 
 
 def testing():
     rows = ''.join(f'<tr class="c-{c}"><td><b>{esc(s)}</b></td><td>{esc(w)}</td><td>{esc(who_)}</td><td>{esc(d)}</td></tr>' for c, s, w, who_, d in TESTING)
-    return ('<p class="note">Before the work, where possible, the maintainer names the release list: the features the release is to hold. It is kept where the project\'s own instructions say; where they name no place, the agent assembling the release keeps it as the maintainer gave it and says it back at each check.</p>'
+    return ('<p class="note">Before the work, where possible, an agent recommends the release list, the features the release is to hold, each with a reason, and the maintainer confirms or changes it. The list binds nothing: the maintainer may put on it a feature that was on no list, and it is checked like the rest, so that a release can always be made, even of one feature. It is kept where the project\'s own instructions say; where they name no place, the agent assembling the release keeps it as the maintainer gave it and says it back at each check.</p>'
             '<div class="tablewrap"><table class="testing"><thead><tr><th>Step</th><th>What starts it</th><th>Who</th><th>What is done</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>'
             '<p class="note"><b>Every released scenario is tested again at every release.</b> Not every piece of work is worked on in every release, but the suite run on <code>stage</code> holds the tests of everything already released, so all of it is tested each time. That is a feature of the method, and it is why the whole suite runs on <code>stage</code> and nowhere earlier.</p>'
@@ -627,7 +628,7 @@ STEPS = [
     ('feat', 'Cut and built', 'A branch is cut from main as it is on GitHub and named for its work, one piece of work to a branch, in a folder of its own. Commits as often as needed.', ''),
     ('feat', 'Tested and code reviewed', 'It pulls main, and its own tests, those that name its scenarios, pass in its own folder. Then its code is reviewed on its own branch by an agent that did not write it, and each finding is answered.', ''),
     ('dev', 'Merged into development', 'It pulls main, and a pull request into development is merged without asking. Nothing is run there. Being here does not mean it will be released.', ''),
-    ('stage', 'On the release list', 'The maintainer names the release list, before the work where possible. Each time a feature on it lands, the list is checked against the bar for stage.', 'word'),
+    ('stage', 'On the release list', 'An agent recommends the release list and the maintainer confirms it, before the work where possible. Each time a feature on it lands, the list is checked against the bar for stage.', 'word'),
     ('stage', 'Built on stage', 'Once every feature on the list meets the bar and the list is confirmed, one pull request into stage for each, in the order they first went into development. No candidate is built first.', ''),
     ('stage', 'Run and checked', 'The whole suite is run on stage, once, and reports its regression count. Then QA: a fresh agent that has built nothing in the project reads each scenario against its tests and checks by hand what they miss.', ''),
     ('main', 'Promoted', 'QA\'s report is put in front of the maintainer. On the maintainer\'s word stage is promoted to main and tagged, and development is rebuilt from main.', 'word'),
@@ -662,7 +663,7 @@ KEY = (
 )
 
 GIVES = [
-    ('A release is named, not inherited', 'Being on development does not put a feature in a release. The maintainer, the person who decides what is released, names the release list feature by feature.'),
+    ('A release is named, not inherited', 'Being on development does not put a feature in a release. The maintainer, the person who decides what is released, confirms or changes, feature by feature, the release list an agent recommends.'),
     ('Nothing is run on development', 'It is where features are merged and their conflicts show. The release\'s features are run together once, on stage.'),
     ('Many features at once', 'Every feature is built to stand alone, so several people or agents can build at the same time, each in a folder of its own (a Git worktree).'),
     ('What is verified is what ships', 'stage holds the release list and nothing else, run and checked as a whole. Nothing is changed on stage itself.'),
@@ -770,7 +771,7 @@ AI = [
      'The method holds work to two standards: fast into development, strict at stage. Instability is meant to be met at that gate, before a release, with each feature small and independent.', ''),
     ('Running agents in parallel just moves the conflicts to merge time.',
      'Practitioners report that separate folders stop agents overwriting each other but do not prevent conflicts, that two agents told to work the backlog pick the same task, and that the person ends up as the coordination layer.',
-     'One piece of work to a branch, each in a folder of its own, and before starting an agent makes sure no other agent holds the same work. development is where conflicts are meant to surface, and a conflict resolved once is replayed by Git\'s recorded resolutions. The work can be split across sessions that run side by side: one refines ahead of the builders, writing each story and its scenarios and putting them to the product owner, so that work is ready before anyone takes it; several build, each in its own folder; and the suite\'s run on stage and QA are made from a folder of their own, so that a release does not hold up the builders.',
+     'One piece of work to a branch, each in a folder of its own, and before starting an agent makes sure no other agent holds the same work. development is where conflicts are meant to surface, and a conflict resolved once is replayed by Git\'s recorded resolutions. The work can be split across sessions that run side by side: one refines ahead of the builders, writing each story and its scenarios, putting them to the product owner and giving each piece of work a rough size, XS to XL, so that work is ready before anyone takes it; several build, each in its own folder; and the suite\'s run on stage and QA are made from a folder of their own, so that a release does not hold up the builders. Before several builders start on pieces that plug into the same place, the plan names the shared seams, the points every piece registers with and any reading they share, and one piece builds them first or the plan fixes them, so that builders do not each invent their own.',
      'The flow does not say how work is assigned. That is the project\'s to arrange, by whatever means it has.'),
     ('Who wrote this, and can we prove it?',
      'There are new tools for attributing lines to an AI, and no accepted standard yet for naming one in a commit.',
@@ -801,11 +802,12 @@ SETUP = [
      'Both are permanent. <code>development</code> receives features to be merged, and <code>stage</code> receives the release list.',
      'git fetch origin\ngit push origin origin/main:refs/heads/development origin/main:refs/heads/stage'),
     ('Protection of <code>main</code> on GitHub',
-     'Force pushes are blocked and deletion is blocked. It changes only by a pull request, from <code>stage</code>.', ''),
+     'Force pushes are blocked and deletion is blocked. It changes only by a pull request, from <code>stage</code>. GitHub cannot limit it to changes from <code>stage</code>, so that part holds by practice, and a private repository on GitHub\'s free plan has no protection at all; the project\'s instruction file says what the host does not enforce.', ''),
     ('Protection of <code>development</code> and <code>stage</code>',
-     'They change only by a pull request, and deletion is blocked. A force push is allowed only to whoever resets one of them to <code>main</code>.', ''),
+     'They change only by a pull request, and deletion is blocked. A force push is allowed only to whoever resets one of them to <code>main</code>, as a bypass of a rule that blocks it; until it is decided who that is, force pushes are left allowed.', ''),
     ('The repository\'s merge settings',
-     'Merge commits only, with squash merging and rebase merging turned off, so a pull request cannot be merged any other way. A branch is not required to be up to date before merging, since that would need <code>development</code> or <code>stage</code> merged into the feature.', ''),
+     'Merge commits only, with squash merging and rebase merging turned off, so a pull request cannot be merged any other way. A branch is not required to be up to date before merging, since that would need <code>development</code> or <code>stage</code> merged into the feature.',
+     'gh api -X PATCH repos/<account>/<project> -F allow_merge_commit=true -F allow_squash_merge=false -F allow_rebase_merge=false'),
     ('Reuse of recorded resolutions, once per clone',
      'A conflict resolved once is replayed when the same feature meets it again, on <code>stage</code> or after a reset, in the clone that recorded it.',
      'git config rerere.enabled true'),
@@ -816,7 +818,7 @@ SETUP = [
 KEPT = [
     ('Before a branch exists', 'What is to be built, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault.'),
     ('At the feature', 'The test run and the commit it was run on. The code review: the decision, and each finding with its kind and how it ended, and how much rework it caused.'),
-    ('The release list', 'The features the release is to hold, as the maintainer named them, kept where the maintainer and the agents read the same list.'),
+    ('The release list', 'The features the release is to hold, as an agent recommended them and the maintainer confirmed or changed them, kept where the maintainer and the agents read the same list.'),
     ('At stage', 'The suite\'s run: the commit, each command with its result, and the regression count. QA\'s report: the result for each scenario, what was checked by hand, and what could not be done.'),
     ('At promotion', 'The maintainer\'s word to promote, and the release\'s two tags on main.'),
 ]
@@ -958,7 +960,7 @@ def doc():
          fig(rollback(), 'Putting production back is a deployment and changes nothing in Git. The reset of <code>stage</code> and the steps after a release are as in the hotfix above and are left out of this drawing.')),
         (5, 'conflict', 'Resolving a conflict',
          'Whoever opened the pull request resolves the conflict. Nothing is pushed to <code>development</code> or <code>stage</code> to get round one.',
-         fig(conflict(), 'The same means serves <code>stage</code>. The merge is made on a machine, so Git\'s reuse of recorded resolutions (rerere, turned on once per clone) applies: the same conflict, resolved once, is replayed when it comes up again on that machine. The recordings are kept per clone, and Git has no means of sharing them, so a conflict resolved on <code>development</code> is replayed on <code>stage</code> only from the same clone; from another, it is resolved again. <code>stage</code> is the first place the release\'s features are together without the rest, so a conflict between them may first show there. A merge branch is for a real conflict, and it is the one branch ever cut from <code>development</code> or <code>stage</code>.') + conflict_notes()),
+         fig(conflict(), 'The same means serves <code>stage</code>. The merge is made on a machine, so Git\'s reuse of recorded resolutions (rerere, turned on once per clone) applies: the same conflict, resolved once, is replayed when it comes up again on that machine. The recordings are kept per clone, and Git has no means of sharing them, so a conflict resolved on <code>development</code> is replayed on <code>stage</code> only from the same clone; from another, it is resolved again. <code>stage</code> is the first place the release\'s features are together without the rest, so a conflict between them may first show there. A merge branch is for a real conflict, and it is the one branch ever cut from <code>development</code> or <code>stage</code>. It is deleted once its pull request is merged and the release that carries the feature is promoted.') + conflict_notes()),
         (5, 'coordination', 'Features that require each other',
          'Sometimes one feature cannot be built or tested without another that is not yet released, or features work together only with a change that is right only with the others present. The answer is a coordination, which lets them be worked on together while each stays on its own branch. No one\'s word is needed to make one, and the later feature never waits for the first to be released. A coordination is where features that depend on unreleased work are built and reworked: it lasts as long as it is needed, and a feature may join it at any time, a new one included. The work itself is still committed on each feature\'s own branch.',
          fig(coordination(), 'A member\'s passing result was earned with the other members present, so it goes into <code>development</code> or <code>stage</code> only with, or after, the members it requires.') + mergeonly()),

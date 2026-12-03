@@ -16,7 +16,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 
 ## The steps
 
-**Before step 5: the release list.** The maintainer names the features the release is to hold, before the work where the maintainer can, and may change the list at any time. Keep it where the project's instruction file says, so that the maintainer and the agents read the same list; where that names no place, keep it as the maintainer gave it and say it back at each check. Ask which part of the version moves.
+**Before step 5: the release list.** An agent recommends it, and the maintainer confirms or changes it. The agent planning the release recommends the features it is to hold, from the work that is ready or further along, its priority and its size, each with a reason of its own, and not only that it is ready. The maintainer confirms or changes the list, before the work where the maintainer can, and may change it at any time. The list binds nothing: the maintainer may put on it a feature that was on no list, and step 5 checks that feature like the rest, so that a release can always be made, even of one feature. Keep it where the project's instruction file says, so that the maintainer and the agents read the same list; where that names no place, keep it as the maintainer gave it and say it back at each check. Ask which part of the version moves.
 
 5. **Check the release list,** each time a feature on it is merged into `development`, and each time the list changes. It reads what is already written down and runs nothing. For each feature on the list:
    - it is merged into `development`;
@@ -48,7 +48,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 
    Either way `stage` has changed, so the suite is run on it again (step 7). After a fix, QA checks again (step 8), by a fresh agent started again with the brief, only the scenarios of the feature that changed and what its fix touched. After a feature comes off, QA's results for the features that remain stand, and it is not run again unless the suite's new run fails. Tell the maintainer what came out or was fixed, and why. A feature the maintainer did not choose never goes in.
 10. **Where QA observed something wrong that fails no scenario, put it to the maintainer** with QA's report. For each such observation the maintainer says: release as it is and put it in the backlog, or treat it as a failure (step 9). Where QA observed nothing of the kind, there is no step 10.
-11. **Put QA's report in front of the maintainer and wait for the word to promote.** A scenario reported as partly verified or with no test does not block; it is in front of the maintainer at the decision. That word is acceptance, and it covers step 12.
+11. **Put QA's report in front of the maintainer and wait for the word to promote.** A scenario reported as partly verified or with no test does not block; it is in front of the maintainer at the decision. Ask for it in one question that names what step 12 does, the reset of `development` included. The maintainer's answer is acceptance, and covers step 12.
 12. **Promote and tag, and bring `development` level with the release.** The agent that assembled `stage` performs the promotion. Nothing is run:
     ```
     gh pr create --base main --head stage --title "Merge branch 'stage' into main" --body "<what the release contains>"
@@ -60,7 +60,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
     ```
     The first tag is the version, the number of the pull request that promoted `stage`, and the date, such as `v0.6.0-pr142-2026-11-21`. The second is the bare version, for tools.
 
-    Then `development`, which the maintainer's word to promote covers. Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
+    Then `development`, named in the question at step 11. Before it is reset, record what it taught (under "Resetting `development` and `stage`" in the `feature-promotion-flow` skill). Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
     ```
     git fetch origin
     dev=$(git rev-list --first-parent origin/development)
@@ -110,4 +110,4 @@ Do this:
 Fix nothing, commit nothing and push nothing. Do not write in any message file the project's agents share. Report to the agent that started you: the commit checked, the result for each scenario, what you checked by hand, and what you could not do.
 ```
 
-Drawn from Lucidex Group's development standards, as they stood on November 30, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.
