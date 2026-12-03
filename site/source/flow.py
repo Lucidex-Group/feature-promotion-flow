@@ -95,7 +95,7 @@ def dot_tip(cls, bid, kind):
     return f'A commit on {bid}. Commit as often as needed.', None
 
 
-READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
+READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behavior. Ready work holds three to six scenarios and can be built and released on its own; bigger work is split while it is refined. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
 SUITE_SAY = 'The suite\'s run: the project\'s whole suite is run on stage, once, by the agent assembling the release. It is mechanical, and each command and its result is noted. It is run again only if stage changes.'
 SUITE_TIP = 'The suite\'s run: the project\'s whole suite, run once on the named commit of stage, taken from GitHub without a local branch. Each command and its result is noted.'
 QA_SAY = 'QA: a fresh agent that has built nothing in the project reads each scenario the release names against the tests that name it, checks by hand what they do not check, and gives a result for each. It starts from the suite\'s results and does not run the suite. It reports to the agent that started it, and fixes nothing and pushes nothing.'
@@ -266,7 +266,7 @@ def coordination():
     f.link('main', 394, M, 450, K); f.lane('coord', K, [(450, 850)])
     f.link('feat', 470, A, 516, K); f.dot('coord', 516, K, 'm')
     f.link('feat', 500, B, 556, K); f.dot('coord', 556, K, 'm')
-    f.step('The members are tested together in the coordination branch\'s folder. A run made here says that it was made here, and names the commit of each member it was run with. While they are being built, only the tests a change touches are run; the run together that counts is made once every member on the release list has been code reviewed, and again only if a member changes after that.')
+    f.step('The members are tested together in the coordination branch\'s folder. A run made here says that it was made here, and names the commit of each member it was run with. Each member is merged as soon as its own tests pass, so that clashes show early, and each merge runs only that member\'s tests and those of what it touches; the run together that counts is made once every member on the release list has been code reviewed, and again only if a member changes after that.')
     f.dot('coord', 612, K, 'q'); f.label(612, K - 20, 'tested together')
     f.step('A fix is never written on the coordination branch. It is written on the member\'s own branch, and the member is merged into the coordination branch again, until they work together. The earlier result is then out of date, and the tests are run there again.')
     f.dot('feat', 650, A)
@@ -505,7 +505,7 @@ ELIGIBLE = [
     ('Its code is reviewed', 'By an agent that did not write it, of a different kind of model wherever one is available, with each finding dealt with as its kind requires. A finding put to the maintainer keeps the feature out until it is answered, to fix it or to accept it as it is.'),
     ('It stands alone', 'It holds no other unreleased feature\'s commits. A member of a coordination is chosen only with, or after, the members it requires.'),
     ('No open defect', 'None is known against it.'),
-    ('Its decisions are accepted, and its story agreed', 'Every decision it rests on is accepted by the product owner. Any story an agent wrote for it has been seen and agreed by the product owner: a feature built from a story an agent wrote itself may be built to development, and waits at stage until then.'),
+    ('Its decisions are accepted, and its story agreed', 'Every decision it rests on is accepted by the product owner. Any story an agent wrote for it has been seen and agreed by the product owner: a feature built from a story an agent wrote itself may be built to development, and waits at stage until then. It is put to the product owner before building starts wherever possible.'),
 ]
 
 
@@ -536,13 +536,13 @@ def resets():
             f'<ul class="gives two">{cards(RESET_USUALLY)}</ul>'
             '<h3 class="sub">It is usually better left running</h3>'
             f'<ul class="gives plain">{cards(RESET_SELDOM)}</ul>'
-            '<p class="note">Before <code>development</code> is reset, for any reason, what it taught is recorded: the conflicts met there and how they were resolved, what failed, and anything that surprised. The reset removes the evidence.</p>'
+            '<p class="note">Before <code>development</code> is reset, for any reason, what it taught is recorded, where the project\'s instruction file says its work is kept: the conflicts met there and how they were resolved, what failed, and anything that surprised. The reset removes the evidence.</p>'
             '<p class="note">After a reset, the features that should still be there are merged again, each from its own branch by pull request, and everyone is told, so that anyone with a copy takes it from GitHub again.</p>')
 
 
 TESTING = [
     ('feat', '1. Pull main into the feature', 'The feature\'s code is written, and it is about to be tested for the first time.', 'The agent that built it', 'main as it is on GitHub is merged into the feature, so that it is tested on what is released.'),
-    ('feat', '2. Test the feature', 'The feature\'s code is written and about to be reviewed, or a rework has changed it. A pull does not start it.', 'The agent that built it', 'The code is committed, and all of the feature\'s own tests, those that name its scenarios, are run in its folder. While the code is being written, only the tests of the scenarios a change touches are run, with a quick build.'),
+    ('feat', '2. Test the feature', 'The feature\'s code is written and about to be reviewed, or a rework has changed it. A pull does not start it.', 'The agent that built it', 'The code is committed, and all of the feature\'s own tests, those that name its scenarios, are run in its folder. Each scenario\'s test is written first, from the scenario\'s words, and seen to fail before the code that makes it pass. While the code is being written, only the tests of the scenarios a change touches are run, with a quick build. The project\'s whole suite is never run for a feature or a merge, only on stage.'),
     ('feat', '3. Review the feature\'s code', 'Its tests pass and its code has not been reviewed. Or a rework has fixed a defect or a risk.', 'An agent that did not write the code; the builder answers', 'The feature\'s own code and tests are read, and each finding is answered by its kind. Nothing is run.'),
     ('dev', '4. Merge the feature into development', 'Its tests pass and every finding is answered. Or a feature already there has been reworked.', 'The agent that built it', 'The feature pulls main, is pushed, and is merged by pull request. Nothing is run on development.'),
     ('dev', '5. Check the release list', 'A feature on the list has just been merged into development. Or the maintainer has changed the list.', 'The agent that merged the feature; the maintainer owns the list', 'Each feature on the list is checked: it is on development, and it meets the bar for stage. The maintainer is told that all do, or which lacks what. Nothing is run.'),
@@ -771,7 +771,7 @@ AI = [
      'The method holds work to two standards: fast into development, strict at stage. Instability is meant to be met at that gate, before a release, with each feature small and independent.', ''),
     ('Running agents in parallel just moves the conflicts to merge time.',
      'Practitioners report that separate folders stop agents overwriting each other but do not prevent conflicts, that two agents told to work the backlog pick the same task, and that the person ends up as the coordination layer.',
-     'One piece of work to a branch, each in a folder of its own, and before starting an agent makes sure no other agent holds the same work. development is where conflicts are meant to surface, and a conflict resolved once is replayed by Git\'s recorded resolutions. The work can be split across sessions that run side by side: one refines ahead of the builders, writing each story and its scenarios, putting them to the product owner and giving each piece of work a rough size, XS to XL, so that work is ready before anyone takes it; several build, each in its own folder; and the suite\'s run on stage and QA are made from a folder of their own, so that a release does not hold up the builders.',
+     'One piece of work to a branch, each in a folder of its own, and before starting an agent makes sure no other agent holds the same work. development is where conflicts are meant to surface, and a conflict resolved once is replayed by Git\'s recorded resolutions. The work can be split across sessions that run side by side: one refines ahead of the builders, writing each story and its scenarios, putting them to the product owner and giving each piece of work a rough size, XS to XL, so that work is ready before anyone takes it; several build, each in its own folder; and the suite\'s run on stage and QA are made from a folder of their own, so that a release does not hold up the builders. Before several builders start on pieces that plug into the same place, the plan names the shared seams, the points every piece registers with and any reading they share, and one piece builds them first or the plan fixes them, so that builders do not each invent their own.',
      'The flow does not say how work is assigned. That is the project\'s to arrange, by whatever means it has.'),
     ('Who wrote this, and can we prove it?',
      'There are new tools for attributing lines to an AI, and no accepted standard yet for naming one in a commit.',
