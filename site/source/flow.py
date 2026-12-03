@@ -95,7 +95,7 @@ def dot_tip(cls, bid, kind):
     return f'A commit on {bid}. Commit as often as needed.', None
 
 
-READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behavior. Ready work holds three to six scenarios and can be built and released on its own; bigger work is split while it is refined. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
+READY = 'The work is readied: what is to be built is written down, with a story and scenarios where it is new behavior. A ready feature holds three to six scenarios and can be built and released on its own, or, as a member of a coordination, with the members it requires; bigger work is split while it is refined. A fix is not held to this: it may restore a single scenario. A fix names the scenario it restores, or adds one for the fault. Until then it is still backlog and has no branch.'
 SUITE_SAY = 'The suite\'s run: the project\'s whole suite is run on stage, once, by the agent assembling the release. It is mechanical, and each command and its result is noted. It is run again only if stage changes.'
 SUITE_TIP = 'The suite\'s run: the project\'s whole suite, run once on the named commit of stage, taken from GitHub without a local branch. Each command and its result is noted.'
 QA_SAY = 'QA: a fresh agent that has built nothing in the project reads each scenario the release names against the tests that name it, checks by hand what they do not check, and gives a result for each. It starts from the suite\'s results and does not run the suite. It reports to the agent that started it, and fixes nothing and pushes nothing.'
