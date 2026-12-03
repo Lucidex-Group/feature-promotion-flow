@@ -19,7 +19,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 1. **Pull `main` into the feature before it is first tested** (`git fetch origin`, then `git merge origin/main`, in the feature's folder), so that it is tested on what is released.
 2. **Commit the feature's code and run all of its own tests in its own folder:** the tests that name its scenarios. Note the commit they were run on. They pass before anything else here.
 
-While the code is being written, run only the tests of the scenarios the change touches, with a quick build; the feature's whole set is run here, once, when the code is ready for review. Prove each scenario at the lowest layer that can prove it: a unit test where one is enough, a slower test only for what needs the parts together.
+Write each scenario's test first, from the scenario's words, and see it fail before writing the code that makes it pass. While the code is being written, run only the tests of the scenarios the change touches, with a quick build; the feature's whole set is run here, once, when the code is ready for review. The project's whole suite is never run for a feature or for a merge: it is run on `stage`, in step 7 of the `fpf-release` skill. Prove each scenario at the lowest layer that can prove it: a unit test where one is enough, a slower test only for what needs the parts together.
 
 The whole set is run again only when a rework changes the feature's code. A pull does not start them, and neither does a release made since: the suite's run on `stage` covers how the feature sits with later releases.
 
