@@ -60,7 +60,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
     ```
     The first tag is the version, the number of the pull request that promoted `stage`, and the date, such as `v0.6.0-pr142-2026-11-21`. The second is the bare version, for tools.
 
-    Then `development`, named in the question at step 11. Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
+    Then `development`, named in the question at step 11. Before it is reset, record what it taught (under "Resetting `development` and `stage`" in the `feature-promotion-flow` skill). Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
     ```
     git fetch origin
     dev=$(git rev-list --first-parent origin/development)

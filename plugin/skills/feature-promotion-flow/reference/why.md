@@ -32,7 +32,7 @@ A step is taken when what starts it has happened, and not otherwise. A feature's
 
 Building one feature after another is slow. The work can be split across sessions, each in a folder of its own, so that they run side by side:
 
-- *Refining.* One session keeps ahead of the builders: it places new work under its use case, writes the story and its scenarios, and puts them to the product owner, so that work is ready before anyone takes it. A builder who takes ready work does not stop to ask.
+- *Refining.* One session keeps ahead of the builders: it places new work under its use case, writes the story and its scenarios, and puts them to the product owner, so that work is ready before anyone takes it. It gives each piece of ready work a rough size, XS, S, M, L or XL, and the sizes are calibrated against what the work of each size actually took. The estimate made when work starts stays. A builder who takes ready work does not stop to ask.
 - *Building.* Several builders work at once, each on its own piece of work, its own branch and its own folder. Each tests its own feature (steps 1 and 2 of the testing process); a feature that needs another unreleased feature is built with it in a coordination.
 - *Release testing.* The run of the whole suite on `stage` and QA are made from a folder of their own, by the agent assembling the release and a fresh QA agent, so that a release does not hold up the builders.
 
@@ -65,4 +65,4 @@ A feature never takes anything from `development` or `stage`, and a feature that
 
 The method says nothing about database migrations, or about fixing an older version while a newer one is out. It does not say how a release is deployed, and its rollback assumes the previous release can be deployed again. It does not say where a project keeps its backlog, its decisions or its code reviews: that is the project's to state.
 
-Drawn from Lucidex Group's development standards, as they stood on November 30, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.

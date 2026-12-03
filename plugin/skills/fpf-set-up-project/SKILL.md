@@ -25,24 +25,27 @@ Branch names are the standard ones. `<Project>` is the project's name.
    | Branch | Protection |
    | --- | --- |
    | `main` | Force pushes blocked. Deletion blocked. Changes only from a pull request, from `stage`. |
-   | `development`, `stage` | Changes only from a pull request. Deletion blocked. Force pushes allowed only to whoever resets them. |
+   | `development`, `stage` | Changes only from a pull request. Deletion blocked. Force pushes allowed only to whoever resets them, as a bypass of a rule that blocks them; until it is decided who that is, force pushes are left allowed. |
 
-   Where the host does not offer protection for the repository (GitHub does not, for a private repository on a free plan), say so plainly and write it in the project's instruction file: nothing then stops a direct push, and the rules hold only because whoever works there follows them.
+   **Say plainly what the host cannot enforce,** and write it in the project's instruction file, so that everyone knows which rules hold only because whoever works there follows them:
+   - GitHub cannot limit `main` to changes from `stage`; that holds by practice.
+   - GitHub offers no protection at all for a private repository on a free plan; nothing then stops a direct push.
 5. **Write what the project has to say for itself** in its instruction file. The skills leave these to the project:
    - That the project uses Feature Promotion Flow, and who the maintainer and the product owner are where they are not the user.
    - Where the work is kept: the backlog, with the scenarios of each piece of work; the code reviews; QA's reports; and the decisions.
    - Whether the project gives its work ids, which decides how a branch is named.
    - What the project's whole suite is, and how it is run.
+   - What the host does not enforce (step 4).
 6. **Set up the clone.** Once for each clone, on each machine:
    ```
    git config rerere.enabled true
    git config worktree.useRelativePaths true
    ```
    The first makes Git replay a conflict already resolved. The second lets another machine that shares the files use the same worktrees. Each feature an agent works on then has a folder of its own under `~/Development/worktrees/<Project>/`.
-7. **Check it.** `git fetch origin`, then confirm that `origin/development` and `origin/stage` are at the same commit as `origin/main`, and read the merge settings back from the host.
+7. **Check it.** `git fetch origin`, then confirm that `origin/development` and `origin/stage` are at the same commit as `origin/main`, and read the merge settings and the protection back from the host.
 
 A project that already has work in progress on other branches is a different matter: each such branch has to be looked at for what it was cut from, since a branch cut from anything but `main` carries other work with it. Put that to the maintainer before changing anything.
 
 Start the first piece of work with the `fpf-start-feature` skill.
 
-Drawn from Lucidex Group's development standards, as they stood on November 28, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.

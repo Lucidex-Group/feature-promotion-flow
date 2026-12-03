@@ -266,7 +266,7 @@ def coordination():
     f.link('main', 394, M, 450, K); f.lane('coord', K, [(450, 850)])
     f.link('feat', 470, A, 516, K); f.dot('coord', 516, K, 'm')
     f.link('feat', 500, B, 556, K); f.dot('coord', 556, K, 'm')
-    f.step('The members are tested together in the coordination branch\'s folder. A run made here says that it was made here, and names the commit of each member it was run with.')
+    f.step('The members are tested together in the coordination branch\'s folder. A run made here says that it was made here, and names the commit of each member it was run with. While they are being built, only the tests a change touches are run; the run together that counts is made once every member on the release list has been code reviewed, and again only if a member changes after that.')
     f.dot('coord', 612, K, 'q'); f.label(612, K - 20, 'tested together')
     f.step('A fix is never written on the coordination branch. It is written on the member\'s own branch, and the member is merged into the coordination branch again, until they work together. The earlier result is then out of date, and the tests are run there again.')
     f.dot('feat', 650, A)
@@ -536,6 +536,7 @@ def resets():
             f'<ul class="gives two">{cards(RESET_USUALLY)}</ul>'
             '<h3 class="sub">It is usually better left running</h3>'
             f'<ul class="gives plain">{cards(RESET_SELDOM)}</ul>'
+            '<p class="note">Before <code>development</code> is reset, for any reason, what it taught is recorded: the conflicts met there and how they were resolved, what failed, and anything that surprised. The reset removes the evidence.</p>'
             '<p class="note">After a reset, the features that should still be there are merged again, each from its own branch by pull request, and everyone is told, so that anyone with a copy takes it from GitHub again.</p>')
 
 
@@ -551,7 +552,7 @@ TESTING = [
     ('stage', '9. A failure on stage', 'Step 7 or step 8 reports a failure.', 'The agent assembling the release, without waiting; the feature\'s builder fixes', 'The failure is recorded against its feature. Usually the feature comes off and stage is rebuilt; a small fix may be merged on top. Then step 7 again, and step 8 for the feature that was fixed; after a feature comes off, QA\'s results for the rest stand.'),
     ('stage', '10. What QA observed outside the scenarios', 'QA\'s report names something wrong that fails no scenario.', 'The maintainer', 'The maintainer says: release as it is and put it in the backlog, or treat it as a failure (step 9).'),
     ('main', '11. Acceptance', 'QA has reported and every failure is dealt with.', 'The maintainer', 'QA\'s report is put in front of the maintainer, who is asked for the word to promote in one question that names what step 12 does, the reset of development included. The answer covers step 12.'),
-    ('main', '12. Promote', 'The maintainer\'s word.', 'The agent that assembled stage', 'stage is merged into main by pull request and tagged. development is usually rebuilt: reset to main, with the features still in progress merged again; where it is left running, main is merged into it. Nothing is run.'),
+    ('main', '12. Promote', 'The maintainer\'s word.', 'The agent that assembled stage', 'stage is merged into main by pull request and tagged. What development taught is recorded, and it is usually rebuilt: reset to main, with the features still in progress merged again; where it is left running, main is merged into it. Nothing is run.'),
 ]
 
 
@@ -770,7 +771,7 @@ AI = [
      'The method holds work to two standards: fast into development, strict at stage. Instability is meant to be met at that gate, before a release, with each feature small and independent.', ''),
     ('Running agents in parallel just moves the conflicts to merge time.',
      'Practitioners report that separate folders stop agents overwriting each other but do not prevent conflicts, that two agents told to work the backlog pick the same task, and that the person ends up as the coordination layer.',
-     'One piece of work to a branch, each in a folder of its own, and before starting an agent makes sure no other agent holds the same work. development is where conflicts are meant to surface, and a conflict resolved once is replayed by Git\'s recorded resolutions. The work can be split across sessions that run side by side: one refines ahead of the builders, writing each story and its scenarios and putting them to the product owner, so that work is ready before anyone takes it; several build, each in its own folder; and the suite\'s run on stage and QA are made from a folder of their own, so that a release does not hold up the builders.',
+     'One piece of work to a branch, each in a folder of its own, and before starting an agent makes sure no other agent holds the same work. development is where conflicts are meant to surface, and a conflict resolved once is replayed by Git\'s recorded resolutions. The work can be split across sessions that run side by side: one refines ahead of the builders, writing each story and its scenarios, putting them to the product owner and giving each piece of work a rough size, XS to XL, so that work is ready before anyone takes it; several build, each in its own folder; and the suite\'s run on stage and QA are made from a folder of their own, so that a release does not hold up the builders.',
      'The flow does not say how work is assigned. That is the project\'s to arrange, by whatever means it has.'),
     ('Who wrote this, and can we prove it?',
      'There are new tools for attributing lines to an AI, and no accepted standard yet for naming one in a commit.',
@@ -801,11 +802,12 @@ SETUP = [
      'Both are permanent. <code>development</code> receives features to be merged, and <code>stage</code> receives the release list.',
      'git fetch origin\ngit push origin origin/main:refs/heads/development origin/main:refs/heads/stage'),
     ('Protection of <code>main</code> on GitHub',
-     'Force pushes are blocked and deletion is blocked. It changes only by a pull request, from <code>stage</code>.', ''),
+     'Force pushes are blocked and deletion is blocked. It changes only by a pull request, from <code>stage</code>. GitHub cannot limit it to changes from <code>stage</code>, so that part holds by practice, and a private repository on GitHub\'s free plan has no protection at all; the project\'s instruction file says what the host does not enforce.', ''),
     ('Protection of <code>development</code> and <code>stage</code>',
-     'They change only by a pull request, and deletion is blocked. A force push is allowed only to whoever resets one of them to <code>main</code>.', ''),
+     'They change only by a pull request, and deletion is blocked. A force push is allowed only to whoever resets one of them to <code>main</code>, as a bypass of a rule that blocks it; until it is decided who that is, force pushes are left allowed.', ''),
     ('The repository\'s merge settings',
-     'Merge commits only, with squash merging and rebase merging turned off, so a pull request cannot be merged any other way. A branch is not required to be up to date before merging, since that would need <code>development</code> or <code>stage</code> merged into the feature.', ''),
+     'Merge commits only, with squash merging and rebase merging turned off, so a pull request cannot be merged any other way. A branch is not required to be up to date before merging, since that would need <code>development</code> or <code>stage</code> merged into the feature.',
+     'gh api -X PATCH repos/<account>/<project> -F allow_merge_commit=true -F allow_squash_merge=false -F allow_rebase_merge=false'),
     ('Reuse of recorded resolutions, once per clone',
      'A conflict resolved once is replayed when the same feature meets it again, on <code>stage</code> or after a reset, in the clone that recorded it.',
      'git config rerere.enabled true'),
@@ -958,7 +960,7 @@ def doc():
          fig(rollback(), 'Putting production back is a deployment and changes nothing in Git. The reset of <code>stage</code> and the steps after a release are as in the hotfix above and are left out of this drawing.')),
         (5, 'conflict', 'Resolving a conflict',
          'Whoever opened the pull request resolves the conflict. Nothing is pushed to <code>development</code> or <code>stage</code> to get round one.',
-         fig(conflict(), 'The same means serves <code>stage</code>. The merge is made on a machine, so Git\'s reuse of recorded resolutions (rerere, turned on once per clone) applies: the same conflict, resolved once, is replayed when it comes up again on that machine. The recordings are kept per clone, and Git has no means of sharing them, so a conflict resolved on <code>development</code> is replayed on <code>stage</code> only from the same clone; from another, it is resolved again. <code>stage</code> is the first place the release\'s features are together without the rest, so a conflict between them may first show there. A merge branch is for a real conflict, and it is the one branch ever cut from <code>development</code> or <code>stage</code>.') + conflict_notes()),
+         fig(conflict(), 'The same means serves <code>stage</code>. The merge is made on a machine, so Git\'s reuse of recorded resolutions (rerere, turned on once per clone) applies: the same conflict, resolved once, is replayed when it comes up again on that machine. The recordings are kept per clone, and Git has no means of sharing them, so a conflict resolved on <code>development</code> is replayed on <code>stage</code> only from the same clone; from another, it is resolved again. <code>stage</code> is the first place the release\'s features are together without the rest, so a conflict between them may first show there. A merge branch is for a real conflict, and it is the one branch ever cut from <code>development</code> or <code>stage</code>. It is deleted once its pull request is merged and the release that carries the feature is promoted.') + conflict_notes()),
         (5, 'coordination', 'Features that require each other',
          'Sometimes one feature cannot be built or tested without another that is not yet released, or features work together only with a change that is right only with the others present. The answer is a coordination, which lets them be worked on together while each stays on its own branch. No one\'s word is needed to make one, and the later feature never waits for the first to be released. A coordination is where features that depend on unreleased work are built and reworked: it lasts as long as it is needed, and a feature may join it at any time, a new one included. The work itself is still committed on each feature\'s own branch.',
          fig(coordination(), 'A member\'s passing result was earned with the other members present, so it goes into <code>development</code> or <code>stage</code> only with, or after, the members it requires.') + mergeonly()),
