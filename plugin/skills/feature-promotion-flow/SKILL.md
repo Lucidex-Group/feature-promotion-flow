@@ -95,13 +95,13 @@ Each word means one thing. "Review" on its own is not used: say plan review or c
 
 | Word | What it is | When | Who does it |
 | --- | --- | --- | --- |
-| Plan | The files, the changes, their order, the risks and how the result will be verified. | Before building, where a wrong call would be costly after it is merged. | The agent that will build. Nothing is built until the user approves. |
+| Plan | The files, the changes, their order, the risks and how the result will be verified. | Before building, where a wrong call would be costly after it is merged. | The agent that will build. Nothing is built until the user approves, or, where the maintainer has switched that point off, until the plan reviewer accepts. |
 | Plan review | A reading of the plan against the code. | When a plan needs further input or a second opinion. | A second agent, or a person, that did not write the plan. |
 | Test | The feature's own tests, those that name its scenarios, run in the feature's own folder. | All of them when its code is ready for review, and again when a rework changes it; while the code is being written, only those of the scenarios a change touches. | The agent that built it. |
-| Code review | A reading of the feature's own code and tests. | On the feature's branch, before it is first merged into `development`, and for a hotfix. Elsewhere, when the work needs a second opinion. | An agent that did not write the code. |
+| Code review | A reading of the feature's own code and tests. | On the feature's branch, before it is first merged into `development`, and for a hotfix. Elsewhere, when the work needs a second opinion. | An agent that did not write the code, of a different kind of model wherever one is available. |
 | The suite's run | The project's whole suite, run on `stage`, reported with its regression count. | Once the release list is merged into `stage`, and again only when `stage` changes. | The agent assembling the release. |
 | QA | The independent check of `stage`: each scenario the release names read against the tests that name it, and checked by hand where they fall short, with a result for each. | After the suite has passed on `stage`, before promotion. | A fresh agent that has built nothing in the project. |
-| Acceptance | The maintainer's word to promote `stage` to `main`. | After QA. | The maintainer. |
+| Acceptance | The maintainer's word to promote `stage` to `main`. | After QA. | The maintainer, or, where the maintainer has switched that point off, its rule in [reference/points-that-wait.md](reference/points-that-wait.md). |
 
 ## When something fails
 
