@@ -15,6 +15,13 @@ import re
 
 from docket_app import VERSION
 
+
+def public_foot(foot):
+    """The guide's foot without any sentence that names a commit: Docket's guide may say which commit of the
+    development standards its skills were taken from, and those standards are not public."""
+    kept = [s for s in re.split(r'(?<=\.)\s+', foot.strip()) if not re.search(r'\bcommit [0-9a-f]{7,40}\b', s)]
+    return ' '.join(kept)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.join(HERE, 'docket-guide', f'{VERSION}.json')
 
@@ -148,5 +155,5 @@ def doc():
         'sections': sections,
         'sources': links(sources['html']),
         'sources_desc': parts[SOURCES]['for'],
-        'footer': f'{d["foot"]} Laid out here from the guide Docket {VERSION} carries; the standards are Lucidex Group\'s own.',
+        'footer': f'{public_foot(d["foot"])} Laid out here from the guide Docket {VERSION} carries; the standards are Lucidex Group\'s own.',
     }
