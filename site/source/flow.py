@@ -804,7 +804,7 @@ SETUP = [
     ('Protection of <code>main</code> on GitHub',
      'Force pushes are blocked and deletion is blocked. It changes only by a pull request, from <code>stage</code>. GitHub cannot limit it to changes from <code>stage</code>, so that part holds by practice, and a private repository on GitHub\'s free plan has no protection at all; the project\'s instruction file says what the host does not enforce.', ''),
     ('Protection of <code>development</code> and <code>stage</code>',
-     'They change only by a pull request, and deletion is blocked. A force push is allowed only to whoever resets one of them to <code>main</code>.', ''),
+     'They change only by a pull request, and deletion is blocked. A force push is allowed only to whoever resets one of them to <code>main</code>, as a bypass of a rule that blocks it; until it is decided who that is, force pushes are left allowed.', ''),
     ('The repository\'s merge settings',
      'Merge commits only, with squash merging and rebase merging turned off, so a pull request cannot be merged any other way. A branch is not required to be up to date before merging, since that would need <code>development</code> or <code>stage</code> merged into the feature.',
      'gh api -X PATCH repos/<account>/<project> -F allow_merge_commit=true -F allow_squash_merge=false -F allow_rebase_merge=false'),
