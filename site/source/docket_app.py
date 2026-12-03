@@ -1,6 +1,6 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
-The screenshots are files in site/images/docket/, taken of Docket v0.19.1, the released program, on November 29, 2026,
+The screenshots are files in site/images/docket/, taken of Docket v0.31.0, the released program, on December 3, 2026,
 serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
@@ -8,7 +8,7 @@ from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.19.1'
+VERSION = 'v0.31.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 FILES = [
     ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
@@ -20,27 +20,25 @@ FILES = [
 LIMITS = [
     'The navigation of the guide inside Docket does not follow the reader in Safari.',
     'A commit-hook folder given relative to the project leaves the record\'s own folder without the hook.',
-    'The adoption skill still carries one line of its makers\' own practice, and by default treats a conversion as a trial run on a copy.',
-    'No agent has yet been run through a whole adoption with the adoption skill; three of its scenarios are checked as text only.',
-    'No program from this release has been started on a Mac older than macOS 27.2, or on Windows. The minimum of macOS 13.0 is what the programs say they need, read from them, not something run.',
+    'The adoption skill, by default, treats a conversion as a trial run on a copy.',
+    'No agent has yet been run through a whole adoption with the adoption skill.',
+    'No program from this release has been started on a Mac older than the one it was built on, or on Windows. The minimum of macOS 13.0 is what the programs say they need, read from them, not something run.',
     'Docket\'s own pages, and the call an agent makes to report it, still call the one run of the whole suite on stage "testing together", an older name. The guide and the skills call it the suite\'s run. It is the same run.',
-    'Docket makes the regression count from the report files a suite\'s run names, and ties a test to its scenario only by a comment directly above where the test is declared. A test that names its scenario inside its body is not tied to it.',
     'Docket refuses a QA run that does not give a result for every scenario the release names. After a fix on stage, the fresh QA agent restates the scenarios it did not check again, each with a note that it stands from the earlier check.',
     'Docket\'s pages fetch their fonts from Google\'s servers, so the program reaches the internet, and looks different without a connection.',
     'After a fetch from the Git host that failed, the time of the last fetch shown at the top of Docket\'s pages is more recent than the last fetch that succeeded.',
     'Two lines of advice from docket assess still say stage is reset to main after a production deployment; the method has stage stay as it is after a release.',
-    'An agent\'s call that does several things at once, such as starting or ending an attempt, or assigning a work item, can write part of what it was asked before it is refused.',
-    'The kind of a refusal (stale, not found, invalid argument, no project, refused) is given in the call\'s structured result, not in its words, so a client that shows only the text does not see it.',
+    'A call that does several things at once is checked before anything is written, but a write that fails partway through, such as on a disk error, can still leave part of it written.',
     'An argument needed only in some cases is refused with the kind "refused", not "invalid argument".',
     'For an agent on an older revision of the Model Context Protocol, the name and version of its software are left out of the record; only the newest revision carries them on each call.',
     'WebMCP is a trial of a draft standard: no stable browser offers it, and Claude in Chrome does not call it. A call that writes is marked for the agent to confirm with the person, but that is advice to the agent, not a lock: any agent the browser lets act on the page can write to the record.',
     'An agent that stays connected while Docket is upgraded keeps the older description of each call\'s answer. A client that checks answers against those descriptions, as Claude Code does, refuses the answers that have changed until it reconnects. Docket keeps no connection, so it cannot tell clients the calls changed.',
-    'An agent\'s answers are smaller by default, but not small on a large record. On Docket\'s own record, of about 450 work items, a work item\'s brief with the principles in full is about 31,000 characters, the work about 65,000, and one work item about 11,000. An agent can ask for counts alone, or a page at a time.',
-    'A work item\'s brief names each decision about the work item, its story and its use case by its code, title, state and where to read it, not its text, though the scenario for the brief says it gives them in full.',
-    'Ending an attempt that covers several work items sets each one to the status given, even one cancelled during the attempt, and does not say so.',
-    'Serving a copy of a project points the machine\'s list of projects at the copy instead of the real project, until it is put back.',
-    'The description of the call that records a run on an environment\'s branch still tells the agent to put the regression count in its observations; Docket makes the count itself from the report files.',
+    'An agent\'s answers are smaller by default, but still large on a large record. An agent can ask for counts alone, or a page at a time.',
     'Work built on another work item\'s branch cannot be listed in a release, or shown as released from the merges; it is set done by hand.',
+    'Opening a work item or a row is slow on a large record. This release makes it faster, but it is not yet fast.',
+    'A page can still move as the strip of branches at its top loads after the rest.',
+    'The loop runs only where a project turns it on, and Docket starts agents only for its first lane, Intake. The Loop page shows the later lanes, from triage to QA and release, but Docket starts nothing in them yet. It starts agents with the claude or codex program on the machine\'s PATH, under the machine\'s own login.',
+    'Where Docket commits the record itself, the project\'s own Git hooks do not run for those commits.',
 ]
 SHOT_SIZE = (800, 692)
 
@@ -66,12 +64,16 @@ DOES = [
     ('It gives an agent the open work', 'An agent reading the work is given the open work items, with done and cancelled ones left out and counted unless it asks for them.'),
     ('It gives an agent only what it asks for', 'An agent can read the work as counts alone, a page at a time, or narrowed to a story, use case, status, type or person, and asks for the long parts (a scenario\'s text, a work item\'s full history, every decision) only when it needs them.'),
     ('It offers its calls in the browser', 'Where a browser offers WebMCP (a draft in a Chrome trial), Docket\'s pages offer Docket\'s calls to an agent in the browser.'),
-    ('It reports', 'On delivery, quality, agents, effort and coverage, read out of the record. The reports are partly built.'),
+    ('It plans releases', 'One page shows the coming releases, each kept as a record with its items, where each stands, and a target date worked out from the project\'s own history. The plan binds nothing: work on no plan can still be released.'),
+    ('It sizes work, and times it', 'A story or a work item may carry a rough size, XS to XL. Nothing requires one and Docket never guesses one. Every test run records how long it took, read from the report the project\'s tooling wrote where there is one.'),
+    ('It runs a loop, where a project turns it on', 'A Loop page shows every piece of work by lane and what could move next, and each step has its own settings: how many may run at once, and the tool and model. Requests go in a box on the pages, by a call, or from conversation. For each waiting request, Docket starts an agent that writes a draft work item in the requester\'s words, or settles the request, and checks the outcome against the record.'),
+    ('It keeps judgments', 'An agent\'s answer to a typed question is kept as a record, with who gave it and what it was given. Whether it stood is worked out later, from what became of the thing it was about. A judgment never authorizes anything.'),
+    ('It reports', 'On delivery, quality, agents, effort and coverage, read out of the record: time in each status, the flow week by week, and what finished work of each size actually took. The reports are partly built.'),
 ]
 WORKS = [
     ('One program, run on your own machine', 'Docket is installed apart from the projects it serves, and puts nothing of its own into them: no packages, no database, no plugin. <code>docket serve</code>, started in any folder of a project, serves that project on its own port, on the local machine only. One server is one project.'),
     ('The record is files, and there is no database', 'The record is files under <code>.docket/</code> and <code>features/</code>, with the project\'s own documents. Everything Docket shows is read from those files and from Git on each request.'),
-    ('It writes files and does not commit', 'Docket never stages, commits or pushes, and runs no Git command that changes a repository. It refuses a write based on a file that has changed since it was read. Whoever did the work commits it.'),
+    ('It writes files, and commits them only where a project turns that on', 'By default Docket never stages, commits or pushes: whoever did the work commits it. A project can have Docket commit and push the record itself, on its Setup page or by a call; Docket then commits on <code>docket-record</code> only what each call or form wrote, pushes it and never forces. Either way it refuses a write based on a file that has changed since it was read.'),
     ('It reads Git', 'Who the people are, from the authors of commits. Whether a record file is committed and pushed. And where a work item is, from the titles of the merges on <code>development</code>, <code>stage</code> and <code>main</code>.'),
     ('It is served from the record\'s folder', 'The record has a permanent branch, <code>docket-record</code>, checked out in a folder of its own. Docket reads and writes only that folder, so it always shows one record.'),
     ('The server keeps the time', 'Every call is stamped by the server when it arrives, so the times in the record do not rest on an agent\'s say-so.'),
@@ -150,14 +152,14 @@ def doc():
         ]),
         ('Its pages', 'What a person sees, page by page.', [
             ('layout', 'How the pages are arranged',
-             '<p class="say">The pages follow the life of the work. <b>Define:</b> Principles and Decisions. <b>Do:</b> Work, the backlog as one table, with what needs attention. <b>Deliver:</b> Environments, History and Reports. <b>Project:</b> Setup, Artifacts, Participants, Record health and the Guide. <b>You:</b> Settings.</p>'
+             '<p class="say">The pages follow the life of the work. <b>Define:</b> Principles and Decisions. <b>Do:</b> Work, the backlog as one table, with what needs attention; the Loop, where a project turns it on; Release planning; and Requests, each in the words it was given. <b>Deliver:</b> Environments, History and Reports. <b>Project:</b> Setup, Artifacts, Participants, Record health and the Guide. <b>You:</b> Settings.</p>'
              '<p class="note">Everything in the backlog opens where it is, in the Work table: choose a row and it unfolds beneath itself, with what can be done to it.</p>'),
             ('work-item', 'A work item',
              '<p class="say">A work item, opened in the Work table, shows where it stands, how it got there and what it was tested against.</p>'
-             + shot('work-item', 'A work item opened in Docket\'s Work table, Borrowing at the desk: its effort and budget, its status done, released and accepted, a button to object and reopen it, and its line of stamped times.',
-                    '<b>A work item, done, released and accepted.</b> Its effort against its estimate and budget, with hours a person can add. Its status, and beside it "Released", read from the merges. Under it, Docket says why it counts as accepted: \u201cAn agent reported it done, and that work and its record are committed and pushed.\u201d A person can still object and reopen it. Below, the line of its times, each stamped by Docket\'s server.')
-             + shot('work-item-tests', 'Further down the same work item: the story it delivers, each scenario with its text and a passing test result, and what it was tested against.',
-                    '<b>Further down: its scenarios and tests.</b> The story it delivers, and each scenario with its words and its latest result, who ran it and when. When the work item was set to done, what it was tested against was frozen, so it does not change when a scenario does later.')),
+             + shot('work-item', 'A work item opened in Docket\'s Work table, Borrowing at the desk: its effort and budget, its status done, released and accepted, a button to object and reopen it, and its size.',
+                    '<b>A work item, done, released and accepted.</b> Its effort against its estimate and budget, with hours a person can add. Its status, and beside it "Released", read from the merges. Under it, Docket says why it counts as accepted: \u201cAn agent reported it done, and that work and its record are committed and pushed.\u201d A person can still object and reopen it. Below, its size: M, as it was when work on it started, with the history of its size.')
+             + shot('work-item-tests', 'Further down the same work item: its line of stamped times, then each scenario with its text, a passing test result, and QA\'s result for it.',
+                    '<b>Further down: its times, its scenarios and its tests.</b> The line of its times, each stamped by Docket\'s server, from the start of work to its release. Then each scenario with its words, its latest result, who ran it and when, and QA\'s result for it on <code>stage</code>: verified by a test, which test, and the commit of <code>stage</code> it was checked against.')),
             ('use-case', 'A use case and its stories',
              '<p class="say">A use case, opened in the Work table the same way, holds the goal, its flows, and the stories sliced from each flow.</p>'
              + shot('use-case', 'A use case opened in Docket\'s Work table, Borrow a book: its actors and state, its text with the main flow, and its flows with their stories and where each stands.',
@@ -168,16 +170,16 @@ def doc():
                     '<b>The decisions.</b> Each numbered decision file, with its title and its state as the project wrote it: keeping one catalog for every branch library and identifying members by card number are in force; charging late fines was decided against. Choose a row to read the decision. Smaller decisions about a story are kept beside it in the Work table.')),
             ('environments', 'Where work is',
              '<p class="say">The Environments page shows what each branch carries, read from the merges each time.</p>'
-             + shot('environments', 'Docket\'s Environments page: Development carries Reservations and Borrowing at the desk; Stage carries Borrowing at the desk; Released below.',
-                    '<b>Environments.</b> The branch is the environment, and a merge into it is the promotion. Reservations is on <code>development</code> only; Borrowing at the desk has reached <code>stage</code> and been released. Nothing was recorded to say so: it is read from the merge titles.')),
+             + shot('environments', 'Docket\'s Environments page: Development carries Returns and late fines, Reservations and Borrowing at the desk; Stage carries Reservations and Borrowing at the desk; then the QA runs.',
+                    '<b>Environments.</b> The branch is the environment, and a merge into it is the promotion. Returns and late fines is on <code>development</code> only; Reservations has reached <code>stage</code> and waits for promotion; Borrowing at the desk is on both and has been released. Nothing was recorded to say so: it is read from the merge titles. Below, the QA runs made on <code>stage</code>.')),
             ('releases', 'The releases',
              '<p class="say">The History page lists the releases, newest first, as an agent reported each one after the promotion.</p>'
              + shot('history', 'Docket\'s History page: release v0.1.0 with its date, commit, the pull request that promoted it, its two tags on the release\'s commit, its work item, QA, what was verified, and who accepted it.',
-                    '<b>A release.</b> The pull request that promoted it, its two tags, the work items it brought and the pull request of each, the commit QA tested, what was verified, and who accepted it. Docket checked against Git that the commit, the tags and the merges are where the agent said; the rest is as the agent stated it, and the page says which is which.')),
+                    '<b>A release.</b> The pull request that promoted it, its two tags, the work items it brought and the pull request of each, the QA run and the commit it tested, what was verified, and who accepted it. Docket checked against Git that the commit, the tags and the merges are where the agent said; the rest is as the agent stated it, and the page says which is which.')),
             ('setup-page', 'The project\'s setup',
              '<p class="say">The Setup page checks the project against the Docket build serving it, beside what the project\'s setup file records, and gives the command that puts each missing step right.</p>'
              + shot('setup', 'Docket\'s Setup page for the made-up lending library: each step of the project\'s setup, with whether it is in place.',
-                    '<b>The setup.</b> Each step of putting a project on Docket, checked against the build serving it: the branches, the record\'s folder, the commit hook, the instructions for agents, the agent connection, reuse of recorded resolutions, the mailmap, and the skills the build carries. Beside each, what the setup file records, and for a step that is missing, the command that puts it right.')),
+                    '<b>The setup.</b> Each step of putting a project on Docket, checked against the build serving it: the branches, the record\'s folder, the commit hook, the instructions for agents, the agent connection, reuse of recorded resolutions, the mailmap, and the skills the build carries. Beside each, what the setup file records, and for a step that is missing, the command that puts it right. Below, the switch that has Docket commit the record itself, here off.')),
             ('guide', 'The guide inside Docket',
              '<p class="say">Docket carries its own guide to what a project on it has to be, and to Feature Promotion Flow, for a person on the Guide page, and for an agent through the <code>get_guide</code> call, which Docket\'s instructions tell it to read before its first work in a project.</p>'
              + shot('guide', 'The Guide page inside Docket: one guide in eight parts, each a page of its own, with its contents in the navigation on the left.',
