@@ -179,6 +179,31 @@ def the_docket_tab_stops_on_what_it_does_not_know():
     return '; '.join(problems)
 
 
+def the_docket_footer_names_no_commit():
+    """Docket's guide may name the commit of the private standards its skills came from; the public footer never does."""
+    import copy, importlib, json
+    sys.path.insert(0, os.path.join(ROOT, 'site', 'source'))
+    docket = importlib.import_module('docket')
+    pinned = os.path.join(ROOT, 'site', 'source', 'docket-guide', f'{docket.VERSION}.json')
+    real = json.load(open(pinned))
+    named = re.compile(r'\bcommit [0-9a-f]{7,40}\b')
+    problems = []
+    with tempfile.TemporaryDirectory() as tmp:
+        d = copy.deepcopy(real)
+        d['foot'] = d['foot'].rstrip() + ' The skills this build delivers were taken from the development standards at commit 0123abc, of December 2, 2026.'
+        for label, guide in (('the pinned guide', real), ('a guide whose foot names a commit', d)):
+            path = os.path.join(tmp, 'guide.json')
+            json.dump(guide, open(path, 'w'))
+            docket.GUIDE = path
+            footer = docket.doc()['footer']
+            if named.search(footer):
+                problems.append(f'{label}: the footer names a commit')
+            if not footer.strip():
+                problems.append(f'{label}: the footer is empty')
+    docket.GUIDE = pinned
+    return '; '.join(problems)
+
+
 def every_release_has_its_notes():
     """Every version tag of the guide has an entry in site/source/releases.json, on the date of its tagged commit; every entry but the newest, the release being made, has its tag; and each entry's notes can be written."""
     import importlib
@@ -228,6 +253,7 @@ def the_icons_are_there():
 
 check('The site builds, with no place named twice, no link that leads nowhere and no image missing', the_site_builds())
 check('The tab built from Docket\'s guide stops the build, naming what it does not know: a section, an in-app link, a missing part', the_docket_tab_stops_on_what_it_does_not_know())
+check('The footer of the tab built from Docket\'s guide names no commit, even where Docket\'s guide does', the_docket_footer_names_no_commit())
 check('Switching tabs leads to the same place, the same part, or the overview, as the guide says', switching_tabs_leads_where_it_should())
 check('The package is a valid plugin, and the repository a valid marketplace', the_plugin_is_valid())
 check('Every skill loads: a name matching its folder and a description that says when to use it', every_skill_loads())
