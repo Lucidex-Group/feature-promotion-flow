@@ -35,7 +35,7 @@ A feature is code reviewed on its own branch, and its findings answered, before 
 
    | Kind | What it is | What happens to it |
    | --- | --- | --- |
-   | Defect | The code does not do what a scenario or a stated requirement says. | Fixed on the feature's own branch. |
+   | Defect | The code does not do what a scenario or a stated requirement says. A test that accepts behavior the scenario's words rule out is a defect, not a weak test. | Fixed on the feature's own branch. It holds the feature until the behavior is built or the scenario comes off. |
    | Risk | The tests pass, but a wrong thing can happen: lost data, a race, an unsafe command. | Fixed, or put to the maintainer to accept as it is. |
    | Missing or weak test | A scenario, or part of one, that no test really checks. | Fixed where the scenario is otherwise unverified; otherwise noted, for QA to report. |
    | Untrue wording | A document, a message or a comment that says something untrue. | Fixed. It never holds a feature back on its own. |
@@ -77,4 +77,4 @@ A feature is eligible only when all of these hold. Say what a feature lacks. The
 
 A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
 
-Drawn from Lucidex Group's development standards, as they stood on December 3, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 4, 2026.
