@@ -147,7 +147,8 @@ def a_zip_can_be_made():
 
 
 def the_docket_tab_stops_on_what_it_does_not_know():
-    """The second tab is built from Docket's pinned guide; a part, a section or a link it does not know must stop the build, naming it."""
+    """The second tab is built from Docket's pinned guide; a part, a section or a link it does not know must stop the build,
+    naming it, and so must a mark of the Loop page's key that this site has no drawing of."""
     import copy, importlib, json
     sys.path.insert(0, os.path.join(ROOT, 'site', 'source'))
     docket = importlib.import_module('docket')
@@ -162,20 +163,25 @@ def the_docket_tab_stops_on_what_it_does_not_know():
     def missing_part(d):
         d['parts'] = [p for p in d['parts'] if p['name'] != 'mistakes']
         return 'mistakes'
+    def undrawn_mark(d):
+        s = next(p for p in d['parts'] if p['name'] == docket.KEY)['sections'][0]
+        s['html'] = s['html'].replace('</ul>', '<li><span class="lmark" data-mark="a-mark-no-one-drew"></span>x</li></ul>', 1)
+        return 'a-mark-no-one-drew'
     problems = []
     with tempfile.TemporaryDirectory() as tmp:
-        for change in (unknown_section, unknown_link, missing_part):
+        for change, build in ((unknown_section, docket.doc), (unknown_link, docket.doc), (missing_part, docket.doc), (undrawn_mark, docket.loop_key)):
             d = copy.deepcopy(real)
             named = change(d)
             path = os.path.join(tmp, 'guide.json')
             json.dump(d, open(path, 'w'))
             docket.GUIDE = path
             try:
-                docket.doc()
+                build()
                 problems.append(f'{change.__name__.replace("_", " ")}: the tab was built')
             except SystemExit as stop:
                 if named not in str(stop):
                     problems.append(f'{change.__name__.replace("_", " ")}: it stopped without naming {named}')
+    docket.GUIDE = os.path.join(ROOT, 'site', 'source', 'docket-guide', f'{docket.VERSION}.json')
     return '; '.join(problems)
 
 
@@ -261,7 +267,7 @@ def the_icons_are_there():
 
 
 check('The site builds, with no place named twice, no link that leads nowhere and no image missing', the_site_builds())
-check('The tab built from Docket\'s guide stops the build, naming what it does not know: a section, an in-app link, a missing part', the_docket_tab_stops_on_what_it_does_not_know())
+check('The tab built from Docket\'s guide stops the build, naming what it does not know: a section, an in-app link, a missing part, a mark of the Loop page\'s key with no drawing', the_docket_tab_stops_on_what_it_does_not_know())
 check('The footer of the tab built from Docket\'s guide names no commit, even where Docket\'s guide does', the_docket_footer_names_no_commit())
 check('No copy of Docket\'s guide kept here names a commit', no_pinned_guide_names_a_commit())
 check('Switching tabs leads to the same place, the same part, or the overview, as the guide says', switching_tabs_leads_where_it_should())

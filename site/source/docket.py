@@ -24,10 +24,17 @@ def public_foot(foot):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.join(HERE, 'docket-guide', f'{VERSION}.json')
+# The marks of the Loop page's key. Docket's app draws them, and its guide carries only their names, so this site keeps
+# a copy of each as Docket draws it, taken from the released program's Guide page, for the release it describes.
+MARKS = os.path.join(HERE, 'docket-guide', f'{VERSION}-marks.json')
 
 # Docket's parts, in order, as the public tab numbers them; its sources become the tab's reference page.
 PARTS = ['project', 'why', 'flow', 'releases', 'trouble', 'mistakes', 'who']
 SOURCES = 'sources'
+# Docket's key to its Loop page: a part of its guide that describes the page and adds nothing to the method. The Docket
+# tab shows it beside the Loop page, so this tab keeps following the first one section by section.
+KEY = 'loop'
+KEY_SECTION = 'the-loop-s-marks'
 # Docket's section ids, and the shorter ids this tab has always used, kept so that links people have saved still lead there.
 IDS = {
     'what-using-docket-commits-a-project-to': 'commits',
@@ -99,15 +106,35 @@ def whole(section, our):
     return links(html.replace(f'id="{section["id"]}"', f'id="{our}"', 1))
 
 
+def loop_key():
+    """Docket's key to the Loop page, for the Docket tab: its lede, and its body with each mark drawn as Docket draws it."""
+    d = json.load(open(GUIDE))
+    key = next((p for p in d['parts'] if p.get('name') == KEY), None)
+    if key is None or [s['id'] for s in key['sections']] != [KEY_SECTION]:
+        stop(f'no part "{KEY}" holding the one section {KEY_SECTION}')
+    m = re.match(r'\s*<p class="lede">(.*?)</p>(.*)', inner(key['sections'][0]), re.S)
+    if not m:
+        stop(f'section {KEY_SECTION} does not open with its lede')
+    marks = json.load(open(MARKS))
+    named = re.findall(r'<span class="lmark" data-mark="([^"]+)"></span>', m.group(2))
+    if not named or sorted(set(named)) != sorted(marks):
+        stop(f'marks the key names and {os.path.relpath(MARKS)} does not draw: '
+             + (', '.join(sorted(set(named) - set(marks))) or 'none')
+             + '; marks drawn that the key does not name: ' + (', '.join(sorted(set(marks) - set(named))) or 'none'))
+    body = re.sub(r'<span class="lmark" data-mark="([^"]+)"></span>',
+                  lambda x: f'<span class="lmark" aria-hidden="true">{marks[x.group(1)]}</span>', m.group(2))
+    return {'title': key['sections'][0]['title'], 'for': key['for'], 'lede': m.group(1), 'html': body}
+
+
 def doc():
     d = json.load(open(GUIDE))
     for key in ('title', 'text', 'flow', 'parts', 'foot'):
         if key not in d:
             stop(f'no "{key}"')
     names = [p.get('name') for p in d['parts']]
-    if names != PARTS + [SOURCES]:
-        stop(f'parts {names}, where this tab expects {PARTS + [SOURCES]}')
-    seen = [s['id'] for p in d['parts'] for s in p['sections']]
+    if names != PARTS + [KEY, SOURCES]:
+        stop(f'parts {names}, where this tab expects {PARTS + [KEY, SOURCES]}')
+    seen = [s['id'] for p in d['parts'] if p['name'] != KEY for s in p['sections']]
     if sorted(seen) != sorted(IDS):
         stop('sections this tab does not know: ' + ', '.join(sorted(set(seen) - set(IDS)))
              + '; sections it expects and does not find: ' + ', '.join(sorted(set(IDS) - set(seen))))
