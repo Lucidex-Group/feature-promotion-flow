@@ -432,13 +432,13 @@ def cards(rows, raw=False):
 
 
 CHECKS = [
-    ('main', 'Plan', 'The files, the changes, their order, the risks and how the result will be verified.', 'The agent that will build', 'when', 'Before building, where a wrong call would be costly after it is merged'),
+    ('main', 'Plan', 'The files, the changes, their order, the risks and how the result will be verified. Nothing is built until the user approves it, or, where the maintainer has switched that point off, until the plan reviewer accepts it.', 'The agent that will build', 'when', 'Before building, where a wrong call would be costly after it is merged'),
     ('main', 'Plan review', 'A reading of the plan against the code.', 'A second agent', 'when', 'When a plan needs further input or a second opinion'),
     ('feat', 'Test', 'The feature\'s own tests, those that name its scenarios, run on its committed code in the feature\'s own folder, after it has pulled main.', 'The agent that built it', 'always', 'Once, when its code is ready for code review, and again after a rework changes it. While the code is being written, only the tests of the scenarios a change touches are run, with a quick build. A pull does not start it'),
-    ('feat', 'Code review', 'A reading of the feature\'s own code and tests, on the feature\'s own branch. The builder checks each finding against the source, classifies it, and deals with it by its kind. A rework is code reviewed again only when it fixed a defect or a risk, and that code review reads the fix. Nothing is code reviewed on stage.', 'An agent that did not write it', 'always', 'Before the first merge into development, and for every hotfix'),
+    ('feat', 'Code review', 'A reading of the feature\'s own code and tests, on the feature\'s own branch. The builder checks each finding against the source, classifies it, and deals with it by its kind. A rework is code reviewed again only when it fixed a defect or a risk, and that code review reads the fix. Nothing is code reviewed on stage.', 'An agent that did not write it, of a different kind of model wherever one is available', 'always', 'Before the first merge into development, and for every hotfix'),
     ('stage', 'The suite\'s run', 'The project\'s whole suite, run once on the named commit of stage, with each command and its result noted, and reported with its regression count. It is mechanical: no judgment is used. It is the one run of the whole suite.', 'The agent assembling the release', 'always', 'Once the release list is merged into stage, and again only when stage changes'),
     ('stage', 'QA', 'The independent check of stage. Each scenario the release names is read against the tests that name it, and what the tests do not check is checked by hand. It gives a result for each: verified by a test, partly verified, no test found, checked by hand, or failed, saying what failed and what kind of fault it is. It also confirms the list of what each feature has and lacks. It does not run the suite. Its brief is fixed text, sent as written with its blanks filled in.', 'A fresh agent that has built nothing in the project', 'always', 'After the suite has passed on stage'),
-    ('main', 'Acceptance', 'The maintainer\'s word to promote stage to main, given with QA\'s report in front of them.', 'The maintainer', 'always', 'After QA'),
+    ('main', 'Acceptance', 'The maintainer\'s word to promote stage to main, given with QA\'s report in front of them.', 'The maintainer, or, where the maintainer has switched that point off, its off rule', 'always', 'After QA'),
 ]
 
 
@@ -492,12 +492,30 @@ WHO = [
 ]
 
 
+GATES = [
+    ('Confirming a hotfix', 'A judge: can this fault in released work wait for the next release? If it can, it goes into the backlog; if not, it is a hotfix, which still meets the gates on its way to main.'),
+    ('Agreeing a story an agent wrote, before stage', 'A judge: do this story and its scenarios do what was asked, and nothing that was not? If not, it goes back to refinement with the judge\'s reason.'),
+    ('Approving a plan', 'The plan reviewer\'s acceptance stands as approval.'),
+    ('Accepting a risk', 'Refuses: the risk is fixed, as rework. Nothing but the maintainer accepts a risk.'),
+    ('A feature below the bar', 'Refuses: it is not eligible, and waits until it meets the bar. Nothing but the maintainer puts it on the list.'),
+    ('Confirming the recommended release list', 'The recommended list stands.'),
+    ('Confirming the list and the version', 'Every eligible feature on the list ships; the version moves by its minor part if any feature is new, otherwise its patch part.'),
+    ('A step that deploys or touches real data', 'The project\'s recorded rule for that step.'),
+    ('Answering what QA observed that fails no scenario', 'A judge: does it show the release does something a decision, use case or scenario says it must not? If so, it is a failure; if not, it is released and put in the backlog.'),
+    ('The word to promote', 'The suite\'s run passed, every scenario has a result and none failed, QA\'s report is recorded, and the gates before it are passed.'),
+]
+
+
 def who():
     say = {'free': 'without asking', 'word': "waits for the maintainer's word"}
     rows = ''.join(
         '<tr><td>%s</td><td><span class="%s">%s</span></td><td>%s</td></tr>' % (esc(a), k, say[k], esc(n))
         for a, k, n in WHO)
-    return f'<div class="tablewrap"><table><thead><tr><th>What</th><th>May it be done</th><th>Note</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    gates = ''.join(f'<tr><td>{esc(p)}</td><td>{esc(r)}</td></tr>' for p, r in GATES)
+    return (f'<div class="tablewrap"><table><thead><tr><th>What</th><th>May it be done</th><th>Note</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            '<h3 class="sub">Points that wait on a person, and switching them off</h3>'
+            '<p class="note">Wherever a step waits on the maintainer\'s or the product owner\'s word, that point is a gate. Each is on unless the maintainer has switched it off in the project\'s settings. On, the work waits for the answer. Off, it passes by the gate\'s off rule: a fixed rule, or a judge\'s typed question with its answer, a judge being an agent asked that one question. Every passing is recorded with what decided it. A new project starts with every gate on; turning one on holds what arrives next and does not pull back what already passed. An off gate never does more than the maintainer could, and the two that settle what only the maintainer can accept, a risk and a feature below the bar, refuse rather than accept.</p>'
+            f'<div class="tablewrap"><table><thead><tr><th>Point</th><th>Off: what decides</th></tr></thead><tbody>{gates}</tbody></table></div>')
 
 
 ELIGIBLE = [
