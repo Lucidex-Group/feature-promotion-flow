@@ -1,5 +1,20 @@
 [
   {
+    "version": "v0.10.0",
+    "date": "2026-12-04",
+    "title": "Points that wait on a person, and Docket v0.33.0",
+    "skills": "0.6.0",
+    "docket": "v0.33.0",
+    "summary": "The method lets the maintainer switch off, for a project, any point where the work waits on the maintainer or the product owner, and the skills and the guide say how each is then passed. Get Docket offers Docket v0.33.0, with its new Loop page.",
+    "changes": [
+      "Wherever a step waits on the maintainer's or the product owner's word, that point is a gate the maintainer may switch off in the project's settings. Switched off, it is passed by a recorded rule or by a judge's answer to one typed question, and every passing is recorded with what decided it. A risk and a feature below the bar refuse rather than accept. Every point is on in a new project.",
+      "A new reference page in the skills package lists the ten points and what decides each one when it is off, and the guide's first tab shows them beside who may do what without asking. The table of words says who approves a plan and gives acceptance where a point is off.",
+      "Get Docket offers Docket v0.33.0, with what it now does: the Loop page drawn as one figure, every wait on the owner a gate, Waiting on you, and priority. Its twenty-five known limits are listed.",
+      "The Docket tab has a new section on the Loop page, with screenshots of it as rings and as a path, and Docket's key to its marks, each drawn as the program draws it, in the light and the dark theme.",
+      "The screenshots are retaken from a made-up lending library grown into a busy project: ten use cases, forty-two pieces of work at every stage, three earlier releases and one on stage."
+    ]
+  },
+  {
     "version": "v0.9.0",
     "date": "2026-12-03",
     "title": "A recommended release list, sizes, tests first, and Docket v0.31.0",
