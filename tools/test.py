@@ -210,6 +210,26 @@ def the_docket_footer_names_no_commit():
     return '; '.join(problems)
 
 
+def the_loop_marks_follow_the_theme():
+    """The Loop page's key reads in the light and the dark theme as Docket draws it: no mark holds a fixed color, and
+    each ring's color the marks use is given in shell.css for the light theme and again for the dark."""
+    import json
+    folder = os.path.join(ROOT, 'site', 'source', 'docket-guide')
+    css = open(os.path.join(ROOT, 'site', 'source', 'shell.css')).read()
+    problems = []
+    for name in sorted(n for n in os.listdir(folder) if n.endswith('-marks.json')):
+        marks = json.load(open(os.path.join(folder, name)))
+        for key, svg in marks.items():
+            paints = re.findall(r' (?:fill|stroke)="([^"]*)"', svg) + re.findall(r'(?:^|;|")\s*(?:fill|stroke):([^;"]*)', svg)
+            fixed = [v for v in paints if v.strip() != 'none' and not v.strip().startswith(('var(', 'color-mix('))]
+            if fixed:
+                problems.append(f'{name}: {key} holds a fixed color {fixed[0]}')
+        for var in sorted(set(re.findall(r'var\((--lf-[a-z]+)\)', ''.join(marks.values())))):
+            if len(re.findall(re.escape(var) + r':', css)) < 3:
+                problems.append(f'{var} is not given for the light theme and both ways of asking for the dark')
+    return '; '.join(problems)
+
+
 def no_pinned_guide_names_a_commit():
     """The copies of Docket's guide kept in this public repository hold no commit id: Docket's guide may name one of
     the development standards, which are not public, and it is left out when the copy is pinned."""
@@ -270,6 +290,7 @@ check('The site builds, with no place named twice, no link that leads nowhere an
 check('The tab built from Docket\'s guide stops the build, naming what it does not know: a section, an in-app link, a missing part, a mark of the Loop page\'s key with no drawing', the_docket_tab_stops_on_what_it_does_not_know())
 check('The footer of the tab built from Docket\'s guide names no commit, even where Docket\'s guide does', the_docket_footer_names_no_commit())
 check('No copy of Docket\'s guide kept here names a commit', no_pinned_guide_names_a_commit())
+check('Every mark of the Loop page\'s key takes its colors from the theme, as Docket\'s do, in the light and the dark', the_loop_marks_follow_the_theme())
 check('Switching tabs leads to the same place, the same part, or the overview, as the guide says', switching_tabs_leads_where_it_should())
 check('The package is a valid plugin, and the repository a valid marketplace', the_plugin_is_valid())
 check('Every skill loads: a name matching its folder and a description that says when to use it', every_skill_loads())
