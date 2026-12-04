@@ -1,6 +1,6 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
-The screenshots are files in site/images/docket/, taken of Docket v0.31.0, the released program, on December 3, 2026,
+The screenshots are files in site/images/docket/, taken of Docket v0.33.0, the released program, on December 4, 2026,
 serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
@@ -8,7 +8,7 @@ from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.31.0'
+VERSION = 'v0.33.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 FILES = [
     ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
@@ -26,7 +26,7 @@ LIMITS = [
     'Docket\'s own pages, and the call an agent makes to report it, still call the one run of the whole suite on stage "testing together", an older name. The guide and the skills call it the suite\'s run. It is the same run.',
     'Docket refuses a QA run that does not give a result for every scenario the release names. After a fix on stage, the fresh QA agent restates the scenarios it did not check again, each with a note that it stands from the earlier check.',
     'Docket\'s pages fetch their fonts from Google\'s servers, so the program reaches the internet, and looks different without a connection.',
-    'After a fetch from the Git host that failed, the time of the last fetch shown at the top of Docket\'s pages is more recent than the last fetch that succeeded.',
+    'Where only a person\'s own fetches from the Git host have run and one of them fails, the time of the last fetch that succeeded, shown at the top of Docket\'s pages, can be lost.',
     'Two lines of advice from docket assess still say stage is reset to main after a production deployment; the method has stage stay as it is after a release.',
     'A call that does several things at once is checked before anything is written, but a write that fails partway through, such as on a disk error, can still leave part of it written.',
     'An argument needed only in some cases is refused with the kind "refused", not "invalid argument".',
@@ -35,10 +35,14 @@ LIMITS = [
     'An agent that stays connected while Docket is upgraded keeps the older description of each call\'s answer. A client that checks answers against those descriptions, as Claude Code does, refuses the answers that have changed until it reconnects. Docket keeps no connection, so it cannot tell clients the calls changed.',
     'An agent\'s answers are smaller by default, but still large on a large record. An agent can ask for counts alone, or a page at a time.',
     'Work built on another work item\'s branch cannot be listed in a release, or shown as released from the merges; it is set done by hand.',
-    'Opening a work item or a row is slow on a large record. This release makes it faster, but it is not yet fast.',
+    'Opening pages and reading the work are faster than in v0.31.0, but still slow on a large record of several hundred work items.',
     'A page can still move as the strip of branches at its top loads after the rest.',
-    'The loop runs only where a project turns it on, and Docket starts agents only for its first lane, Intake. The Loop page shows the later lanes, from triage to QA and release, but Docket starts nothing in them yet. It starts agents with the claude or codex program on the machine\'s PATH, under the machine\'s own login.',
+    'The loop runs only where a project turns it on, and Docket starts agents only for its first lane, Intake. The Loop page draws every lane, gate and piece of work, and Waiting on you takes the owner\'s answers in place, but Docket starts nothing in the other lanes yet. A gate\'s switch changes the loop\'s setting only. Where the owner answers a gate for a plan, a release list, a promotion or a risk in Waiting on you, the gate\'s passing is recorded, but the answer does not itself move the work. Docket starts agents with the claude or codex program on the machine\'s PATH, under the machine\'s own login.',
     'Where Docket commits the record itself, the project\'s own Git hooks do not run for those commits.',
+    'Docket\'s pages are not yet laid out for a phone. At phone width the Work and Loop pages are cut off or scroll sideways, and every page opens with the full sidebar.',
+    'The skills this build delivers describe Docket v0.30.0. They do not describe the calls added since, among them those for the loop\'s path, its gates, priority and answering what waits on the owner, and they do not yet let a point that waits on a person be switched off as a gate. A later build will deliver them as the standards now have them.',
+    'The Loop page\'s two readings of the work can disagree on how much work is open.',
+    'A decision that is accepted and then set back to proposed forgets whom it waits on.',
 ]
 SHOT_SIZE = (800, 692)
 
@@ -56,7 +60,7 @@ def shot(name, alt, caption):
 
 
 DOES = [
-    ('It keeps the backlog', 'Use cases and their flows, the stories sliced from them, the work items that deliver each story, and the scenarios each one has to meet. Each item carries its status, its order and who it is assigned to.'),
+    ('It keeps the backlog', 'Use cases and their flows, the stories sliced from them, the work items that deliver each story, and the scenarios each one has to meet. Each item carries its status, its order, its priority (high, normal or low) and who it is assigned to.'),
     ('It keeps the decisions and the evidence', 'Decisions are kept in the words of whoever made them, beside the thing they are about. Estimates, attempts, test runs and code reviews are kept on the work item they belong to.'),
     ('It shows where work stands', 'Where each work item is, on <code>development</code>, <code>stage</code> or <code>main</code>, is read from the merges of the branch named for it. It is not a status someone sets.'),
     ('It serves a person and an agent the same record', 'Web pages for a person, and a connection for an agent (the Model Context Protocol). Both call the same code. An agent is given the rules of the flow in the instructions Docket gives every agent that connects, and names itself and its model on every call that writes the record: nothing is remembered between calls.'),
@@ -66,7 +70,9 @@ DOES = [
     ('It offers its calls in the browser', 'Where a browser offers WebMCP (a draft in a Chrome trial), Docket\'s pages offer Docket\'s calls to an agent in the browser.'),
     ('It plans releases', 'One page shows the coming releases, each kept as a record with its items, where each stands, and a target date worked out from the project\'s own history. The plan binds nothing: work on no plan can still be released.'),
     ('It sizes work, and times it', 'A story or a work item may carry a rough size, XS to XL. Nothing requires one and Docket never guesses one. Every test run records how long it took, read from the report the project\'s tooling wrote where there is one.'),
-    ('It runs a loop, where a project turns it on', 'A Loop page shows every piece of work by lane and what could move next, and each step has its own settings: how many may run at once, and the tool and model. Requests go in a box on the pages, by a call, or from conversation. For each waiting request, Docket starts an agent that writes a draft work item in the requester\'s words, or settles the request, and checks the outcome against the record.'),
+    ('It runs a loop, where a project turns it on', 'The Loop page draws the whole process as one figure, as rings or as a straight path, with every piece of open work at its place and a tab for each lane; each step has its own settings: how many may run at once, and the tool and model. Requests go in a box on the pages, by a call, or from conversation. For each waiting request, Docket starts an agent that writes a draft work item in the requester\'s words, or settles the request, and checks the outcome against the record.'),
+    ('It makes every wait on a person a gate', 'Every point where work waits on the project\'s owner is a gate with a switch. On, the work waits for the owner; off, it passes by the gate\'s rule or a judge\'s answer. Every passing is recorded with what decided it.'),
+    ('It gathers what waits on you', 'Waiting on you lists everything that waits on the project\'s owner, the answers that free the most work first, each answered in place.'),
     ('It keeps judgments', 'An agent\'s answer to a typed question is kept as a record, with who gave it and what it was given. Whether it stood is worked out later, from what became of the thing it was about. A judgment never authorizes anything.'),
     ('It reports', 'On delivery, quality, agents, effort and coverage, read out of the record: time in each status, the flow week by week, and what finished work of each size actually took. The reports are partly built.'),
 ]
@@ -134,6 +140,8 @@ def get_docket():
 
 
 def doc():
+    from docket import loop_key  # docket imports VERSION from here, so the key is read only when the tab is built
+    key = loop_key()
     pages_intro = (f'<p class="note shotnote"><b>About the screenshots.</b> They are of Docket {VERSION}, the released program, serving a small made-up project, a lending library, written for this guide. '
                    'No real project\'s record is shown. Across the top of each page, a strip names the four branches, <code>development</code>, <code>stage</code>, <code>docket-record</code> and <code>main</code>, each with a few words on where it stands. Choose a screenshot to open it full size.</p>')
     parts = [
@@ -142,7 +150,7 @@ def doc():
              '<p class="say">Docket is a program that keeps a record of everything a software project creates, in the project\'s own repository, for people and agents to work through: use cases, stories, scenarios, work items, decisions, and the evidence of what was done and tested.</p>'
              '<p class="note">It is a ticket tracker whose tickets are files in the repository. It was built to run Feature Promotion Flow, and the second tab of this guide describes the flow as a project on Docket runs it.</p>'
              + pages_intro + shot('work', 'Docket\'s Work page for the made-up lending library: use cases, stories, decisions and work items in one table, with status and estimates.',
-                    '<b>The Work page.</b> The backlog as one table: each use case, the stories sliced from it, the decisions beside them and the work items that deliver them, in the order of work, with status, estimate and actual effort. A proposed decision that waits on a person is marked as needing attention.')),
+                    '<b>The Work page.</b> The backlog as one table: each use case, the stories sliced from it, the decisions beside them and the work items that deliver them, in the order of work, with status, size, estimate and actual effort. The tabs above narrow it to the backlog, the work in progress or what is closed.')),
             ('does', 'What it does', cards(DOES)),
             ('works', 'How it works', cards(WORKS, 'gives two')),
             ('not', 'What it is not',
@@ -152,18 +160,26 @@ def doc():
         ]),
         ('Its pages', 'What a person sees, page by page.', [
             ('layout', 'How the pages are arranged',
-             '<p class="say">The pages follow the life of the work. <b>Define:</b> Principles and Decisions. <b>Do:</b> Work, the backlog as one table, with what needs attention; the Loop, where a project turns it on; Release planning; and Requests, each in the words it was given. <b>Deliver:</b> Environments, History and Reports. <b>Project:</b> Setup, Artifacts, Participants, Record health and the Guide. <b>You:</b> Settings.</p>'
+             '<p class="say">The pages follow the life of the work. <b>Define:</b> Principles and Decisions. <b>Do:</b> Work, the backlog as one table; the Loop, the whole process as one figure, with what waits on you; Release planning; and Requests, each in the words it was given. <b>Deliver:</b> Environments, History and Reports. <b>Project:</b> Setup, Artifacts, Participants, Record health and the Guide. <b>You:</b> Settings.</p>'
              '<p class="note">Everything in the backlog opens where it is, in the Work table: choose a row and it unfolds beneath itself, with what can be done to it.</p>'),
             ('work-item', 'A work item',
              '<p class="say">A work item, opened in the Work table, shows where it stands, how it got there and what it was tested against.</p>'
              + shot('work-item', 'A work item opened in Docket\'s Work table, Borrowing at the desk: its effort and budget, its status done, released and accepted, a button to object and reopen it, and its size.',
-                    '<b>A work item, done, released and accepted.</b> Its effort against its estimate and budget, with hours a person can add. Its status, and beside it "Released", read from the merges. Under it, Docket says why it counts as accepted: \u201cAn agent reported it done, and that work and its record are committed and pushed.\u201d A person can still object and reopen it. Below, its size: M, as it was when work on it started, with the history of its size.')
+                    '<b>A work item, done, released and accepted.</b> Its effort against its estimate and budget, with hours a person can add. Its status, and beside it "Released", read from the merges. Under it, Docket says why it counts as accepted: \u201cAn agent reported it done, and that work and its record are committed and pushed.\u201d A person can still object and reopen it. Beside them, its size and its priority, normal. Below, its size: M, as it was when work on it started, with the history of its size.')
              + shot('work-item-tests', 'Further down the same work item: its line of stamped times, then each scenario with its text, a passing test result, and QA\'s result for it.',
                     '<b>Further down: its times, its scenarios and its tests.</b> The line of its times, each stamped by Docket\'s server, from the start of work to its release. Then each scenario with its words, its latest result, who ran it and when, and QA\'s result for it on <code>stage</code>: verified by a test, which test, and the commit of <code>stage</code> it was checked against.')),
             ('use-case', 'A use case and its stories',
              '<p class="say">A use case, opened in the Work table the same way, holds the goal, its flows, and the stories sliced from each flow.</p>'
              + shot('use-case', 'A use case opened in Docket\'s Work table, Borrow a book: its actors and state, its text with the main flow, and its flows with their stories and where each stands.',
                     '<b>A use case.</b> Its primary and supporting actors, its state, who wrote it, its text, and below, each flow with the stories sliced from it and where each stands: "Borrow a book on the shelf" is delivered and proven; "Reserve a book that is out" is in progress.')),
+            ('loop-page', 'The loop',
+             '<p class="say">The Loop page draws the whole process as one figure: five rings, or the same rings straightened into a path, with every piece of open work at its place, and under it a tab for each lane and one for what waits on you. It shows the work whether or not the loop is running; the loop itself runs only where a project turns it on.</p>'
+             + shot('loop', 'Docket\'s Loop page for the made-up lending library, as rings: five rings from Defined on the outside to Released at the center, each lane\'s steps and gates on its ring, and the release 0.2.0 at the center, being proved.',
+                    '<b>The rings.</b> Outside in: Defined on <code>docket-record</code>, In build on a feature branch, Combined on <code>development</code>, Proved on <code>stage</code>, and Released on <code>main</code>. Triage, Refinement and Build run round the outer rings, and the release\'s lanes round the inner. At the center, the release being made, 0.2.0, held at the word to promote. Under the figure, the tabs: Waiting on you, with seven entries, then one for each lane.')
+             + shot('loop-path', 'The same Loop page as a path: the rings straightened into two strips, one row for each ring, with each step and gate labeled, and the first entry of Waiting on you below: agree the story Renew a loan.',
+                    '<b>The path.</b> The same figure straightened: the work\'s lanes in the upper strip and the release\'s in the lower, one row for each ring, every step and gate labeled. Below it, Waiting on you lists what waits on the project\'s owner, the answer that lets the most work move first; here, agreeing the story Renew a loan, with the button that agrees it.')
+             + f'<h3 class="sk">{esc(key["title"])}</h3><p>{key["lede"]}</p>{key["html"]}'
+             + '<p class="note">The key is the part of Docket\'s guide that describes this page, with each mark as the program draws it.</p>'),
             ('decisions', 'Decisions',
              '<p class="say">The Decisions page lists the project\'s design decisions, each with whether it is in force, proposed, decided against or replaced. It reads them from the project\'s own numbered decision files, and an agent is given those that bear on its work when it asks for its brief.</p>'
              + shot('decisions', 'Docket\'s Decisions page for the made-up lending library: two decisions in force and one decided against, each with its number and state.',
@@ -182,8 +198,8 @@ def doc():
                     '<b>The setup.</b> Each step of putting a project on Docket, checked against the build serving it: the branches, the record\'s folder, the commit hook, the instructions for agents, the agent connection, reuse of recorded resolutions, the mailmap, and the skills the build carries. Beside each, what the setup file records, and for a step that is missing, the command that puts it right. Below, the switch that has Docket commit the record itself, here off.')),
             ('guide', 'The guide inside Docket',
              '<p class="say">Docket carries its own guide to what a project on it has to be, and to Feature Promotion Flow, for a person on the Guide page, and for an agent through the <code>get_guide</code> call, which Docket\'s instructions tell it to read before its first work in a project.</p>'
-             + shot('guide', 'The Guide page inside Docket: one guide in eight parts, each a page of its own, with its contents in the navigation on the left.',
-                    '<b>The guide.</b> One guide in eight parts, from what a project on Docket has to be to who decides what, each a page of its own, with its contents in the navigation on the left. The same text is given to a person here, to an agent through its connection, and at a terminal: <code>docket guide</code> lists its parts, and <code>docket guide &lt;part&gt;</code> gives one.')),
+             + shot('guide', 'The Guide page inside Docket: one guide in nine parts, each a page of its own, with its contents in the navigation on the left.',
+                    '<b>The guide.</b> One guide in nine parts, from what a project on Docket has to be to who decides what, then the key to the Loop page and the sources, each a page of its own, with its contents in the navigation on the left. The same text is given to a person here, to an agent through its connection, and at a terminal: <code>docket guide</code> lists its parts, and <code>docket guide &lt;part&gt;</code> gives one.')),
         ]),
         ('How Docket runs the flow', 'What Docket records and checks at each step of Feature Promotion Flow.', [
             ('record-branch', 'The record has its own branch',
