@@ -107,7 +107,8 @@ The commit to check is origin/stage at <commit>. Take it from GitHub (git fetch 
 
 The project's whole suite has been run on that commit. These are the commands and their results, with the regression count: <each command with its result; the count; each skipped test and the scenario it guards>. A skipped test has not checked its scenario. Do not run the whole suite again. You may run a single test where reading it is not enough to say what it checks.
 
-The scenarios to check: <all the scenarios the release names; or, after a fix, the scenarios of the feature that changed and what its fix touched, the rest standing from the check of the earlier commit>.
+The scenarios to check: <all the scenarios the release names; or, after a fix, the scenarios of the feature that changed and what its fix touched>.
+The results that stand: <none; or, after a fix, each other scenario of the release, with its result from QA's check of <the earlier commit>>. Do not check these again. Carry each into your report as it is, marked as standing from that check, so that every scenario of the release has a result.
 
 Do this:
 1. Read what the release holds, and the scenarios each piece of work names: <where to read them>.
