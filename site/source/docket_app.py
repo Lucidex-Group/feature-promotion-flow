@@ -147,11 +147,11 @@ def sample():
     """Where to get the made-up project the screenshots are taken from, how to open it, and what not to start."""
     return (f'<p class="say">The lending library the screenshots are taken from is published as a repository of its own, <a href="{SAMPLE}" target="_blank" rel="noopener">docket-sample-lending-library</a>, so you can open a project on Docket and look round it before you adopt Docket for one of yours. '
             'Everything in it is made up: the library, its five people, their addresses at <code>example.com</code>, its requests, its decisions and its whole history. Its pull requests are recorded at <code>git.example.com</code>, a host that does not exist; the merges they made are in its history.</p>'
-            f'<p>It is served with Docket {SAMPLE_DOCKET}, the release offered above: a later Docket may not read its record until the sample has been brought up to it. Once Docket is on your path, clone it with every branch, since Docket reads where work stands from the merges on <code>development</code>, <code>stage</code> and <code>main</code>, and serve it:</p>'
+            f'<p>It is served with Docket {SAMPLE_DOCKET}, the release offered <a href="#get">above</a>: a later Docket may not read its record until the sample has been brought up to it. Once Docket is on your path, clone it with every branch, since Docket reads where work stands from the merges on <code>development</code>, <code>stage</code> and <code>main</code>, and serve it:</p>'
             f'<pre class="cmd">git clone {SAMPLE}\ncd docket-sample-lending-library\ngit fetch origin \'refs/heads/*:refs/heads/*\' --update-head-ok\ndocket serve</pre>'
             '<p>Then open <code>http://127.0.0.1:8602</code>, the project\'s own port. The repository opens on <code>docket-record</code>, the branch Docket serves.</p>'
             '<p class="note"><b>Leave the loop off.</b> The Loop page shows the whole process with the loop off, as it is in the sample. Starting the loop starts agents at once, with the <code>claude</code> or <code>codex</code> program on your machine, under your own login. Docket\'s committing of the record is off too. The Setup page shows the commit hook and Git\'s reuse of recorded resolutions as not in place: both belong to a clone, and a fresh clone has neither. Nothing else depends on them while you only look.</p>'
-            f'<p class="note">The sample is under the MIT License, copyright (c) 2026 Lucidex Group, and grows with each Docket release: each adds a stretch of the library\'s work that uses what that release brought. Its README says the same.</p>')
+            f'<p class="note">The sample is under the MIT License, copyright (c) 2026 Lucidex Group, and grows with each Docket release: each adds a stretch of the library\'s work that uses what that release brought. Its <a href="{SAMPLE}/blob/docket-record/README.md" target="_blank" rel="noopener">README</a> says the same.</p>')
 
 
 def doc():
@@ -228,8 +228,7 @@ def doc():
              + '<p class="note">The text of these two skills is not shown here. It comes with the program: <code>docket skills</code> lists the skills it carries, and <code>docket skills install</code> writes them into a project. It says each file it will write and asks first, and leaves a skill that differs alone unless told to replace it.</p>'),
         ]),
         ('Getting started', 'Getting Docket, and putting a project on it.', [
-            ('get', 'Get Docket', get_docket()),
-            ('sample', 'Try it on the sample', sample()),
+            ('get', 'Get Docket', get_docket() + '<h3 class="sk" id="sample">Try it on the sample</h3>' + sample()),
             ('start', 'From a project to a project on Docket', cards(START, 'gives two')
              + '<p class="note">What adopting adds to a project, and what using Docket commits it to, are in the second tab: <a href="#d-adds">What Docket adds to a project</a>.</p>'),
         ]),
