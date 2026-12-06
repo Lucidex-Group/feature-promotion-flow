@@ -20,6 +20,8 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
    git worktree add -b feature/<id>-<name> ~/Development/worktrees/<Project>/feature-<id>-<name> origin/main
    ```
 
+   Before the project's first release, cut it from `origin/foundation` in place of `origin/main` (under "Before the first release: the foundation" in the `feature-promotion-flow` skill); a piece it needs that has not landed there may be merged into it.
+
    Use `fix/` in place of `feature/` where that is what the work is. If the work needs another unreleased feature, or something that is only on `development` (which came there from a feature's own branch), do not stop and do not wait for a release, and ask no one. Cut this feature as above and tie it to the feature it needs in a coordination (the `feature-promotion-flow` skill): the two are tested together on the coordination branch, and each goes to `development`, `stage` and `main` from its own branch. Nothing is ever cut from or built on `development`, or on another feature's branch.
 6. **Turn on reuse of recorded resolutions** in this clone if it is not on: `git config rerere.enabled true`.
 7. **Work in the feature's folder.** It is where the feature is built and tested. Commit there as often as you need to.
@@ -27,4 +29,4 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 
 When the feature's code is written, go on with the `fpf-build-to-development` skill: the feature pulls `main` before it is first tested.
 
-Drawn from Lucidex Group's development standards, as they stood on December 4, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.

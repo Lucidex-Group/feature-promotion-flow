@@ -84,6 +84,15 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
     ```
     A feature already tested is not sent back by the release; one still being built may pull `main`.
 
+## The first release
+
+Before a project's first release its work is on `foundation` (under "Before the first release: the foundation" in the `feature-promotion-flow` skill). The first release ships `foundation` whole. Only the maintainer's word opens it, and no setting passes it.
+
+- **There is no list to choose:** it holds every piece on `foundation`. Step 5 checks each against the bar for `stage`, except that it stands alone; a piece below the bar goes in only on the maintainer's word, as at any release, and since it cannot be left out, the release waits until it meets the bar or the maintainer gives that word.
+- **Step 6 sets `stage` to `foundation`** (`git fetch origin`, then `git push --force-with-lease origin origin/foundation:stage`), on the maintainer's word that opened the release. No feature is merged into it one by one.
+- **Steps 7 to 11 are as at any release,** and QA checks every scenario the work on `foundation` names. At step 9 a piece cannot come off: it is fixed on its own branch, merged into `foundation` again, and `stage` is set to `foundation` again; one scenario may still come off as at any release.
+- **Step 12 is as at any release:** `stage` is promoted to `main` by pull request on the maintainer's word, tagged, and `development` reset to `main`. Founding is then over: `foundation` is not used again.
+
 **Afterwards, `stage` stays as it is:** it holds what `main` holds. The cases for resetting either branch are under "Resetting `development` and `stage`" in the `feature-promotion-flow` skill.
 
 ## The brief for the QA agent
@@ -111,4 +120,4 @@ Do this:
 Fix nothing, commit nothing and push nothing. Do not write in any message file the project's agents share. Report to the agent that started you: the commit checked, the result for each scenario, what you checked by hand, and what you could not do.
 ```
 
-Drawn from Lucidex Group's development standards, as they stood on December 4, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.
