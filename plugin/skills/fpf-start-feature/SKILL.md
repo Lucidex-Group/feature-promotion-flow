@@ -27,6 +27,6 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 7. **Work in the feature's folder.** It is where the feature is built and tested. Commit there as often as you need to.
 8. **Where a person wants to see the work, run the feature's build for them** from the feature's folder, before or after it is tested. Run it apart from anything released that is in use, with data of its own and never the real data, say how to reach it, and build it again when the code changes. It is what a developer does while working on a feature, and it is not a step of the testing process.
 
-When the feature's code is written, go on with the `fpf-build-to-development` skill: the feature pulls `main` before it is first tested.
+When the feature's code is written, go on with the `fpf-build-to-development` skill: the feature pulls `main` before it is first tested, or `foundation` before the project's first release.
 
 Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.
