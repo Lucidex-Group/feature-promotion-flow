@@ -48,7 +48,7 @@ SHOT_SIZE = (800, 692)
 # The made-up project the screenshots are taken from, published as a repository of its own, and the Docket release
 # its README says to serve it with. The suite fails when that is not VERSION, so the two cannot drift apart.
 SAMPLE = 'https://github.com/Lucidex-Group/docket-sample-lending-library'
-SAMPLE_DOCKET = 'v0.33.0'
+SAMPLE_DOCKET = 'v0.34.0'
 
 
 def cards(rows, cls='gives'):
