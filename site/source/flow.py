@@ -493,6 +493,7 @@ WHO = [
 
 
 GATES = [
+    ('Opening the first release', 'Refuses: it has no switch. Only the maintainer\'s word opens it.'),
     ('Confirming a hotfix', 'A judge: can this fault in released work wait for the next release? If it can, it goes into the backlog; if not, it is a hotfix, which still meets the gates on its way to main.'),
     ('Agreeing a story an agent wrote, before stage', 'A judge: do this story and its scenarios do what was asked, and nothing that was not? If not, it goes back to refinement with the judge\'s reason.'),
     ('Approving a plan', 'The plan reviewer\'s acceptance stands as approval.'),
@@ -602,6 +603,21 @@ def rebuild():
             f'<pre class="cmd">{esc(PR.format(to="development", kind="feature"))}</pre>'
             '<p class="note"><b>Where a project keeps it running.</b> A project with a reason to keep <code>development</code> running across releases, such as wanting to see what builds up on it, merges <code>main</code> into it by pull request after each release instead. After a hotfix, <code>main</code> is merged into it the same way, since the work in progress is where it was.</p>'
             f'<pre class="cmd">{esc(MAIN_PR)}</pre>')
+
+
+def foundation():
+    return ('<p class="note">Until the first release, a project is founding, whatever branches it has. Its work lands on one branch, <code>foundation</code>, in place of <code>development</code>, and <code>development</code> and <code>stage</code> stay as they are, unused.</p>'
+            '<ul>'
+            '<li><b><code>foundation</code> is cut from <code>main</code> when founding starts,</b> and changes, like <code>development</code>, only by pull request, by real merges.</li>'
+            '<li><b>Each piece of work is cut from <code>foundation</code> as it is on GitHub,</b> so that it starts from everything built so far and can be built, run and tested on its own branch. It is made ready, named and worked as any feature.</li>'
+            '<li><b>It pulls <code>foundation</code> where a feature pulls <code>main</code>,</b> is tested and code reviewed on its own branch, and is merged into <code>foundation</code> by pull request where a feature is merged into <code>development</code>.</li>'
+            '<li><b>A piece may merge the branch of another piece it needs that has not yet landed.</b> It lands only after that piece. Nothing has to stand alone before the first release, so founding needs no coordination.</li>'
+            '<li><b>Nothing on the release side runs in founding:</b> no release list, no <code>stage</code>, no suite run, and no hotfix, since nothing is released. A fault goes back to its piece as rework, or is a fix cut from <code>foundation</code>.</li>'
+            '<li><b>Only the maintainer\'s word opens the first release,</b> and no setting passes it. It ships <code>foundation</code> whole: <code>stage</code> is set to <code>foundation</code>, the suite runs there, and QA checks every scenario. A piece cannot come off; it is fixed on its own branch and merged into <code>foundation</code> again. <code>main</code> receives the release only by promotion, on the maintainer\'s word.</li>'
+            '<li><b>After the first release, founding is over.</b> <code>development</code> is reset to <code>main</code>, <code>foundation</code> is not used again, and work starts from <code>main</code>. A piece still being built goes on as a feature; where it merged a piece that is still not released, the two go on as a coordination.</li>'
+            '</ul>'
+            '<p class="note">Setting <code>stage</code> to <code>foundation</code>, on the word that opened the release:</p>'
+            '<pre class="cmd">git fetch origin\ngit push --force-with-lease origin origin/foundation:stage</pre>')
 
 
 def history():
@@ -943,6 +959,9 @@ def doc():
         (3, 'holds', 'What each branch holds',
          'A feature\'s folder always holds everything needed to build and test it: what is released, and its own code. Nothing of any other feature is in it.',
          holds()),
+        (3, 'foundation', 'Before the first release: the foundation',
+         'Features are cut from <code>main</code> so that a release can be chosen feature by feature. Before a project\'s first release there is nothing to choose: the first release ships everything built so far. So until then work is cut from, and lands on, one branch, and each piece starts from everything already built.',
+         foundation()),
         (3, 'folders', 'Where everyone works',
          'One repository, checked out in several folders, so no two people or agents share a checkout.',
          folders()),
