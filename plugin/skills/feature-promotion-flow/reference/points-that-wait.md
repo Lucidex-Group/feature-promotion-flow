@@ -9,6 +9,7 @@ Every passing is recorded with what decided it: the person, the rule, or the jud
 
 | Point | Off: what decides |
 | --- | --- |
+| Opening the first release | Refuses: it has no switch. Only the maintainer's word opens it. |
 | Confirming a hotfix | A judge: can this fault in released work wait for the next release? If it can, it goes into the backlog; if not, it is a hotfix, which still meets the gates on its way to `main`. |
 | Agreeing a story an agent wrote, before `stage` | A judge: do this story and its scenarios do what was asked, and nothing that was not? If not, it goes back to refinement with the judge's reason. |
 | Approving a plan | The plan reviewer's acceptance stands as approval. |

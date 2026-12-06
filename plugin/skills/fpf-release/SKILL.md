@@ -45,8 +45,9 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 9. **If the suite or a scenario fails on `stage`, do not leave it standing, and do not wait for a separate word.** Record the failure against its feature, with the step that caught it and its kind. Then work toward a `stage` that can be merged:
    - Usually the feature comes off: reset `stage` to `main` (`git fetch origin`, then `git push --force-with-lease origin origin/main:stage`) and build it again from the features that remain (step 6).
    - Where the fault is small and the feature is fixed quickly, it is fixed on its own branch, tested (step 2), code reviewed where the fix is to a defect or a risk (step 3), merged into `development` again (step 4), and merged into `stage` again by pull request, on top of what is there; see "Resetting `development` and `stage`" in the `feature-promotion-flow` skill.
+   - Where one scenario hits a wall and the rest of its feature passes, that one scenario may come off while the feature ships. Its words are moved, unchanged, where the project keeps its work, to a work item of its own that builds it later. Its tests stay in the code, and that work item makes them check the scenario's words. The feature's story no longer holds it: record that change to the story as proposed, for the product owner to confirm. Tell the maintainer, in the question to promote, that the release ships without it.
 
-   Either way `stage` has changed, so the suite is run on it again (step 7). After a fix, QA checks again (step 8), by a fresh agent started again with the brief, only the scenarios of the feature that changed and what its fix touched. After a feature comes off, QA's results for the features that remain stand, and it is not run again unless the suite's new run fails. Tell the maintainer what came out or was fixed, and why. A feature the maintainer did not choose never goes in.
+   Where `stage` has changed, the suite is run on it again (step 7). After a fix, QA checks again (step 8), by a fresh agent started again with the brief, only the scenarios of the feature that changed and what its fix touched. After a feature or one scenario comes off, QA's results for what remains stand, and it is not run again unless the suite's new run fails. Tell the maintainer what came out or was fixed, and why. A feature the maintainer did not choose never goes in.
 10. **Where QA observed something wrong that fails no scenario, put it to the maintainer** with QA's report. For each such observation the maintainer says: release as it is and put it in the backlog, or treat it as a failure (step 9). Where QA observed nothing of the kind, there is no step 10.
 11. **Put QA's report in front of the maintainer and wait for the word to promote.** A scenario reported as partly verified or with no test does not block; it is in front of the maintainer at the decision. Ask for it in one question that names what step 12 does, the reset of `development` included. The maintainer's answer is acceptance, and covers step 12.
 12. **Promote and tag, and bring `development` level with the release.** The agent that assembled `stage` performs the promotion. Nothing is run:
@@ -83,6 +84,15 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
     ```
     A feature already tested is not sent back by the release; one still being built may pull `main`.
 
+## The first release
+
+Before a project's first release its work is on `foundation` (under "Before the first release: the foundation" in the `feature-promotion-flow` skill). The first release ships `foundation` whole. Only the maintainer's word opens it, and no setting passes it.
+
+- **There is no list to choose:** it holds every piece on `foundation`. Step 5 checks each against the bar for `stage`, with merged into `foundation` in place of merged into `development`, and without the check that it stands alone; a piece below the bar goes in only on the maintainer's word, as at any release, and since it cannot be left out, the release waits until it meets the bar or the maintainer gives that word.
+- **Step 6 sets `stage` to `foundation`** (`git fetch origin`, then `git push --force-with-lease origin origin/foundation:stage`), on the maintainer's word that opened the release. No feature is merged into it one by one.
+- **Steps 7 to 11 are as at any release,** and QA checks every scenario the work on `foundation` names. At step 9 a piece cannot come off: it is fixed on its own branch, merged into `foundation` again, and `stage` is set to `foundation` again; one scenario may still come off as at any release.
+- **Step 12 is as at any release:** `stage` is promoted to `main` by pull request on the maintainer's word, tagged, and `development` reset to `main`. Founding is then over: `foundation` is not used again.
+
 **Afterwards, `stage` stays as it is:** it holds what `main` holds. The cases for resetting either branch are under "Resetting `development` and `stage`" in the `feature-promotion-flow` skill.
 
 ## The brief for the QA agent
@@ -97,7 +107,8 @@ The commit to check is origin/stage at <commit>. Take it from GitHub (git fetch 
 
 The project's whole suite has been run on that commit. These are the commands and their results, with the regression count: <each command with its result; the count; each skipped test and the scenario it guards>. A skipped test has not checked its scenario. Do not run the whole suite again. You may run a single test where reading it is not enough to say what it checks.
 
-The scenarios to check: <all the scenarios the release names; or, after a fix, the scenarios of the feature that changed and what its fix touched, the rest standing from the check of the earlier commit>.
+The scenarios to check: <all the scenarios the release names; or, after a fix, the scenarios of the feature that changed and what its fix touched>.
+The results that stand: <none; or, after a fix, each other scenario of the release, with its result from QA's check of <the earlier commit>>. Do not check these again. Carry each into your report as it is, marked as standing from that check, so that every scenario of the release has a result.
 
 Do this:
 1. Read what the release holds, and the scenarios each piece of work names: <where to read them>.
@@ -110,4 +121,4 @@ Do this:
 Fix nothing, commit nothing and push nothing. Do not write in any message file the project's agents share. Report to the agent that started you: the commit checked, the result for each scenario, what you checked by hand, and what you could not do.
 ```
 
-Drawn from Lucidex Group's development standards, as they stood on December 3, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.

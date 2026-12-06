@@ -230,6 +230,20 @@ def the_loop_marks_follow_the_theme():
     return '; '.join(problems)
 
 
+def the_sample_is_served_with_the_offered_docket():
+    """The Docket tab offers one Docket release and says the sample is served with a release; they are the same, so a
+    reader who takes the offered program can open the sample."""
+    import importlib
+    sys.path.insert(0, os.path.join(ROOT, 'site', 'source'))
+    app = importlib.import_module('docket_app')
+    if app.SAMPLE_DOCKET != app.VERSION:
+        return f'the sample is served with Docket {app.SAMPLE_DOCKET}, but the tab offers {app.VERSION}'
+    page = open(os.path.join(ROOT, 'site', 'index.html')).read()
+    if f'It is served with Docket {app.VERSION}' not in page or app.SAMPLE not in page:
+        return 'the built page does not name the sample\'s repository and the release it is served with'
+    return ''
+
+
 def no_pinned_guide_names_a_commit():
     """The copies of Docket's guide kept in this public repository hold no commit id: Docket's guide may name one of
     the development standards, which are not public, and it is left out when the copy is pinned."""
@@ -290,6 +304,7 @@ check('The site builds, with no place named twice, no link that leads nowhere an
 check('The tab built from Docket\'s guide stops the build, naming what it does not know: a section, an in-app link, a missing part, a mark of the Loop page\'s key with no drawing', the_docket_tab_stops_on_what_it_does_not_know())
 check('The footer of the tab built from Docket\'s guide names no commit, even where Docket\'s guide does', the_docket_footer_names_no_commit())
 check('No copy of Docket\'s guide kept here names a commit', no_pinned_guide_names_a_commit())
+check('The sample is served with the Docket release the Docket tab offers', the_sample_is_served_with_the_offered_docket())
 check('Every mark of the Loop page\'s key takes its colors from the theme, as Docket\'s do, in the light and the dark', the_loop_marks_follow_the_theme())
 check('Switching tabs leads to the same place, the same part, or the overview, as the guide says', switching_tabs_leads_where_it_should())
 check('The package is a valid plugin, and the repository a valid marketplace', the_plugin_is_valid())

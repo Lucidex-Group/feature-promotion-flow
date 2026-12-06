@@ -16,6 +16,8 @@ Branch names are the standard ones. `<Project>` is the project's name.
    git push origin origin/main:refs/heads/development origin/main:refs/heads/stage
    ```
    Both are permanent. No local branch is made for either.
+
+   A project that has not yet made its first release is founding: its work lands on `foundation` until then (under "Before the first release: the foundation" in the `feature-promotion-flow` skill). Create it from `main` in the same way, `git push origin origin/main:refs/heads/foundation`, and protect it as `development` is protected below. It is not used again after the first release.
 3. **Allow merge commits only.** Turn squash merging and rebase merging off, so that a pull request cannot be merged any other way. Do not require a branch to be up to date before merging: that would need `development` or `stage` merged into the feature. On GitHub:
    ```
    gh api -X PATCH repos/<account>/<project> -F allow_merge_commit=true -F allow_squash_merge=false -F allow_rebase_merge=false
@@ -25,7 +27,7 @@ Branch names are the standard ones. `<Project>` is the project's name.
    | Branch | Protection |
    | --- | --- |
    | `main` | Force pushes blocked. Deletion blocked. Changes only from a pull request, from `stage`. |
-   | `development`, `stage` | Changes only from a pull request. Deletion blocked. Force pushes allowed only to whoever resets them, as a bypass of a rule that blocks them; until it is decided who that is, force pushes are left allowed. |
+   | `development`, `stage`, and `foundation` while founding | Changes only from a pull request. Deletion blocked. Force pushes allowed only to whoever resets them, as a bypass of a rule that blocks them; until it is decided who that is, force pushes are left allowed. |
 
    **Say plainly what the host cannot enforce,** and write it in the project's instruction file, so that everyone knows which rules hold only because whoever works there follows them:
    - GitHub cannot limit `main` to changes from `stage`; that holds by practice.
@@ -48,4 +50,4 @@ A project that already has work in progress on other branches is a different mat
 
 Start the first piece of work with the `fpf-start-feature` skill.
 
-Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.

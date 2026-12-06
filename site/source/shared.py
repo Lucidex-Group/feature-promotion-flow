@@ -17,7 +17,7 @@ def fails(noted='The failure is recorded against feature C, with the step that c
         f.link('feat', x, y, x + 50, S); f.dot('stage', x + 50, S, 'm')
     f.step('Feature C fails, in the suite\'s run on stage or in QA. stage is not left standing with a known fault. ' + noted)
     f.dot('stage', 500, S, 'x'); f.label(500, S - 20, 'C fails', strong=True)
-    f.step('Usually the feature comes out, as drawn here: stage is reset to main. This does not wait for a separate word. The failed feature is not backed out, and nothing is patched on stage. Where the fault is small and the feature is fixed quickly on its own branch, it may be merged again on top by pull request, and stage is not reset.')
+    f.step('Usually the feature comes out, as drawn here: stage is reset to main. This does not wait for a separate word. The failed feature is not backed out, and nothing is patched on stage. Where the fault is small and the feature is fixed quickly on its own branch, it may be merged again on top by pull request, and stage is not reset. Where one scenario hits a wall and the rest of its feature passes, that scenario alone may come off while the feature ships, as the text above says.')
     f.lane('stage', S, [(606, 1076)], pill=False)
     f.link('main', 556, M, 606, S, dash=True); f.dot('stage', 606, S, 'c')
     f.label(590, M + 24, 'stage is reset to main')
