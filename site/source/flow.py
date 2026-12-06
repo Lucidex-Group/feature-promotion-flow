@@ -235,7 +235,7 @@ def rework():
 
 
 FINDINGS = [
-    ('Defect', 'The code does not do what a scenario or a stated requirement says.', 'Fixed on the feature\'s own branch.'),
+    ('Defect', 'The code does not do what a scenario or a stated requirement says. A test that accepts behavior the scenario\'s words rule out is a defect, not a weak test.', 'Fixed on the feature\'s own branch. It holds the feature until the behavior is built or the scenario comes off.'),
     ('Risk', 'The tests pass, but a wrong thing can happen: lost data, a race, an unsafe command.', 'Fixed, or put to the maintainer to accept as it is.'),
     ('Missing or weak test', 'A scenario, or part of one, that no test really checks.', 'Fixed where the scenario is otherwise unverified; otherwise noted, for QA to report.'),
     ('Untrue wording', 'A document, a message or a comment that says something untrue.', 'Fixed. It never holds a feature back on its own.'),
@@ -493,6 +493,7 @@ WHO = [
 
 
 GATES = [
+    ('Opening the first release', 'Refuses: it has no switch. Only the maintainer\'s word opens it.'),
     ('Confirming a hotfix', 'A judge: can this fault in released work wait for the next release? If it can, it goes into the backlog; if not, it is a hotfix, which still meets the gates on its way to main.'),
     ('Agreeing a story an agent wrote, before stage', 'A judge: do this story and its scenarios do what was asked, and nothing that was not? If not, it goes back to refinement with the judge\'s reason.'),
     ('Approving a plan', 'The plan reviewer\'s acceptance stands as approval.'),
@@ -567,7 +568,7 @@ TESTING = [
     ('stage', '6. Build stage from the list', 'Every feature on the list meets the bar, or is on it by the maintainer\'s word, and the maintainer has confirmed the list.', 'The agent assembling the release', 'stage is reset to main if it holds anything main does not, and each feature is merged by pull request. No candidate is built anywhere first.'),
     ('stage', '7. Run the suite on stage', 'Every feature on the list is merged into stage. Or stage has changed since the suite last ran on it.', 'The agent assembling the release. It is mechanical', 'The project\'s whole suite is run on the named commit of stage, and each command and its result is noted, with the regression count. This is the one run of the whole suite.'),
     ('stage', '8. QA', 'The suite has passed on stage.', 'A fresh agent that has built nothing in the project', 'Each scenario is read against the tests that name it; what the tests do not check is checked by hand; a result is given for every scenario. It does not run the suite.'),
-    ('stage', '9. A failure on stage', 'Step 7 or step 8 reports a failure.', 'The agent assembling the release, without waiting; the feature\'s builder fixes', 'The failure is recorded against its feature. Usually the feature comes off and stage is rebuilt; a small fix may be merged on top. Then step 7 again, and step 8 for the feature that was fixed; after a feature comes off, QA\'s results for the rest stand.'),
+    ('stage', '9. A failure on stage', 'Step 7 or step 8 reports a failure.', 'The agent assembling the release, without waiting; the feature\'s builder fixes', 'The failure is recorded against its feature. Usually the feature comes off and stage is rebuilt; a small fix may be merged on top; or one scenario that hits a wall may come off while its feature ships, moved to a work item of its own, the change to the story proposed to the product owner. Then step 7 again, and step 8 for the feature that was fixed; after a feature comes off, QA\'s results for the rest stand.'),
     ('stage', '10. What QA observed outside the scenarios', 'QA\'s report names something wrong that fails no scenario.', 'The maintainer', 'The maintainer says: release as it is and put it in the backlog, or treat it as a failure (step 9).'),
     ('main', '11. Acceptance', 'QA has reported and every failure is dealt with.', 'The maintainer', 'QA\'s report is put in front of the maintainer, who is asked for the word to promote in one question that names what step 12 does, the reset of development included. The answer covers step 12.'),
     ('main', '12. Promote', 'The maintainer\'s word.', 'The agent that assembled stage', 'stage is merged into main by pull request and tagged. What development taught is recorded, and it is usually rebuilt: reset to main, with the features still in progress merged again; where it is left running, main is merged into it. Nothing is run.'),
@@ -604,6 +605,21 @@ def rebuild():
             f'<pre class="cmd">{esc(MAIN_PR)}</pre>')
 
 
+def foundation():
+    return ('<p class="note">Until the first release, a project is founding, whatever branches it has. Its work lands on one branch, <code>foundation</code>, in place of <code>development</code>, and <code>development</code> and <code>stage</code> stay as they are, unused.</p>'
+            '<ul>'
+            '<li><b><code>foundation</code> is cut from <code>main</code> when founding starts,</b> and changes, like <code>development</code>, only by pull request, by real merges.</li>'
+            '<li><b>Each piece of work is cut from <code>foundation</code> as it is on GitHub,</b> so that it starts from everything built so far and can be built, run and tested on its own branch. It is made ready, named and worked as any feature.</li>'
+            '<li><b>It pulls <code>foundation</code> where a feature pulls <code>main</code>,</b> is tested and code reviewed on its own branch, and is merged into <code>foundation</code> by pull request where a feature is merged into <code>development</code>.</li>'
+            '<li><b>A piece may merge the branch of another piece it needs that has not yet landed.</b> It lands only after that piece. Nothing has to stand alone before the first release, so founding needs no coordination.</li>'
+            '<li><b>Nothing on the release side runs in founding:</b> no release list, no <code>stage</code>, no suite run, and no hotfix, since nothing is released. A fault goes back to its piece as rework, or is a fix cut from <code>foundation</code>.</li>'
+            '<li><b>Only the maintainer\'s word opens the first release,</b> and no setting passes it. It ships <code>foundation</code> whole: <code>stage</code> is set to <code>foundation</code>, the suite runs there, and QA checks every scenario. A piece cannot come off; it is fixed on its own branch and merged into <code>foundation</code> again. <code>main</code> receives the release only by promotion, on the maintainer\'s word.</li>'
+            '<li><b>After the first release, founding is over.</b> <code>development</code> is reset to <code>main</code>, <code>foundation</code> is not used again, and work starts from <code>main</code>. A piece still being built goes on as a feature; where it merged a piece that is still not released, the two go on as a coordination.</li>'
+            '</ul>'
+            '<p class="note">Setting <code>stage</code> to <code>foundation</code>, on the word that opened the release:</p>'
+            '<pre class="cmd">git fetch origin\ngit push --force-with-lease origin origin/foundation:stage</pre>')
+
+
 def history():
     return ('<div class="logs"><figure class="log"><figcaption><code>git log --first-parent main</code>, one release to an entry</figcaption><pre>'
             '<b>Merge branch \'stage\' into main</b>            <i>tag v0.6.0-pr142-2026-11-21</i>\n'
@@ -629,7 +645,7 @@ RULES = [
     ('Merge a feature into development before its code review.', 'It is code reviewed on its own branch, and the findings answered, first, so that it is merged once.'),
     ('Commit work on a coordination branch, or merge it anywhere.', 'The work is done on the member\'s own branch, and the member is merged into the coordination branch again. The members go onward one by one.'),
     ('Reset development or stage by rote.', 'Both can be reset to main when that serves the work. Say which case you see and why, and where it is not plain, ask. After a release development is usually rebuilt, and stage stays as it is.'),
-    ('Leave stage standing with a known fault.', 'Usually the feature comes out and stage is reset. Where the fault is small and quickly fixed on the feature\'s own branch, it may be merged again on top. Either way the suite is run on stage again.'),
+    ('Leave stage standing with a known fault.', 'Usually the feature comes out and stage is reset. Where the fault is small and quickly fixed on the feature\'s own branch, it may be merged again on top. Where one scenario hits a wall, it may come off alone while the feature ships, moved to a work item of its own. Wherever stage has changed, the suite is run on it again.'),
     ('Run the suite again on code that has not changed.', 'A step is taken when what starts it has happened. A feature\'s whole set of tests runs when its code is ready for code review, and again after a rework; a pull, or a release made since, does not start them. Nothing is run on development. The whole suite runs once, on stage, and again only when stage changes.'),
     ('Count a skipped test as a pass.', 'A skipped test has not checked its scenario. It is named, and where the skip came from the order of the commands or the machine, it is run again on the same commit.'),
     ('Count a scenario as passed because the suite passed.', 'QA reads each scenario against the tests that name it and gives a result for each, and reports one with no test as no test found.'),
@@ -943,6 +959,9 @@ def doc():
         (3, 'holds', 'What each branch holds',
          'A feature\'s folder always holds everything needed to build and test it: what is released, and its own code. Nothing of any other feature is in it.',
          holds()),
+        (3, 'foundation', 'Before the first release: the foundation',
+         'Features are cut from <code>main</code> so that a release can be chosen feature by feature. Before a project\'s first release there is nothing to choose: the first release ships everything built so far. So until then work is cut from, and lands on, one branch, and each piece starts from everything already built.',
+         foundation()),
         (3, 'folders', 'Where everyone works',
          'One repository, checked out in several folders, so no two people or agents share a checkout.',
          folders()),
@@ -965,7 +984,7 @@ def doc():
          'A feature is code reviewed on its own branch, and its findings answered, before it is first merged into <code>development</code>, so that it is merged once. The builder classifies each finding and deals with it by its kind, and anything to fix is fixed where the feature was built.',
          fig(rework(), 'A feature that was already on <code>development</code> when it was reworked is merged into it again by pull request; <code>development</code> is not reset for it. How much rework each code review caused is said, and discussed with the user.') + findings()),
         (5, 'fails', 'When a feature fails on stage',
-         'If <code>stage</code> fails, it is not left standing. A failed feature is not backed out. Usually it comes out, and <code>stage</code> is rebuilt without it; where the fault is small and quickly fixed on the feature\'s own branch, the feature may be merged again on top. Either way the suite is run on <code>stage</code> again.',
+         'If <code>stage</code> fails, it is not left standing. A failed feature is not backed out. Usually it comes out, and <code>stage</code> is rebuilt without it; where the fault is small and quickly fixed on the feature\'s own branch, the feature may be merged again on top. Where one scenario hits a wall and the rest of its feature passes, that one scenario may come off while the feature ships: its words move, unchanged, to a work item of its own that builds it later, its tests stay in the code, the change to the story is recorded as proposed for the product owner, and the maintainer is told in the question to promote. Wherever <code>stage</code> has changed, the suite is run on it again.',
          fig(fails(noted=SAID), 'Shown: the usual case. <code>stage</code> is reset to <code>main</code>, the rest of the release list is merged into it again, and the suite is run again; QA\'s results for the features that remain stand. The fix is made on the feature\'s own branch, tested, and code reviewed where it is to a defect or a risk. A feature the maintainer did not list never goes in.') + resets()),
         (5, 'comeout', 'When items need to come out of development',
          'This is one reason to reset <code>development</code>; the cases are listed in the section before. After a release it is usually rebuilt, as the section on a release shows. Rebuilding it from a release list, to show that release running before <code>stage</code> is built, is a case of the same thing: everything outside the list comes out, and is merged in again afterwards.',
