@@ -1,5 +1,19 @@
 [
   {
+    "version": "v0.12.0",
+    "date": "2026-12-06",
+    "title": "Docket v0.35.0",
+    "skills": "0.7.0",
+    "docket": "v0.35.0",
+    "summary": "Get Docket offers Docket v0.35.0, and the sample project is served with it. Nothing in the flow or the skills changed.",
+    "changes": [
+      "Get Docket offers Docket v0.35.0. Its pages list releases newest first, with a New release button, and carry their fonts inside the program, so they reach nothing outside the machine. The record's commit hook and docket check accept workspace/, the folder that holds the assets for the work beside the record. The Loop page stays fast while the record is being written.",
+      "Docket's known limits are those of v0.35.0, thirty-two in all: the two it fixed are gone, and four new ones are listed.",
+      "The screenshots are retaken from Docket v0.35.0, with a new one of the Release planning page, and the tab on the flow with Docket carries the guide's new paragraph on workspace/.",
+      "The made-up lending library says it is served with Docket v0.35.0."
+    ]
+  },
+  {
     "version": "v0.11.0",
     "date": "2026-12-06",
     "title": "The foundation, a sample project, and Docket v0.34.0",
