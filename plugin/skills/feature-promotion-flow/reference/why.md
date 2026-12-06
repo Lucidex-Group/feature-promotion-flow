@@ -8,6 +8,8 @@ Most branching methods tie two decisions together: testing a feature with the ot
 
 Git can merge a branch into any other branch it shares an ancestor with. A feature cut from `main` holds its own commits and what is released, so it can be merged into `development` and later into `stage` for release, and neither merge brings another feature's code along. A feature cut from `development` would carry every other feature on `development` into `stage` with it. That is the whole of what lets a release be chosen feature by feature.
 
+Before a project's first release that reason does not hold: nothing is released, and the first release ships everything built so far. Sending each piece of a new project through `stage` to `main` before the next piece can be built on it costs a round trip and buys nothing. So until then work is cut from, and lands on, one branch, `foundation`, and each piece starts from everything already built. A founding phase lasts until the first release whatever branches the project has, a piece may merge another it needs that has not landed, and `main` receives the first release only by promotion.
+
 ## How the history says where work is
 
 A commit does not record the branch it was made on, but a merge commit's title names the branch merged and the branch merged into, and every merge in this method is a real merge. So the history shows each arrival of a feature on `development` and on `stage`, and a promotion of `stage` carries those merges onto `main`. Only the branch merged says whose work arrived: a feature that pulls `main` makes a commit titled "Merge remote-tracking branch 'origin/main' into feature/…", which is a release arriving in the feature, not the feature arriving anywhere.

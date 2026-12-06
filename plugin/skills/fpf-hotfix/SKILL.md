@@ -5,7 +5,7 @@ description: "Make a hotfix under Feature Promotion Flow. Use when a fix must re
 
 # Make a hotfix
 
-The method these steps belong to is in the `feature-promotion-flow` skill; load it first if it is not loaded. A hotfix takes the same road as a release, alone: it is its own release list of one, and it does not go into `development` before `stage`. It never goes straight to `main`.
+The method these steps belong to is in the `feature-promotion-flow` skill; load it first if it is not loaded. A hotfix takes the same road as a release, alone: it is its own release list of one, and it does not go into `development` before `stage`. It never goes straight to `main`. Before a project's first release nothing is released, so there is no hotfix: a fault goes back to its piece of work as rework, or is a fix cut from `foundation` (under "Before the first release: the foundation" in the `feature-promotion-flow` skill).
 
 1. **Confirm with the maintainer that this is a hotfix** and not a fix for the next release. If it is to correct a bad release already on `main`, production is put back first by deploying the previous release's tag again, on the maintainer's word; that changes nothing in Git, and the hotfix then corrects the release, where the fix may do no more than undo the bad change.
 2. **Write down the fault:** what is wrong in production, and the scenario the fix restores or adds.
@@ -33,4 +33,4 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 9. **Promote and tag,** on the maintainer's word, as step 12 in the `fpf-release` skill.
 10. **`main` goes into `development` by pull request,** as the end of that step. That pull request is how `development` gets the fix; the features on it stay where they are, and a conflict with one of them shows in that pull request and is yours to resolve.
 
-Drawn from Lucidex Group's development standards, as they stood on December 4, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.

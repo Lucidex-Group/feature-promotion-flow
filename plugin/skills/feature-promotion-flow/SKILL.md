@@ -22,18 +22,30 @@ A project uses Feature Promotion Flow when it has `development` and `stage` bran
 - **`development`** receives features, so that they are merged in one place and any conflict between them shows. No test is run on it. Being on it does not mean a feature will be released.
 - **`stage`** receives the release list the maintainer named. What is verified there is what ships.
 
-`development` and `stage` are permanent, created from `main` when the project starts. The branches are not environments, though in a project they may map to them.
+`development` and `stage` are permanent, created from `main` when the project starts. Before a project's first release, its work lands on one more branch, `foundation`, in their place (under "Before the first release: the foundation"). The branches are not environments, though in a project they may map to them.
 
 Where a piece of work stands is read from the merges, not set by hand: which of `development`, `stage` and `main` hold its branch is a fact of the history. Before reporting that work is or is not released, check it there.
 
 ## Starting work
 
-- **Work starts only from `main`,** a hotfix included. Never cut work from, or pull from, `development` or `stage`, and never merge `development` into anything.
+- **Work starts only from `main`,** a hotfix included, except before the first release, when it starts from `foundation`. Never cut work from, or pull from, `development` or `stage`, and never merge `development` into anything.
 - **Cut a branch only when its work is ready:** what is to be built is written down, with a story and scenarios where it is new behavior. A fix names the scenario it restores, or adds one for the fault. Until then the work is still backlog and has no branch.
 - **Name the branch for its work:** `<kind>/<id>-<a few words>`, such as `feature/w-t3xa8-passkey-sign-in`. `<id>` is the work item's id in lower case where the project gives its work ids; where it does not, the few words alone. For work, the kind is `feature`, `fix` or `hotfix`. One piece of work to a branch. The two other kinds of branch, `coordination/…` and `merge/…`, hold only merges and no work.
 - **Every feature is cut fresh.** Never cut a feature from another feature, and never merge one feature into another: a feature that carries another's commits cannot be chosen for a release without it.
 - **Features that require each other are tied in a coordination,** without asking; the later one never waits for the first to be released. A coordination is where features that depend on unreleased work are built and reworked: it lasts as long as it is needed, and a feature may join it at any time, a new one included. A coordination names its members, as many as require each other, and has a branch `coordination/<id>-<name>`, cut from `main`, that holds only merges of the members. The members are merged into it and tested together there: each member is merged as soon as its own tests pass, and each merge runs only that member's tests and those of what it touches; the run together that counts is made once every member on the release list has been code reviewed, and again only if a member changes after that. A fix is never written on the coordination branch: it is written on the member's own branch, and the member is merged into the coordination branch again, until they work together. The coordination branch is never merged into anything, and nothing is cut from it. The members go to `development`, `stage` and `main` one by one, each from its own branch and only with or after the members it requires. The steps are in [reference/coordination.md](reference/coordination.md).
 - **A feature takes what is released by pulling `main`** (`git fetch origin`, then `git merge origin/main`, in the feature): before it is first tested, as the first thing in its merge into `development`, and whenever, while it is being built, it needs something that was released. A pull starts no test and no code review, and a release made after a feature was tested does not send it back, unless there is an issue: a conflict in the feature's code, or a change to the wording of a scenario it names.
+
+## Before the first release: the foundation
+
+Until a project's first release nothing is released, so nothing has to be chosen for a release on its own: the first release ships everything built so far. Until then the project is in its founding phase, whatever branches it has, and its work lands on one branch, `foundation`, in place of `development`. `development` and `stage` stay as they are, unused.
+
+- **`foundation` is cut from `main` when founding starts,** and changes, like `development`, only by pull request, by real merges.
+- **Each piece of work is cut from `foundation` as it is on GitHub,** so that it starts from everything built so far and can be built, run and tested on its own branch. It is made ready, named and worked as any feature.
+- **It pulls `foundation` where a feature pulls `main`** (steps 1 and 4), is tested and code reviewed on its own branch (steps 2 and 3), and is merged into `foundation` by pull request in place of `development` (step 4).
+- **A piece may merge the branch of another piece it needs that has not yet landed on `foundation`.** It lands only after that piece. Nothing has to stand alone before the first release, so founding needs no coordination.
+- **Nothing on the release side runs in founding:** no release list, no `stage`, no suite run, and no hotfix, since nothing is released. A fault in a piece on `foundation` goes back to the piece as rework, or is a `fix/…` cut from `foundation`.
+- **Only the maintainer's word opens the first release;** no setting passes it. It ships `foundation` whole, by the steps of every release (the `fpf-release` skill): `stage` is set to `foundation`, the suite runs there, and QA checks every scenario. `main` receives it only by promotion, on the maintainer's word, as in every release.
+- **After the first release, founding is over.** `development` is reset to `main`, `foundation` is not used again and nothing is cut from it, and work starts from `main`. A piece still being built goes on as a feature: it pulls `main` and is merged into `development`. Where it merged a piece that has still not been released, the two go on as a coordination.
 
 ## Merging
 
@@ -155,4 +167,4 @@ The Git features the method uses, with what each does, are in [reference/git-fea
 
 Every step is plain Git.
 
-Drawn from Lucidex Group's development standards, as they stood on December 4, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.
