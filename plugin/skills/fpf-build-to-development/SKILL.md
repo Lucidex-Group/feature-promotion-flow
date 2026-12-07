@@ -11,7 +11,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 
 - Work the user has said to work is built, code reviewed and merged into `development` without waiting for a plan to be approved. A standing instruction ("work the backlog") is enough. The exception is work where a wrong call would be costly after it is merged: new behavior nobody has asked for, a change to a format or a schema that other features depend on, anything that cannot be undone, and anything that contradicts a recorded decision. That waits for a plan the user approves.
 - Several agents may work at once, each on its own piece of work, its own branch and its own folder. How refining, building and release testing are set up to run side by side is under "Working in parallel" in the reasons for the flow, `reference/why.md` in the `feature-promotion-flow` skill.
-- A lower standard means the features on `development` have not been run together: nothing is run there, and the release is proved on `stage`. It does not mean placeholders, stubs or unfinished work.
+- A lower standard means the features on `development` have not been run together: no test is run there, only its build and linter after each merge, and the release is proved on `stage`. It does not mean placeholders, stubs or unfinished work.
 - Say what the work is: built and on `development`. Do not call it verified.
 - **Before the project's first release, `foundation` takes the place of `development`, and of `main` in the pulls** (under "Before the first release: the foundation" in the `feature-promotion-flow` skill): the feature pulls `origin/foundation` at step 1 and before its merge, and step 4's pull request is into `foundation`. The bar for `stage` is checked at the first release, without the check that a feature stands alone.
 
@@ -30,6 +30,7 @@ A feature is code reviewed on its own branch, and its findings answered, before 
 
 1. **Have the code reviewed** by an agent that did not write it, of a different kind of model from the one that wrote it wherever one is available. Where none is available, another session of the same model reviews it, and the review says so.
    - It reads the feature's own code and tests: what changed on the branch since it was cut. It runs nothing.
+   - For members of a coordination built together, it reads the coordination's work once, asks whether each member really needs the others, and says so where one could have been built alone. Its findings are answered on each member.
    - The reviewer first reads what is already settled: the project's decisions and the code reviews of earlier features. A finding already rejected is not raised again unless something has changed.
 2. **Verify every finding against the source** before accepting it: the file and the line.
 3. **Classify each finding yourself, and act on its kind.** The reviewer's own label, blocking or not, is not the classification.
@@ -57,7 +58,7 @@ A feature is code reviewed on its own branch, and its findings answered, before 
    gh pr merge <number> --merge --subject "Merge branch 'feature/<id>-<name>' into development" --body "Pull-request: <the pull request's URL>"
    ```
    If the pull request shows a conflict, it is yours to resolve, by the `merge/…` branch in the `feature-promotion-flow` skill: the merge resolves the conflict and nothing else.
-3. **Run nothing on `development`.** It is where features are merged and their conflicts show. The release's features are run together once, on `stage`. Nothing is ever fixed by committing on `development`.
+3. **Build and lint `development`, and run no test on it.** Take it as it now is on GitHub (`git fetch origin`, then `git switch --detach origin/development`, in a folder used for that) and run the project's quick build and its linter, as the project names them (its setup, or its instruction file where the setup has no place for them): a compile or a type check, the test files included where the language compiles them. A project with neither runs nothing here. If either fails, say so to the user: no further feature is merged into `development` until a fix, on a branch of its own through steps 1 to 4, makes it pass. The release's features are run together once, on `stage`. Nothing is ever fixed by committing on `development`.
 4. **If the feature is on a release list, check the list** (step 5, in the `fpf-release` skill), and tell the maintainer what it shows.
 
 ## Rework
@@ -72,10 +73,10 @@ A feature is eligible only when all of these hold. Say what a feature lacks. The
 
 - Its work names its scenarios, or says why it has none; naming none, with no reason, does not meet this. Its tests pass in the feature's own folder for the feature's own code as it stands: a run made before the feature's code last changed does not count, and the tests are run again. A pull that brought in what was released does not make a run out of date.
 - Its code has been reviewed by an agent that did not write it, and each finding has been dealt with as its kind requires.
-- It stands alone: it holds no other unreleased feature's commits.
+- It stands alone: it holds no other unreleased feature's commits, apart from those of the members of a coordination it is built together with.
 - No open defect is known against it.
 - Every decision it rests on is accepted by the product owner, and any story an agent wrote for it has been seen and agreed by the product owner.
 
-A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
+Members of a coordination built together are each eligible on their own, once the coordination branch has been merged into each, and are chosen only together. A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
 
-Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 7, 2026.
