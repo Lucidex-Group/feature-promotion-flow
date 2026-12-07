@@ -194,14 +194,14 @@ def conflict():
 
 
 MERGEONLY = [
-    ('coord', 'Coordination branch', 'coordination/<id>-<name>', 'Features that require each other are built and tested together.', 'Never merged anywhere'),
+    ('coord', 'Coordination branch', 'coordination/<id>-<name>', 'Features that require each other are built and tested together.', 'Never merged into development, stage or main. Where its members are built together, merged into each member when the work is finished'),
     ('mrg', 'Merge branch', 'merge/<feature id>-into-<branch>', 'A conflict is resolved without changing the feature.', 'Merged into development or stage by pull request'),
 ]
 
 
 def mergeonly():
     rows = ''.join(f'<tr class="c-{c}"><td><b>{esc(n)}</b><br><code>{esc(b)}</code></td><td>{esc(w)}</td><td>{esc(e)}</td></tr>' for c, n, b, w, e in MERGEONLY)
-    return ('<div class="tablewrap"><table><thead><tr><th>A branch that holds merges and no work of its own</th><th>What it is for</th><th>Where it ends</th></tr></thead>'
+    return ('<div class="tablewrap"><table><thead><tr><th>A branch that holds merges</th><th>What it is for</th><th>Where it ends</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
 
