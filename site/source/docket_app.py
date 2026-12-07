@@ -57,6 +57,7 @@ LIMITS = [
     'A work item\'s page does not show a test run or code review that cannot be read.',
     'Where Git fails to read which branches were merged into the released branch, or how far a branch has gone, Docket can show a work item as not yet released instead of saying it could not tell.',
     'A Cucumber step that is ambiguous or of unknown status still counts as passing.',
+    'Docket\'s guide, and the tab built from it here, still say nothing is run on development; the method now has development built and linted after every merge, with no test.',
     'Where the record\'s branch on a machine tracks no branch, Docket reads which remotes hold docket-record from the last fetch, so a clone that has never fetched docket-record is told that no remote holds it.',
 ]
 SHOT_SIZE = (800, 692)
