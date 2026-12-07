@@ -16,7 +16,7 @@ A commit does not record the branch it was made on, but a merge commit's title n
 
 ## Two standards
 
-`development` is where features are merged, and nothing is run on it; `stage` is where the release is proved. Building to `development` is held to a fast standard and choosing for `stage` to a strict one, on purpose.
+`development` is where features are merged, and no test is run on it, only its quick build and linter after each merge; `stage` is where the release is proved. Building to `development` is held to a fast standard and choosing for `stage` to a strict one, on purpose.
 
 ## Why the whole suite runs once, on `stage`
 
@@ -58,7 +58,7 @@ Only the differences that matter in practice.
 | --- | --- | --- |
 | A topic is forked from the oldest integration branch it will ever be merged into. Git keeps a maintenance branch, so fixes fork from there. | Everything forks from `main`. There is one released line. | Simpler. A project that must keep fixing an older release while a newer one is out would need a maintenance branch, which this method does not have. |
 | The testing branch `next` is long-lived. Rewinding and rebuilding it after a release is optional. Only `seen` is throw-away. | `development` and `stage` are permanent. `development` is usually reset to `main` after a release, with the features still in progress merged again, and whenever items need to come out of it; `stage` when a feature fails on it, before a hotfix, and before a release is built on it if it holds anything `main` does not. | When either is reset, every surviving feature is merged again, so the same conflict can come up again: this is what reuse of recorded resolutions is for. |
-| Topics graduate to `master` one at a time as each proves stable. `master` is the next release, not production. | A release list is built on `stage` and promoted as a whole. `main` is production. | `stage` is what is verified, because it is the only place the release exists together without the rest of `development`. Nothing is run on `development`; it shows only that the features merge. |
+| Topics graduate to `master` one at a time as each proves stable. `master` is the next release, not production. | A release list is built on `stage` and promoted as a whole. `main` is production. | `stage` is what is verified, because it is the only place the release exists together without the rest of `development`. No test is run on `development`; it shows that the features merge, and its build and linter after each merge show that they still fit together. |
 | "Merge to downstream only at well-defined points": do not merge the released line into a topic by habit, only for a good reason. | The released line reaches a feature at well-defined points: before it is first tested and as part of its merge into `development`, when the feature pulls `main`. | The same idea, with the point fixed. |
 
 A feature never takes anything from `development` or `stage`, and a feature that has already been merged into either is never rebased. This agrees with Git's documentation, which says never to base work on a throw-away integration branch and not to rebase a topic that has already been merged elsewhere.
@@ -67,4 +67,4 @@ A feature never takes anything from `development` or `stage`, and a feature that
 
 The method says nothing about database migrations, or about fixing an older version while a newer one is out. It does not say how a release is deployed, and its rollback assumes the previous release can be deployed again. It does not say where a project keeps its backlog, its decisions or its code reviews: that is the project's to state.
 
-Drawn from Lucidex Group's development standards, as they stood on December 2, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 7, 2026.

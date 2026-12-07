@@ -37,6 +37,7 @@ Branch names are the standard ones. `<Project>` is the project's name.
    - Where the work is kept: the backlog, with the scenarios of each piece of work; the code reviews; QA's reports; and the decisions.
    - Whether the project gives its work ids, which decides how a branch is named.
    - What the project's whole suite is, and how it is run.
+   - Its quick build and its linter, run on `development` after every merge: a compile or a type check, the test files included where the language compiles them; or that it has neither, so that nothing is run there.
    - What the host does not enforce (step 4).
 6. **Set up the clone.** Once for each clone, on each machine:
    ```
@@ -50,4 +51,4 @@ A project that already has work in progress on other branches is a different mat
 
 Start the first piece of work with the `fpf-start-feature` skill.
 
-Drawn from Lucidex Group's development standards, as they stood on December 6, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 7, 2026.
