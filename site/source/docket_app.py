@@ -53,6 +53,7 @@ LIMITS = [
     'On the Release planning page, a found item chosen while an earlier change is still being saved is dropped, with no message.',
     'The explanation of a development-time estimate says "counted by its type" where it names several items.',
     'Refusals shown on the Release planning page run two sentences together with no full stop between them.',
+    'Where finished work took under a minute of agent time, a release\'s development time reads "0 minutes to 0 minutes".',
     'Where the record\'s branch on a machine tracks no branch, Docket reads which remotes hold docket-record from the last fetch, so a clone that has never fetched docket-record is told that no remote holds it.',
 ]
 SHOT_SIZE = (800, 692)
