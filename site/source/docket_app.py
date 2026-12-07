@@ -1,6 +1,6 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
-The screenshots are files in site/images/docket/, taken of Docket v0.36.0, the released program, on December 6, 2026,
+The screenshots are files in site/images/docket/, taken of Docket v0.37.0, the released program, on December 7, 2026,
 serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
@@ -8,7 +8,7 @@ from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.36.0'
+VERSION = 'v0.37.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 FILES = [
     ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
@@ -54,13 +54,16 @@ LIMITS = [
     'The explanation of a development-time estimate says "counted by its type" where it names several items.',
     'Refusals shown on the Release planning page run two sentences together with no full stop between them.',
     'Where finished work took under a minute of agent time, a release\'s development time reads "0 minutes to 0 minutes".',
+    'A work item\'s page does not show a test run or code review that cannot be read.',
+    'Where Git fails to read which branches were merged into the released branch, or how far a branch has gone, Docket can show a work item as not yet released instead of saying it could not tell.',
+    'A Cucumber step that is ambiguous or of unknown status still counts as passing.',
     'Where the record\'s branch on a machine tracks no branch, Docket reads which remotes hold docket-record from the last fetch, so a clone that has never fetched docket-record is told that no remote holds it.',
 ]
 SHOT_SIZE = (800, 692)
 # The made-up project the screenshots are taken from, published as a repository of its own, and the Docket release
 # its README says to serve it with. The suite fails when that is not VERSION, so the two cannot drift apart.
 SAMPLE = 'https://github.com/Lucidex-Group/docket-sample-lending-library'
-SAMPLE_DOCKET = 'v0.36.0'
+SAMPLE_DOCKET = 'v0.37.0'
 
 
 def cards(rows, cls='gives'):
