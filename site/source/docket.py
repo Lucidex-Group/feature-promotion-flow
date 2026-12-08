@@ -55,6 +55,7 @@ IDS = {
     'what-each-branch-holds': 'holds',
     'where-everyone-works': 'folders',
     'a-release': 'release',
+    'rebuilding-development-after-a-release': 'rebuild',
     'the-whole-cycle-as-a-loop': 'loop',
     'the-testing-process': 'testing',
     'how-the-history-says-where-work-is-and-how-a-release-is-named': 'history',
