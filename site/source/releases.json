@@ -1,5 +1,19 @@
 [
   {
+    "version": "v0.14.0",
+    "date": "2026-12-08",
+    "title": "Docket v0.38.0",
+    "skills": "0.8.0",
+    "docket": "v0.38.0",
+    "summary": "Get Docket offers Docket v0.38.0, and the sample project is served with it. Nothing in the flow or the skills changed.",
+    "changes": [
+      "Get Docket offers Docket v0.38.0. An agent claims a work item in one call, and the claim holds only once the Git host holds it. A tested and code reviewed feature is brought into development in one call; building and linting development after the merge stays with the agent. A coordination's members tested together are recorded as a run on each member, recording a release sets the work items it brought done, every answer that writes the record names every file it wrote, and a brief can be asked for in parts. Agents must reconnect once after upgrading.",
+      "Docket's known limits are those of v0.38.0, forty-seven in all: four are reworded, and six new ones are listed, among them that the skills this build delivers do not yet describe its new calls.",
+      "The screenshots are retaken from Docket v0.38.0.",
+      "The made-up lending library says it is served with Docket v0.38.0."
+    ]
+  },
+  {
     "version": "v0.13.0",
     "date": "2026-12-07",
     "title": "Development built after each merge, coordinations built together, and Docket v0.37.0",
