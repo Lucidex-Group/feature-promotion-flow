@@ -316,7 +316,7 @@ def hotfix():
     f.dot('hot', 600, H, 'q')
     f.label(520, H - 20, '4  fixed, tested, code reviewed', 'start')
     f.link('hot', 680, H, 740, S); f.dot('stage', 740, S, 'm')
-    f.step('The whole suite is run on stage, once, and a fresh agent does QA. If either fails, the fix is corrected on the hotfix branch, tested again, and code reviewed again where the correction is to a defect or a risk; stage is reset to main again or the correction merged on top; the suite is run again, and QA checks what changed. Then it is promoted to main and tagged, on the maintainer\'s word. The hotfix never goes straight to main.')
+    f.step('The whole suite is run on stage, once, and a fresh agent does QA. If either fails, the fix is corrected on the hotfix branch, tested again, and code reviewed again where the correction is to a defect or a risk; stage is reset to main again, and the whole suite run again, or the correction merged on top, and only what it reaches run; and QA checks what changed. Then it is promoted to main and tagged, on the maintainer\'s word. The hotfix never goes straight to main.')
     f.dot('stage', 778, S, 'q', tip=SUITE_TIP); f.dot('stage', 810, S, 'q'); f.label(794, S - 20, '5  the suite, then QA')
     f.link('stage', 850, S, 900, M); f.dot('main', 900, M, 'm'); f.tag(900, M, 'release')
     f.step('development does not hold the fix. It gets it when main is merged into it by pull request: after a hotfix, development is not rebuilt, since the work in progress is where it was. No feature is sent back by it, and the features on development stay where they are.')
