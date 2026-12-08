@@ -33,4 +33,4 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 9. **Promote and tag,** on the maintainer's word, as step 12 in the `fpf-release` skill.
 10. **`main` goes into `development` by pull request,** as the end of that step. That pull request is how `development` gets the fix; the features on it stay where they are, and a conflict with one of them shows in that pull request and is yours to resolve.
 
-Drawn from Lucidex Group's development standards, as they stood on December 7, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 8, 2026.
