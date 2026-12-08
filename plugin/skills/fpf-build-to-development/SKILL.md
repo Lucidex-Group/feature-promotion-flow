@@ -79,4 +79,4 @@ A feature is eligible only when all of these hold. Say what a feature lacks. The
 
 Members of a coordination built together are each eligible on their own, once the coordination branch has been merged into each, and are chosen only together. A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
 
-Drawn from Lucidex Group's development standards, as they stood on December 7, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 8, 2026.
