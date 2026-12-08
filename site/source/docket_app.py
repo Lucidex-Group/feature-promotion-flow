@@ -59,6 +59,7 @@ LIMITS = [
     'A Cucumber step that is ambiguous or of unknown status still counts as passing.',
     'Where Docket does not commit the record, every write still waits its turn for the record, and a write that cannot get it within two minutes is refused.',
     'Where the record\'s branch on a machine tracks no branch, Docket reads which remotes hold docket-record from the last fetch, so a clone that has never fetched docket-record is told that no remote holds it.',
+    'The delivered skill still ends its step for after a release with "Then set the released work items done", though it also says that recording the release does that. Setting one done again is refused, with no harm done.',
     'Docket\'s guide says, at its foot, that it is drawn from the development standards as they stood on November 24, 2026, though the parts this release changed follow the standards of December 7.',
     'Several faults recorded against one unreleased work item each open a rework attempt of their own.',
 ]
