@@ -1,6 +1,6 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
-The screenshots are files in site/images/docket/, taken of Docket v0.37.0, the released program, on December 7, 2026,
+The screenshots are files in site/images/docket/, taken of Docket v0.38.0, the released program, on December 7, 2026,
 serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
@@ -8,7 +8,7 @@ from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.37.0'
+VERSION = 'v0.38.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 FILES = [
     ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
@@ -31,14 +31,14 @@ LIMITS = [
     'An argument needed only in some cases is refused with the kind "refused", not "invalid argument".',
     'For an agent on an older revision of the Model Context Protocol, the name and version of its software are left out of the record; only the newest revision carries them on each call.',
     'WebMCP is a trial of a draft standard: no stable browser offers it, and Claude in Chrome does not call it. A call that writes is marked for the agent to confirm with the person, but that is advice to the agent, not a lock: any agent the browser lets act on the page can write to the record.',
-    'An agent that stays connected while Docket is upgraded keeps the older description of each call\'s answer. A client that checks answers against those descriptions, as Claude Code does, refuses the answers that have changed until it reconnects. Docket keeps no connection, so it cannot tell clients the calls changed.',
-    'An agent\'s answers are smaller by default, but still large on a large record. An agent can ask for counts alone, or a page at a time.',
+    'From v0.38.0, each call\'s answer is described so that fields added later still fit, so an agent that stays connected across a later upgrade keeps working. An agent connected to an earlier build must reconnect once after upgrading to v0.38.0, since some answers changed shape.',
+    'An agent\'s answers are smaller by default, but still large on a large record. Answers that place work or change a release list now give only what changed. The answer to reporting a run of the whole suite still repeats the whole run. An agent can ask for counts alone, or a page at a time.',
     'Work built on another work item\'s branch cannot be listed in a release, or shown as released from the merges; it is set done by hand.',
-    'Opening pages and reading the work are still slow on a large record of several hundred work items. Since v0.35.0 the Loop page stays fast while the record is being written, and the release planning page and a work item\'s page ask Git only a bounded number of times.',
+    'On Docket\'s own record of about 800 work items, measured on v0.37.0 on a quiet Mac, the Work page and a work item\'s page each answer in about a second. A work item\'s page still reads every test run in the project to show its own.',
     'The loop runs only where a project turns it on. Docket starts agents in its lanes: Triage, which takes in everything that comes in and sends each kind where it belongs, then Refinement and Build, and at a release QA and an integrity check. Where the owner confirms a release list in Waiting on you, stage is built from it; where the list and story gates are on, the release waits there for the owner, and a project\'s release steps that deploy or touch real data wait for the owner\'s word. Docket starts agents with the claude or codex program on the machine\'s PATH, under the machine\'s own login.',
     'Where Docket commits the record itself, the project\'s own Git hooks do not run for those commits.',
     'Docket\'s pages are not yet laid out for a phone. At phone width the Work and Loop pages are cut off or scroll sideways, and every page opens with the full sidebar.',
-    'The skills this build delivers describe Docket v0.33.0. They do not describe the calls added in v0.34.0, among them those for Triage, the fixed steps, a feature\'s own tests, release steps and the integrity check. A later build will deliver them as the standards now have them.',
+    'The skills this build delivers are taken from the development standards of December 7, 2026, and describe Docket v0.37.0. They don\'t yet describe the calls added in v0.38.0 (take_work_item, bring_into_development, a brief in parts), or that recording a release now sets its work items done. The next release delivers skills that do.',
     'The Loop page\'s two readings of the work can disagree on how much work is open.',
     'A decision that is accepted and then set back to proposed forgets whom it waits on.',
     'Once the release list is confirmed, no page lets the owner change it before stage is built. Agents and the agent interface can.',
@@ -58,13 +58,19 @@ LIMITS = [
     'Where Git fails to read which branches were merged into the released branch, or how far a branch has gone, Docket can show a work item as not yet released instead of saying it could not tell.',
     'A Cucumber step that is ambiguous or of unknown status still counts as passing.',
     'Docket\'s guide, and the tab built from it here, still say nothing is run on development; the method now has development built and linted after every merge, with no test.',
+    'The call that brings a feature into development in one step does not build and lint development after its merge. The agent still does that, as the method asks after every merge.',
+    'An agent can still start an attempt on a work item someone else holds. Only take_work_item refuses it.',
+    'The delivered skill still tells agents to set the released work items done after a release. Recording the release now does that, and setting one done again is refused, with no harm done.',
+    'The plan to rebuild development can list a released feature to merge again, where it reached development through a merge branch named for its own branch. Check that its own branch is on main before merging it again.',
+    'A test skipped on one machine leaves its scenario skipped in the count, even where it passed on another machine in the same run.',
+    'Where Docket does not commit the record, every write still waits its turn for the record, and a write that cannot get it within two minutes is refused.',
     'Where the record\'s branch on a machine tracks no branch, Docket reads which remotes hold docket-record from the last fetch, so a clone that has never fetched docket-record is told that no remote holds it.',
 ]
 SHOT_SIZE = (800, 692)
 # The made-up project the screenshots are taken from, published as a repository of its own, and the Docket release
 # its README says to serve it with. The suite fails when that is not VERSION, so the two cannot drift apart.
 SAMPLE = 'https://github.com/Lucidex-Group/docket-sample-lending-library'
-SAMPLE_DOCKET = 'v0.37.0'
+SAMPLE_DOCKET = 'v0.38.0'
 
 
 def cards(rows, cls='gives'):
@@ -86,7 +92,8 @@ DOES = [
     ('It serves a person and an agent the same record', 'Web pages for a person, and a connection for an agent (the Model Context Protocol). Both call the same code. An agent is given the rules of the flow in the instructions Docket gives every agent that connects, and names itself and its model on every call that writes the record: nothing is remembered between calls.'),
     ('It checks the record', '<code>docket check</code> reports slips against the flow. <code>docket assess</code> says what adopting a project would involve, and changes nothing.'),
     ('It gives an agent the open work', 'An agent reading the work is given the open work items, with done and cancelled ones left out and counted unless it asks for them.'),
-    ('It gives an agent only what it asks for', 'An agent can read the work as counts alone, a page at a time, or narrowed to a story, use case, status, type, priority, planned release or person, and asks for the long parts (a scenario\'s text, a work item\'s full history, every decision) only when it needs them.'),
+    ('It gives an agent only what it asks for', 'An agent can read the work as counts alone, a page at a time, or narrowed to a story, use case, status, type, priority, planned release or person, and asks for the long parts (a scenario\'s text, a work item\'s full history, every decision) only when it needs them. A brief, what an agent reads before it starts a work item, can be asked for in parts too, such as only the branch name.'),
+    ('It takes and lands work in one call each', 'An agent claims a work item in one call, which assigns it, starts it, records the estimate and opens the attempt, and the claim holds only once the Git host holds it, so two agents cannot take the same one. Where the flow\'s steps are turned on, a tested and code reviewed feature is brought into <code>development</code> by one call that runs the flow\'s step and waits for it; building and linting <code>development</code> after the merge stays with the agent. A coordination\'s members tested together on its branch are recorded as a run on each member, recording a release sets the work items it brought done, and every answer that writes the record names every file it wrote where Docket does not commit them.'),
     ('It offers its calls in the browser', 'Where a browser offers WebMCP (a draft in a Chrome trial), Docket\'s pages offer Docket\'s calls to an agent in the browser.'),
     ('It plans releases', 'One page shows the releases, newest first, each a candidate release kept as a record with its items and where each stands. A list may hold work in any state until it is released, drafts included, each shown with what it lacks to be ready; being on a list makes nothing eligible for <code>stage</code>. Work moves between releases by drag and drop or from the keyboard, and each planned release has a search that adds any open work. Each forecasts its development time and its likely release date as ranges worked out from the project\'s own history, and says what they rest on. A New release button starts the next one. The plan binds nothing: work on no plan can still be released.'),
     ('It keeps the work\'s assets beside the record', 'Beside the record, <code>workspace/</code> holds the assets for the work, such as a design to build from, a schema or a data set. It is not the record, and Docket writes nothing there, but it is committed on <code>docket-record</code> too, and the record\'s commit hook and <code>docket check</code> accept it. A feature takes it by pulling that branch.'),
@@ -226,7 +233,7 @@ def doc():
              '<p class="say">Once “Change the plan” is chosen, work moves between releases by drag and drop, or with each card\'s Move to control from the keyboard. Work that depends on other work moves with it as one group, and a move that would put work ahead of what it depends on is refused; nothing can be dropped on the last release shipped, and nothing on <code>stage</code> can be dragged. Each planned release has a search that finds any open work by its id or title and adds it.</p>'
              '<p class="say">Each planned release gives its development time as a range of agent time, never one figure: for each item not yet built, the middle half of what finished work of its type took, or of its size where there are at least five of that size. Its likely release date is a range of two dates, from 2,000 runs over the work done each day in the last 14 days, counting the releases ahead of it: the first date is reached in half the runs, the second in 85 of 100. “How these are worked out” says what each rests on, among it that a draft is counted as if it were refined; where the history is too thin, the page gives no figure and says what is missing. An agent is given the same figures and words.</p>'
              + shot('release-planning', 'Docket\'s Release planning page for the made-up lending library: a key to the marks, New release offering 0.7.0, then 0.6.0 and 0.5.0 planned, each with its development time and likely release as ranges, and its items, and 0.4.0 released.',
-                    '<b>The releases, newest first.</b> Above them, the key: a draft, not ready yet; ready; being built, on <code>development</code> or on <code>stage</code>; released. First, New release, which would start 0.7.0. Then 0.6.0, planned, with two items being built: borrowing at the kiosk, and large-text mode on the kiosk, which depends on it, so the two go together. Its development time reads 0 minutes to 0 minutes, because the made-up project\'s finished work recorded almost no agent time, and its likely release is December 17 to December 26, 2026. Then 0.5.0, its four items all on <code>development</code>, so no development time is left, likely December 14 to December 21; and 0.4.0, released. “Change the plan” opens the plan for changes.')),
+                    '<b>The releases, newest first.</b> Above them, the key: a draft, not ready yet; ready; being built, on <code>development</code> or on <code>stage</code>; released. First, New release, which would start 0.7.0. Then 0.6.0, planned, with two items being built: borrowing at the kiosk, and large-text mode on the kiosk, which depends on it, so the two go together. Its development time reads 0 minutes to 0 minutes, because the made-up project\'s finished work recorded almost no agent time, and its likely release is December 18 to December 27, 2026. Then 0.5.0, its four items all on <code>development</code>, so no development time is left, likely December 14 to December 22; and 0.4.0, released. “Change the plan” opens the plan for changes.')),
             ('decisions', 'Decisions',
              '<p class="say">The Decisions page lists the project\'s decisions, each with whether it is in force, proposed, decided against or replaced: first those recorded through Docket, then the project\'s own numbered decision files. A file that a recorded decision names is listed once, as recorded. An agent is given those in force or proposed that bear on its work when it asks for its brief.</p>'
              + shot('decisions', 'Docket\'s Decisions page for the made-up lending library: 18 in force, 5 proposed, 1 decided against and 2 superseded, the first of them recorded through Docket.',
