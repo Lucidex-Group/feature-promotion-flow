@@ -22,7 +22,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 
 Write each scenario's test first, from the scenario's words, and see it fail before writing the code that makes it pass. While the code is being written, run only the tests of the scenarios the change touches, with a quick build; the feature's whole set is run here, once, when the code is ready for review. The project's whole suite is never run for a feature or for a merge: it is run on `stage`, in step 7 of the `fpf-release` skill. Prove each scenario at the lowest layer that can prove it: a unit test where one is enough, a slower test only for what needs the parts together.
 
-The whole set is run again only when a rework changes the feature's code. A pull does not start them, and neither does a release made since: the suite's run on `stage` covers how the feature sits with later releases.
+The whole set is run again only when a rework changes the feature's code. A rework that changes only wording (the text of a message, a page, a comment or a description) runs, with the quick build, only the tests that check that wording, not the feature's whole set. A pull does not start them, and neither does a release made since: the suite's run on `stage` covers how the feature sits with later releases.
 
 ## Step 3: the code review, before the first merge
 
@@ -79,4 +79,4 @@ A feature is eligible only when all of these hold. Say what a feature lacks. The
 
 Members of a coordination built together are each eligible on their own, once the coordination branch has been merged into each, and are chosen only together. A member of a coordination whose tests cannot pass alone is eligible on a passing run from the coordination branch's folder, naming the commit of each member it was run with, when no member has changed since. It is chosen only with, or after, the members it requires.
 
-Drawn from Lucidex Group's development standards, as they stood on December 8, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 10, 2026.
