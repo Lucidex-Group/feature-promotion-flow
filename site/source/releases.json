@@ -12,7 +12,7 @@
       "A fix merged on top of a run of the whole suite that ran to its end, and failed only in tests the fix is meant to correct, also runs only what it reaches, every test that failed in that run among them. A run that stopped early still sends the release into a whole run.",
       "A rework before development that changes only wording, such as the text of a message, a page, a comment or a description, runs with the quick build only the tests that check that wording, not the feature's whole set.",
       "Get Docket offers Docket v0.40.0. It records a fix's rerun on stage, standing on the whole suite's run of the earlier commit, with QA of the new commit beside it. Wherever it names a record, it gives the record's title beside its id. It calls the suite's run by its name, can give the open work as one compact table, records a request the owner declines, and sets a coordination done with its last member's release.",
-      "Docket's known limits are those of v0.40.0, forty in all: nine fixed in v0.40.0 are gone, two are reworded, and five new ones are listed. One says that Docket's skills and its guide do not yet have the method's changes of December 10, 2026.",
+      "Docket's known limits are those of v0.40.0, forty in all: nine fixed in v0.40.0 are gone, two are reworded, and five new ones are listed. One says where Docket's skills and its own guide are behind the method's changes of December 8 and 10, 2026.",
       "The screenshots are retaken from Docket v0.40.0, and the made-up lending library says it is served with it."
     ]
   },
