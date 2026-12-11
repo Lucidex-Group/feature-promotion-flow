@@ -1,5 +1,18 @@
 [
   {
+    "version": "v0.16.1",
+    "date": "2026-12-11",
+    "title": "Docket v0.41.0",
+    "skills": "0.10.0",
+    "docket": "v0.41.0",
+    "summary": "Get Docket offers Docket v0.41.0, which is faster and otherwise the same as v0.40.0, and the sample project is served with it.",
+    "changes": [
+      "Get Docket offers Docket v0.41.0. It asks Git less and starts it faster on macOS; before its loop merges a feature into development, it checks again that the feature's branch has not moved since its review. Nothing changes in the calls agents make or in their answers.",
+      "Docket v0.41.0 carries the same guide and the same skills as v0.40.0, so the tab on the flow with Docket and the known limits are unchanged.",
+      "The screenshots are retaken from Docket v0.41.0, and the made-up lending library says it is served with it."
+    ]
+  },
+  {
     "version": "v0.16.0",
     "date": "2026-12-10",
     "title": "Lighter tests for light changes, and Docket v0.40.0",
