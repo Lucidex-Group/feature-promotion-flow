@@ -29,4 +29,4 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 
 When the feature's code is written, go on with the `fpf-build-to-development` skill: the feature pulls `main` before it is first tested, or `foundation` before the project's first release.
 
-Drawn from Lucidex Group's development standards, as they stood on December 8, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 10, 2026.

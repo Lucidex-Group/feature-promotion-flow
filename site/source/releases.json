@@ -1,5 +1,22 @@
 [
   {
+    "version": "v0.16.0",
+    "date": "2026-12-10",
+    "title": "Lighter tests for light changes, and Docket v0.40.0",
+    "skills": "0.10.0",
+    "docket": "v0.40.0",
+    "summary": "After a fix on stage, QA checks again what changed in words or did not pass before. A fix after a failed run that ran to its end, and a rework of wording alone, run only what they reach. Get Docket offers Docket v0.40.0, which records a fix's rerun on stage, and the sample project is served with it.",
+    "changes": [
+      "After a fix on stage, the fresh QA agent checks again the scenarios of the feature that changed, what its fix touched, any scenario whose words changed, and any scenario its earlier check failed or found no test for. Only the other results stand. The release skill, the QA brief and the guide say so.",
+      "The whole suite runs again on stage when stage is rebuilt, and also where the project cannot tell which tests a fix reaches. Every place that says when now says both.",
+      "A fix merged on top of a run of the whole suite that ran to its end, and failed only in tests the fix is meant to correct, also runs only what it reaches, every test that failed in that run among them. A run that stopped early still sends the release into a whole run.",
+      "A rework before development that changes only wording, such as the text of a message, a page, a comment or a description, runs with the quick build only the tests that check that wording, not the feature's whole set.",
+      "Get Docket offers Docket v0.40.0. It records a fix's rerun on stage, standing on the whole suite's run of the earlier commit, with QA of the new commit beside it. Wherever it names a record, it gives the record's title beside its id. It calls the suite's run by its name, can give the open work as one compact table, records a request the owner declines, and sets a coordination done with its last member's release.",
+      "Docket's known limits are those of v0.40.0, forty in all: nine fixed in v0.40.0 are gone, two are reworded, and five new ones are listed. One says where Docket's skills and its own guide are behind the method's changes of December 8 and 10, 2026.",
+      "The screenshots are retaken from Docket v0.40.0, and the made-up lending library says it is served with it."
+    ]
+  },
+  {
     "version": "v0.15.0",
     "date": "2026-12-08",
     "title": "A fix on stage runs what it reaches, and Docket v0.39.0",
