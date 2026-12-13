@@ -1,5 +1,19 @@
 [
   {
+    "version": "v0.18.1",
+    "date": "2026-12-13",
+    "title": "The promotion check comes before the tags, in the commands too",
+    "skills": "0.11.1",
+    "docket": "v0.44.0",
+    "summary": "Three skills are made clearer where a reader could go wrong. No rule changes.",
+    "changes": [
+      "In the release skill, the commands for promotion are in two blocks: the merge and the check that main's files are exactly stage's, and then, only if that check succeeds, the tags. Before, they were one block, and run as one block the tags were made even where the check failed.",
+      "The hotfix skill names that check itself, where before it pointed to the release skill.",
+      "The method's skill, where it says what the method leaves out, says that no test is run on development where the project cannot tell which tests a change reaches.",
+      "In the guide, the commands shown with a release's tags include the check."
+    ]
+  },
+  {
     "version": "v0.18.0",
     "date": "2026-12-13",
     "title": "Shared tests on development, and what ships is what was verified",
