@@ -1,5 +1,22 @@
 [
   {
+    "version": "v0.18.0",
+    "date": "2026-12-13",
+    "title": "Shared tests on development, and what ships is what was verified",
+    "skills": "0.11.0",
+    "docket": "v0.44.0",
+    "summary": "After a feature is merged into development, the tests it shares with another unreleased feature are run, so a pair that fails together is known before stage is built. At promotion, main is checked to hold exactly what was verified on stage. The method warns of four things for a project with a database, and names an optional check on each pull request.",
+    "changes": [
+      "After each merge into development, once it is built and linted, the tests reached both by the merged feature and by another unreleased feature there are run. They are the only tests whose result can differ from each feature's own run. Nothing runs where nothing is shared, or where the project cannot tell which tests a change reaches. The whole suite still runs once, on stage.",
+      "A test that fails there is a fault of the pair. Each of the two features can still be released alone; the two cannot be on the same release list until it is fixed, and the check of the release list looks for such pairs. It stops no further merge. Features that collide only through data or settings they share are still first found on stage.",
+      "At promotion, after stage is merged into main and before the tags, main's files are checked to be exactly stage's. If they are not, nothing is tagged and the maintainer is told. A project that ships something built builds it from the release tag.",
+      "For a project that keeps a database, the method gives four warnings and adds no step: on going back to an earlier release, on resetting development or stage, on a feature taken off stage, and on the order of database changes.",
+      "A project with CI may add a check on each pull request: that main takes changes only from stage, that a feature holds no other unreleased feature's commits, and that a merge's title names both branches. It is optional.",
+      "The skills package is 0.11.0: the method's skill, the skill for building to development and the skill for making a release carry these changes, and the skill for setting a project up names the optional check and the line on building what ships.",
+      "Docket's known limits gain one, forty-three in all: it says where Docket v0.44.0 is behind these changes, and what an agent does meanwhile."
+    ]
+  },
+  {
     "version": "v0.17.0",
     "date": "2026-12-13",
     "title": "Docket v0.44.0",
