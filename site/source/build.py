@@ -60,7 +60,7 @@ def guide(key, prefix, d):
             f'<p class="muted">{esc(d["lede"])}</p>'
             + (f'<p class="repoline"><span>Repository</span><a href="{d["repo"][0]}" target="_blank" rel="noopener">{esc(d["repo"][1])}</a>{esc(d["repo"][2])}</p>'
                if d["repo"][0] else f'<p class="repoline"><span>Repository</span>{esc(d["repo"][2])}</p>') +
-            f'</header>{d.get("notice", "")}<p class="intro">{d["intro"]}</p>'
+            f'</header><p class="intro">{d["intro"]}</p>'
             f'<section><header><h2>{esc(whole[3])}</h2></header><p class="lede">One release, drawn as rings. Time runs clockwise from the top, and one turn is one release.</p>{whole[5]}</section>'
             f'<ol class="partcards">{cards}</ol></div>')
     pages = []
