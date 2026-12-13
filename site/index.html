@@ -896,6 +896,7 @@ Branch names are the standard ones. `&lt;Project&gt;` is the project&#x27;s name
    - Whether the project gives its work ids, which decides how a branch is named.
    - What the project&#x27;s whole suite is, and how it is run.
    - Its quick build and its linter, run on `development` after every merge: a compile or a type check, the test files included where the language compiles them; or that it has neither, so that nothing is built or linted there.
+   - Whether it can tell which tests a change reaches, and how, since a fix&#x27;s run on `stage` and the shared tests on `development` depend on it.
    - How it builds what it ships from a release tag, where it ships something built (a program, a package, an image).
    - What the host does not enforce (step 4).
 6. **Set up the clone.** Once for each clone, on each machine:
