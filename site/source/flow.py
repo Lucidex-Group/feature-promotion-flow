@@ -549,7 +549,7 @@ RESET_USUALLY = [
     ('After a release, for development', 'What it held is by then mostly released. It is reset to main and the features still in progress are merged again. It is named in the question to promote, so that the maintainer\'s word covers it.'),
     ('Something has to come out', 'A feature on development is abandoned, or its merge is in the others\' way; a feature has failed on stage.'),
     ('A clean start is needed', 'Before a hotfix, stage is reset so that the fix travels alone. Before a release is built on it, stage is reset if it holds anything main does not.'),
-    ('The branch is to show one thing', 'development is rebuilt from a release list so that people can look at that release wherever development is deployed. Its merges run only the shared tests of a pair that has changed since it was last run together.'),
+    ('The branch is to show one thing', 'development is rebuilt from a release list so that people can look at that release wherever development is deployed. Each of its merges is built and linted as any merge is, and runs the shared tests only for a pair of which one feature has changed since the two were last run together.'),
     ('The branch can no longer be trusted', 'It has taken a merge it should not have, or so much has gone wrong on it that finding the cause costs more than building it again.'),
 ]
 RESET_SELDOM = [
