@@ -127,6 +127,16 @@ def loop_key():
     return {'title': key['sections'][0]['title'], 'for': key['for'], 'lede': m.group(1), 'html': body}
 
 
+# Where the guide Docket carries is behind the method. It is this site's own, shown at the top of the tab, and is
+# taken out when a Docket release brings its guide up to the method.
+BEHIND = ('<p class="note"><b>Where this tab is behind the method.</b> This tab is Docket\'s own guide, shown as Docket carries it, '
+          'and it states some rules as they stood before December 13, 2026. It says that no test is run on <code>development</code>. '
+          'Since then, after each merge into <code>development</code>, the tests the merged feature shares with another unreleased feature '
+          'are run, and at promotion <code>main</code>\'s files are checked to be exactly <code>stage</code>\'s before the tags. '
+          'The Feature Promotion Flow tab states the method as it now is. Each place where Docket or its guide is behind, and what an agent '
+          'does meanwhile, is among Docket\'s known limits, under Get Docket in the Docket tab.</p>')
+
+
 def doc():
     d = json.load(open(GUIDE))
     for key in ('title', 'text', 'flow', 'parts', 'foot'):
@@ -142,7 +152,7 @@ def doc():
     parts = {p['name']: p for p in d['parts']}
 
     first = [{'id': 'docket', 'title': 'What Docket is',
-              'html': '<section id="docket"><header><h2>What Docket is</h2></header><p class="say">What Docket is, what it does, what its pages look like, how it runs the flow, and where to get it are in the <a href="#a-overview">Docket</a> tab. This tab is the flow as a project on Docket runs it, in the words of the guide Docket carries.</p></section>'}]
+              'html': '<section id="docket"><header><h2>What Docket is</h2></header><p class="say">What Docket is, what it does, what its pages look like, how it runs the flow, and where to get it are in the <a href="#a-overview">Docket</a> tab. This tab is the flow as a project on Docket runs it, in the words of the guide Docket carries.</p>' + BEHIND + '</section>'}]
     first += [{'id': IDS[s['id']], 'title': s['title'], 'html': whole(s, IDS[s['id']])} for s in parts['project']['sections']]
     why = [s for s in parts['why']['sections'] if s['number'] == 0]
     if len(why) != 1:
