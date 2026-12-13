@@ -21,6 +21,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 5. **Check the release list,** each time a feature on it is merged into `development`, and each time the list changes. It reads what is already written down and runs nothing. For each feature on the list:
    - it is merged into `development`;
    - it meets every line of "Eligible for `stage`" in the `fpf-build-to-development` skill;
+   - no other feature on the list shares an open fault of a pair with it (step 3 in the `fpf-build-to-development` skill); two that do may each go on a list without the other;
    - it stands alone: for each other unreleased feature, `git rev-list $(git merge-base --all origin/feature/<a> origin/feature/<b>) --not origin/main` prints nothing, which says the two share no commit that is not already on `main`. A commit printed means one was cut from, or merged with, the other. Looking for merge commits alone does not show this: a feature cut from another holds its commits with no merge. Members of a coordination stay on their own branches and pass. Members of a coordination built together share commits by design: check each against features outside the coordination only, and show the coordination to the maintainer with its members and the line each recorded for why it cannot go without the others.
 
    Tell the maintainer either that every feature on the list has all of it, or which feature lacks what, naming each feature by what it does and not by its id or branch alone, and how much churn each feature's code review caused. A feature below the bar goes in only on the maintainer's word, given with what the feature lacked in front of the maintainer; QA reports what it lacked as not verified.
@@ -50,16 +51,19 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
    Where `stage` was rebuilt, the whole suite is run on it again (step 7). Where a fix was merged on top of a run of the whole suite that passed, or that ran to its end (every test ran) and failed only in tests the fix is meant to correct, do not run the whole suite again: run only what the fix reaches: the project's quick build and its linter, and the tests the changed files reach (those of the changed code and of everything that depends on it, and any test that names a scenario whose words changed), every test that failed in that run among them, on each platform the suite runs on, against the new commit of `stage`. The whole suite's other results stand, and its regression count is carried, saying it is from the earlier commit. Where the project cannot tell which tests a change reaches, run the whole suite. After a fix, QA checks again (step 8), by a fresh agent started again with the brief, only the scenarios of the feature that changed, what its fix touched, and any scenario whose words changed. A scenario QA's earlier check failed or found no test for is checked again too; only the other results stand. After a feature or one scenario comes off, QA's results for what remains stand, and it is not run again unless the suite's new run fails. Tell the maintainer what came out or was fixed, and why. A feature the maintainer did not choose never goes in.
 10. **Where QA observed something wrong that fails no scenario, put it to the maintainer** with QA's report. For each such observation the maintainer says: release as it is and put it in the backlog, or treat it as a failure (step 9). Where QA observed nothing of the kind, there is no step 10.
 11. **Put QA's report in front of the maintainer and wait for the word to promote.** A scenario reported as partly verified or with no test does not block; it is in front of the maintainer at the decision. Ask for it in one question that names what step 12 does, the reset of `development` included. The maintainer's answer is acceptance, and covers step 12.
-12. **Promote and tag, and bring `development` level with the release.** The agent that assembled `stage` performs the promotion. Nothing is run:
+12. **Promote and tag, and bring `development` level with the release.** The agent that assembled `stage` performs the promotion. Nothing is run but one check, before the tags:
     ```
     gh pr create --base main --head stage --title "Merge branch 'stage' into main" --body "<what the release contains>"
     gh pr merge <number> --merge --subject "Merge branch 'stage' into main" --body "Pull-request: <the pull request's URL>"
     git fetch origin
+    git diff --quiet origin/stage origin/main
     git tag -a v<version>-pr<number>-<date> -m "<what the release contains>" origin/main
     git tag -a v<version> -m "<what the release contains>" origin/main
     git push origin v<version>-pr<number>-<date> v<version>
     ```
     The first tag is the version, the number of the pull request that promoted `stage`, and the date, such as `v0.6.0-pr142-2026-11-21`. The second is the bare version, for tools.
+
+    `git diff --quiet` confirms that `main` now holds exactly the files verified on `stage`. It fails only where `main` held something `stage` did not, such as a hotfix merged while the release was being checked: then do not tag; tell the maintainer what differs, since what is on `main` was not verified. A project that ships something built (a program, a package, an image) builds it from the release tag, never from a working folder or another commit, as its instruction file says.
 
     Then `development`, named in the question at step 11. Before it is reset, record what it taught (under "Resetting `development` and `stage`" in the `feature-promotion-flow` skill). Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
     ```
@@ -121,4 +125,4 @@ Do this:
 Fix nothing, commit nothing and push nothing. Do not write in any message file the project's agents share. Report to the agent that started you: the commit checked, the result for each scenario, what you checked by hand, and what you could not do.
 ```
 
-Drawn from Lucidex Group's development standards, as they stood on December 10, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 13, 2026.

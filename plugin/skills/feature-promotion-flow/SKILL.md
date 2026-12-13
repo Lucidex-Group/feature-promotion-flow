@@ -19,7 +19,7 @@ A project uses Feature Promotion Flow when it has `development` and `stage` bran
 
 - **`main`** is what is released. Nothing reaches it except a promoted `stage`; a hotfix reaches it the same way.
 - **A feature** is `main` as it was when the feature was cut, plus the feature's code. Its folder holds everything needed to build and test it, and testing happens there.
-- **`development`** receives features, so that they are merged in one place and any conflict between them shows. No test is run on it; it is built and linted after every merge. Being on it does not mean a feature will be released.
+- **`development`** receives features, so that they are merged in one place and any conflict between them shows. It is built and linted after every merge, and the tests the merged feature shares with another unreleased feature on it are run; its whole suite is never run there. Being on it does not mean a feature will be released.
 - **`stage`** receives the release list the maintainer named. What is verified there is what ships.
 
 `development` and `stage` are permanent, created from `main` when the project starts. Before a project's first release, its work lands on one more branch, `foundation`, in their place (under "Before the first release: the foundation"). The branches are not environments, though in a project they may map to them.
@@ -85,21 +85,21 @@ Before the work, where possible, an agent recommends the release list, the featu
 | 1. Pull `main` into the feature | The feature's branch | The feature's code is written and it is about to be tested for the first time. | The agent that built it | `main` as it is on GitHub is merged into the feature, so that it is tested on what is released. |
 | 2. Test the feature | The feature's branch | The feature's code is written and about to be reviewed, or a rework has changed it. A pull does not start it. | The agent that built it | The code is committed, and all of the feature's own tests, those that name its scenarios, are run in its folder. While the code is being written, only the tests of the scenarios a change touches are run, with a quick build. A rework that changes only wording (the text of a message, a page, a comment or a description) runs, with the quick build, only the tests that check that wording, not the feature's whole set. |
 | 3. Review the feature's code | The feature's branch | Its tests pass and its code has not been reviewed. Or a rework has fixed a defect or a risk. | An agent that did not write the code; the builder answers | The feature's own code and tests are read, and each finding is answered by its kind. Nothing is run. |
-| 4. Merge the feature into `development` | `development` | Its tests pass and every finding is answered. Or a feature already there has been reworked. | The agent that built it | The feature pulls `main`, is pushed, and is merged by pull request. `development` is then built and linted; no test is run on it. |
-| 5. Check the release list | Read from what is written down; nothing is run | A feature on the list has just been merged into `development`. Or the maintainer has changed the list. | The agent that merged the feature, or the one the maintainer told of the change; the maintainer owns the list | Each feature on the list is checked: it is on `development`, and it meets the bar for `stage`. The maintainer is told that all do, or which lacks what. |
+| 4. Merge the feature into `development` | `development` | Its tests pass and every finding is answered. Or a feature already there has been reworked. | The agent that built it | The feature pulls `main`, is pushed, and is merged by pull request. `development` is then built and linted, and the tests reached both by the feature and by another unreleased feature on it are run; a failure there is a fault of the pair. |
+| 5. Check the release list | Read from what is written down; nothing is run | A feature on the list has just been merged into `development`. Or the maintainer has changed the list. | The agent that merged the feature, or the one the maintainer told of the change; the maintainer owns the list | Each feature on the list is checked: it is on `development`, it meets the bar for `stage`, and no other feature on the list shares an open fault of a pair with it. The maintainer is told that all do, or which lacks what. |
 | 6. Build `stage` from the list | `stage` | Every feature on the list meets the bar, or is on it by the maintainer's word with what it lacks in front of the maintainer, and the maintainer has confirmed the list. | The agent assembling the release | `stage` is reset to `main` if it holds anything `main` does not, and each feature is merged by pull request. No candidate is built anywhere first. |
 | 7. Run the suite on `stage` | `stage` | Every feature on the list is merged into `stage`. Or `stage` was rebuilt since the suite last ran on it. A fix merged on top of the suite's run, where that run passed, or ran to its end and failed only in tests the fix is meant to correct, runs only what it reaches: the build, the linter and the tests the changed files reach, every test that failed in that run among them. | The agent assembling the release. It is mechanical: no judgment is used | The project's whole suite is run on the named commit of `stage`, in whatever way is right for the project. Each command and its result is noted, and the run is reported with its regression count. This is the one run of the whole suite. After a fix on top of a run that passed, or that ran to its end and failed only in tests the fix is meant to correct, only what the fix reaches is run on the new commit, every test that failed in that run among them, and the whole suite's other results and its regression count stand from the earlier commit. |
 | 8. QA | `stage` | The suite has passed on `stage`. | A fresh agent that has built nothing in the project | Each scenario is read against the tests that name it; what the tests do not check is checked by hand; a result is given for every scenario. It does not run the suite. |
 | 9. A failure on `stage` | `stage` | Step 7 or step 8 reports a failure. | The agent assembling the release, without waiting; the feature's builder fixes | The failure is recorded against its feature. Usually the feature comes off and `stage` is rebuilt; a small fix may be merged on top; or one scenario that hits a wall may come off while its feature ships, moved to a work item of its own, the change to the story proposed to the product owner. Then step 7 again, and step 8 for the feature that was fixed, what its fix touched, any scenario whose words changed, and any scenario the earlier check failed or found no test for; after a feature comes off, QA's results for the rest stand. The maintainer is told what came out or was fixed, and why. |
 | 10. What QA observed outside the scenarios | `stage` | QA's report names something wrong that fails no scenario. | The maintainer | The maintainer says: release as it is and put it in the backlog, or treat it as a failure (step 9). |
 | 11. Acceptance | `stage` | QA has reported and every failure is dealt with. | The maintainer | QA's report is put in front of the maintainer, who gives the word to promote. It covers step 12. |
-| 12. Promote | `main` | The maintainer's word. | The agent that assembled `stage` | `stage` is merged into `main` by pull request and tagged; `main` and `development` are brought level: usually `development` is rebuilt, reset to `main` with the features still in progress merged again; where it is left running, `main` is merged into it by pull request. Nothing is run. |
+| 12. Promote | `main` | The maintainer's word. | The agent that assembled `stage` | `stage` is merged into `main` by pull request and tagged; `main`'s files are checked to be exactly `stage`'s before the tags; `main` and `development` are brought level: usually `development` is rebuilt, reset to `main` with the features still in progress merged again; where it is left running, `main` is merged into it by pull request. Nothing else is run. What the project ships is built from the release tag. |
 
 **Every released scenario is tested again at every release.** Not every piece of work is worked on in every release, but the suite run on `stage` holds the tests of everything already released, so all of it is tested each time. That is a feature of the method, and it is why the whole suite runs on `stage` and nowhere earlier. The regression count reported with the run says how far it reaches: the scenarios whose tests ran and passed, those whose tests were skipped, and those no test names.
 
 Steps 1 to 4 are in the `fpf-build-to-development` skill; steps 5 to 12 are in the `fpf-release` skill; a hotfix takes them alone, in the `fpf-hotfix` skill.
 
-What this leaves out, on purpose: no test is run when a feature lands on `development`, only its build and linter; no copy of the release is built and tested before `stage`; a feature does not pull again because a release happened; and QA does not run the suite. So `stage` is the first place the release's features are together without the rest of `development`. A failure between features that breaks the build or the linter is found on `development`, at the merge that caused it; any other failure between them, and a conflict between the release's features alone, is found on `stage`.
+What this leaves out, on purpose: when a feature lands on `development`, only its build, its linter and the tests it shares with another unreleased feature there are run; no copy of the release is built and tested before `stage`; a feature does not pull again because a release happened; and QA does not run the suite. So `stage` is the first place the release's features are together without the rest of `development`. A failure between features that breaks the build, the linter or a test both reach is found on `development`, at the merge that caused it; any other failure between them, such as through data or settings they share, and a conflict between the release's features alone, is found on `stage`.
 
 ## The words
 
@@ -117,7 +117,7 @@ Each word means one thing. "Review" on its own is not used: say plan review or c
 
 ## When something fails
 
-A failure belongs to a feature, wherever it is caught. Say which step caught it (the feature's own tests, the code review, the suite's run on `stage`, QA) and what kind it is, by the six kinds of finding in the `fpf-build-to-development` skill. The feature goes back to its builder and is fixed on its own branch. Knowing the step and the kind is what shows, over time, which step catches what and what reaches `stage`.
+A failure belongs to a feature, wherever it is caught; a test that fails on `development` between two features belongs to the pair until the fix shows whose code was at fault. Say which step caught it (the feature's own tests, the code review, the shared tests on `development`, the suite's run on `stage`, QA) and what kind it is, by the six kinds of finding in the `fpf-build-to-development` skill. The feature goes back to its builder and is fixed on its own branch. Knowing the step and the kind is what shows, over time, which step catches what and what reaches `stage`.
 
 ## After a release or a hotfix
 
@@ -128,6 +128,7 @@ Where `development` is left running, and after a hotfix, `main` is merged into i
 Either way, a feature still being built may pull `main` then; a feature already tested is not sent back by the release.
 
 - A release is marked on `main` with two annotated tags on the same commit: `v<version>-pr<number>-<date>`, such as `v0.6.0-pr142-2026-11-21`, and the bare version, `v0.6.0`, for tools. The history of releases is read from these tags.
+- What a project ships (a program, a package, an image) is built from the release tag, never from a working folder or another commit; the project's instruction file says how.
 - A bad release already on `main` is rolled back in two steps: production is put back by deploying the previous release's tag again, which changes nothing in Git; then it is corrected by a hotfix. `main` is never reverted or rewritten directly.
 - On GitHub, `main` cannot be force-pushed or deleted; `development` and `stage` cannot be deleted, are force-pushed only to reset them, and accept changes only from a pull request.
 
@@ -140,7 +141,7 @@ Cases where a reset is usually right:
 - **Something has to come out.** A feature on `development` is abandoned, or its merge is in the others' way; a feature has failed on `stage`.
 - **After a release, for `development`.** What it held is by then mostly released; it is reset to `main` and the features still in progress are merged again. It is named in the question to promote, so that the maintainer's word covers it.
 - **A clean start is needed.** Before a hotfix, `stage` is reset so that the fix travels alone. Before a release is built on it, `stage` is reset if it holds anything `main` does not.
-- **The branch is to show one thing.** `development` is rebuilt from a release list so that people can look at that release wherever `development` is deployed. No test is run there.
+- **The branch is to show one thing.** `development` is rebuilt from a release list so that people can look at that release wherever `development` is deployed. Each of its merges is built and linted as any merge is, and runs the shared tests only for a pair of which one feature has changed since the two were last run together.
 - **The branch can no longer be trusted.** It has taken a merge it should not have, or so much has gone wrong on it that finding the cause costs more than building it again.
 
 Before `development` is reset, for any reason, record what it taught, where the project's instruction file says its work is kept: the conflicts met there and how they were resolved, what failed, and anything that surprised. The reset removes the evidence.
@@ -153,6 +154,15 @@ Cases where it is usually better left running:
 - **When a small correction to a feature of the release is quicker and as safe.** The feature is fixed on its own branch and merged again by pull request, on top of what is there, where rebuilding the whole release would cost more than it protects. Nothing is ever changed on the branch itself.
 
 After a reset, the features that should still be there are merged again, each from its own branch by pull request, and everyone is told, so that anyone with a copy takes it from GitHub again.
+
+## Database changes
+
+Four warnings for a project that keeps a database, to plan for; they add no step. Branches are reset and rebuilt, and a database keeps what was applied to it.
+
+- Going back to an earlier release by deploying its tag again works only if the earlier code still runs against the database as the later release left it.
+- Resetting `development` or `stage` takes away code whose database changes stay applied wherever that branch is deployed, so a database behind either must be one that can be rebuilt.
+- A feature taken off `stage` leaves its database change behind there.
+- Features are released in any order, so database changes numbered in sequence collide, and a change that assumes another unreleased feature's change does not stand alone: those features are a coordination.
 
 ## Reading the history
 
@@ -167,4 +177,4 @@ The Git features the method uses, with what each does, are in [reference/git-fea
 
 Every step is plain Git.
 
-Drawn from Lucidex Group's development standards, as they stood on December 10, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 13, 2026.
