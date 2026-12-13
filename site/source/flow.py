@@ -52,7 +52,7 @@ def link_tip(fc, fid, tc, tid, dash):
     if fc == 'main' and tc in ('feat', 'hot'):
         return f'{tid} is cut from main as it is on GitHub, and named for {"the fault it fixes" if tc == "hot" else "its work"}.', CUT.format(kind=kind)
     if fc == 'stage' and tc == 'main':
-        return ('stage is promoted to main by pull request, on the maintainer\'s word, by the agent that assembled stage.',
+        return ('stage is promoted to main by pull request, on the maintainer\'s word, by the agent that assembled stage. main\'s files are then checked to be exactly stage\'s, before the tags.',
                 'gh pr create --base main --head stage --title "Merge branch \'stage\' into main"\n'
                 'gh pr merge <number> --merge --subject "Merge branch \'stage\' into main" --body "Pull-request: <the pull request\'s URL>"')
     if tc == 'main':
@@ -688,7 +688,7 @@ STEPS = [
     ('stage', 'On the release list', 'An agent recommends the release list and the maintainer confirms it, before the work where possible. Each time a feature on it lands, the list is checked against the bar for stage.', 'word'),
     ('stage', 'Built on stage', 'Once every feature on the list meets the bar and the list is confirmed, one pull request into stage for each, in the order they first went into development. No candidate is built first.', ''),
     ('stage', 'Run and checked', 'The whole suite is run on stage, once, and reports its regression count. Then QA: a fresh agent that has built nothing in the project reads each scenario against its tests and checks by hand what they miss.', ''),
-    ('main', 'Promoted', 'QA\'s report is put in front of the maintainer. On the maintainer\'s word stage is promoted to main and tagged, and development is rebuilt from main.', 'word'),
+    ('main', 'Promoted', 'QA\'s report is put in front of the maintainer. On the maintainer\'s word stage is promoted to main, main\'s files are checked to be exactly stage\'s, it is tagged, and development is rebuilt from main.', 'word'),
 ]
 
 
@@ -784,7 +784,7 @@ STATIONS = [
     ('dev', 'development', 'The features are merged, then built and linted, and the tests two of them share are run', 'A conflict between features shows, and is resolved by a merge branch'),
     ('stage', 'The suite\'s run', 'The whole suite, once, on the named commit of stage', 'The commit, and each command with its result'),
     ('stage', 'QA', 'Each scenario the release names, read against its tests and checked by hand where they fall short, by a fresh agent. It does not run the suite', 'QA\'s report: the commit checked, the result for each scenario, and what was checked by hand'),
-    ('main', 'Promotion', 'The maintainer\'s acceptance', 'The promotion of stage to main, and the release\'s two tags'),
+    ('main', 'Promotion', 'The maintainer\'s acceptance; then main\'s files are checked to be exactly stage\'s', 'The promotion of stage to main, and the release\'s two tags'),
 ]
 
 
