@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.19.0",
+    "date": "2026-12-14",
+    "title": "Docket v0.47.0, and the hotfix skill gives its check as commands",
+    "skills": "0.11.2",
+    "docket": "v0.47.0",
+    "summary": "The Docket tab moves to Docket v0.47.0, three releases on from v0.44.0. They change what agents get back from Docket; its pages, its guide and its known limits are as they were.",
+    "changes": [
+      "Get Docket offers Docket v0.47.0, and the sample project is served with it.",
+      "In Docket v0.46.0, a work item comes back to an agent in short by default. Each shortened part is named, with how to ask for it in full: its code reviews, pull requests, scenarios, test runs and history.",
+      "In Docket v0.47.0, the release plan gives the last release in short, and an answer to a write gives back the record's id and version, not the whole record, and no longer repeats who commits the record.",
+      "Docket v0.45.0 changed nothing a reader sees.",
+      "Docket's guide is the same in v0.47.0 as in v0.44.0, so the tab built from it reads as before, and the screenshots stand: no page changed.",
+      "In the hotfix skill, the check that main's files are exactly stage's is given as commands, with the fetch before it, and the release is tagged only if it succeeds. Before, the command sat inside a sentence, without the fetch."
+    ]
+  },
+  {
     "version": "v0.18.1",
     "date": "2026-12-14",
     "title": "The promotion check comes before the tags, in the commands too",
