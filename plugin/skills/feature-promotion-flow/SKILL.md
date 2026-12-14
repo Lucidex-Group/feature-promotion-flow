@@ -177,4 +177,4 @@ The Git features the method uses, with what each does, are in [reference/git-fea
 
 Every step is plain Git.
 
-Drawn from Lucidex Group's development standards, as they stood on December 13, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 14, 2026.
