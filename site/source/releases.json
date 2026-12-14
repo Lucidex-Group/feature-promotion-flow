@@ -12,7 +12,7 @@
       "In Docket v0.47.0, the release plan gives the last release in short, and an answer to a write gives back the record's id and version, not the whole record, and no longer repeats who commits the record.",
       "Docket v0.45.0 changed nothing a reader sees.",
       "Docket's guide is the same in v0.47.0 as in v0.44.0, so the tab built from it reads as before, and the screenshots stand: no page changed.",
-      "In the hotfix skill, the check that main's files are exactly stage's is given as commands, with the fetch before it, and the release is tagged only if it succeeds. Before, it was given in words."
+      "In the hotfix skill, the check that main's files are exactly stage's is given as commands, with the fetch before it, and the release is tagged only if it succeeds. Before, the command sat inside a sentence, without the fetch."
     ]
   },
   {

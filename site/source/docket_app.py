@@ -10,6 +10,8 @@ SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
 VERSION = 'v0.47.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
+# The Docket release the screenshots were taken of. It stays behind VERSION while Docket's pages are unchanged.
+SHOTS_VERSION = 'v0.44.0'
 FILES = [
     ('macOS, Apple silicon', f'docket-{VERSION}-darwin-arm64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
     ('macOS, Intel', f'docket-{VERSION}-darwin-amd64', 'macOS 13.0 or later. Not signed by Apple, not notarized.'),
@@ -184,7 +186,8 @@ def sample():
 def doc():
     from docket import loop_key  # docket imports VERSION from here, so the key is read only when the tab is built
     key = loop_key()
-    pages_intro = (f'<p class="note shotnote"><b>About the screenshots.</b> They are of Docket {VERSION}, the released program, serving a made-up project, a lending library with five people and four agents at work on it, written for this guide. '
+    SHOTS_SINCE = '' if SHOTS_VERSION == VERSION else f'whose pages are unchanged in {VERSION}, '
+    pages_intro = (f'<p class="note shotnote"><b>About the screenshots.</b> They are of Docket {SHOTS_VERSION}, the released program, {SHOTS_SINCE}serving a made-up project, a lending library with five people and four agents at work on it, written for this guide. '
                    f'The library, its people and its history are invented, and no real project\'s record is shown. The project is published, so you can open it yourself: see <a href="#sample">Try it on the sample</a>. Across the top of each page, a strip names the four branches, <code>development</code>, <code>stage</code>, <code>docket-record</code> and <code>main</code>, each with a few words on where it stands. Choose a screenshot to open it full size.</p>')
     parts = [
         ('What Docket is', 'For a person deciding whether to put a project on Docket.', [
