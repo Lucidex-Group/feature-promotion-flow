@@ -57,13 +57,16 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
     gh pr merge <number> --merge --subject "Merge branch 'stage' into main" --body "Pull-request: <the pull request's URL>"
     git fetch origin
     git diff --quiet origin/stage origin/main
+    ```
+    Only if that check succeeds, tag the release:
+    ```
     git tag -a v<version>-pr<number>-<date> -m "<what the release contains>" origin/main
     git tag -a v<version> -m "<what the release contains>" origin/main
     git push origin v<version>-pr<number>-<date> v<version>
     ```
     The first tag is the version, the number of the pull request that promoted `stage`, and the date, such as `v0.6.0-pr142-2026-11-21`. The second is the bare version, for tools.
 
-    `git diff --quiet` confirms that `main` now holds exactly the files verified on `stage`. It fails only where `main` held something `stage` did not, such as a hotfix merged while the release was being checked: then do not tag; tell the maintainer what differs, since what is on `main` was not verified. A project that ships something built (a program, a package, an image) builds it from the release tag, never from a working folder or another commit, as its instruction file says.
+    `git diff --quiet` confirms that `main` now holds exactly the files verified on `stage`. It fails, exiting non-zero, only where `main` held something `stage` did not, such as a hotfix merged while the release was being checked: then make no tag; tell the maintainer what differs, since what is on `main` was not verified. A project that ships something built (a program, a package, an image) builds it from the release tag, never from a working folder or another commit, as its instruction file says.
 
     Then `development`, named in the question at step 11. Before it is reset, record what it taught (under "Resetting `development` and `stage`" in the `feature-promotion-flow` skill). Usually it is rebuilt. Note first which unreleased features are on it: the branches merged into `development` that `main` does not hold. Reading the merges on `development` alone is not enough, since a released feature reached `main` through `stage` and its merge into `development` is never in `main`'s history:
     ```

@@ -125,8 +125,8 @@ class Fig:
         self.txt.append(self.g(
             f'<g class="tag"><rect x="{x - w / 2:.1f}" y="{ty:.1f}" width="{w:.1f}" height="22" rx="4"/>'
             f'<text x="{x:.1f}" y="{ty + 15:.1f}" text-anchor="middle">{esc(text)}</text></g>',
-            ['main'], 'A release carries two tags on the same commit of main: a descriptive name for people, such as v0.6.0-pr142-2026-11-21, and the bare version, v0.6.0, for tools.',
-            'git fetch origin\ngit tag -a v<version>-pr<number>-<date> -m "<what the release contains>" origin/main\ngit tag -a v<version> -m "<what the release contains>" origin/main\ngit push origin v<version>-pr<number>-<date> v<version>'))
+            ['main'], 'A release carries two tags on the same commit of main: a descriptive name for people, such as v0.6.0-pr142-2026-11-21, and the bare version, v0.6.0, for tools. They are made only once main\'s files are checked to be exactly stage\'s.',
+            'git fetch origin\ngit diff --quiet origin/stage origin/main\n# only if that check succeeds:\ngit tag -a v<version>-pr<number>-<date> -m "<what the release contains>" origin/main\ngit tag -a v<version> -m "<what the release contains>" origin/main\ngit push origin v<version>-pr<number>-<date> v<version>'))
 
     def label(self, x, y, text, anchor='middle', strong=False):
         lines = text.split('\n')
