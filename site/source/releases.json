@@ -1,5 +1,19 @@
 [
   {
+    "version": "v0.20.0",
+    "date": "2026-12-15",
+    "title": "Docket v0.48.0",
+    "skills": "0.11.2",
+    "docket": "v0.48.0",
+    "summary": "Get Docket offers Docket v0.48.0, in which an agent can find records by their words and a request can be given back. The sample project is served with it, and holds a request given back.",
+    "changes": [
+      "Get Docket offers Docket v0.48.0, and the sample project is served with it.",
+      "In Docket v0.48.0, an agent can find use cases, stories, scenarios and open work items by the words they hold, such as the story a request belongs under. The Docket tab says so under what Docket does.",
+      "A request an agent has taken up can be given back. One held by another agent, such as one whose session has ended, is given back only on the owner's word, and the request's page shows who gave it back, from whom, and the owner's words. The sample project now holds such a request.",
+      "Docket's guide is the same in v0.48.0 as in v0.47.0, so the tab built from it reads as before. The screenshots stand: the only page that changed is a request's own page, which the tab does not show."
+    ]
+  },
+  {
     "version": "v0.19.0",
     "date": "2026-12-14",
     "title": "Docket v0.47.0, and the hotfix skill gives its check as commands",
