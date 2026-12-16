@@ -1,5 +1,18 @@
 [
   {
+    "version": "v0.20.1",
+    "date": "2026-12-16",
+    "title": "Docket v0.49.0",
+    "skills": "0.11.2",
+    "docket": "v0.49.0",
+    "summary": "Get Docket offers Docket v0.49.0, which answers faster on a project with a long record. The sample project is served with it.",
+    "changes": [
+      "Get Docket offers Docket v0.49.0, and the sample project is served with it.",
+      "Docket v0.49.0 holds one fix. In v0.48.0 the Loop page, and an agent's reading of where the loop stands, were slow on a project with a long record; they now read the loop's run files once for each answer.",
+      "Nothing else a reader is told has changed: Docket's guide, its pages, its known limits and the skills it delivers are the same in v0.49.0 as in v0.48.0, so the tab built from the guide reads as before and the screenshots stand."
+    ]
+  },
+  {
     "version": "v0.20.0",
     "date": "2026-12-15",
     "title": "Docket v0.48.0",
