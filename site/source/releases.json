@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.21.0",
+    "date": "2026-12-16",
+    "title": "A test at fault on stage, and Docket v0.52.0",
+    "skills": "0.12.0",
+    "docket": "v0.52.0",
+    "summary": "The flow now says what to do when a test fails on stage and the release is not at fault. Get Docket offers Docket v0.52.0, which answers faster on a large record, and the known limit on its speed is brought up to date.",
+    "changes": [
+      "A test can fail on stage because of its timing or a busy machine, with nothing wrong in the release. The flow now says what to do: find the cause first, since a later pass does not clear the failure. A fault in the product is a defect, even if it shows only sometimes.",
+      "Where the fault is in the test, it is fixed on a branch of its own that changes only tests and weakens none, code reviewed, and merged into stage on top. The maintainer's confirmation of the release list covers it, and the maintainer is told. The skills for the flow, a release and a hotfix say so, as do the guide and the package's account of the reasons.",
+      "Get Docket offers Docket v0.52.0, and the sample project is served with it. It keeps the record it has read in memory and reads again only what changed, so after its first answer the Loop page and the count of what waits on you come faster on a large record. A call from an agent that only reads now stops when the agent gives up on it, and stopping Docket waits for each of the loop's runs to let go of its lock.",
+      "The known limit on Docket's speed gives newer timings: the Work page's and the Loop page's, and how long the Loop page's first answer takes after Docket starts.",
+      "A new known limit: Docket's own step for building stage takes only what is on the release list, so in a project on Docket a fix that changes only tests goes on the list on the owner's word.",
+      "Docket's guide and its pages are the same in v0.52.0 as in v0.51.0, so the tab built from the guide reads as before and the screenshots stand."
+    ]
+  },
+  {
     "version": "v0.20.2",
     "date": "2026-12-16",
     "title": "Docket v0.51.0",
