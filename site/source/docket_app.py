@@ -1,14 +1,14 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
 The screenshots are files in site/images/docket/, taken of Docket v0.44.0, the released program, on December 13, 2026,
-whose pages shown here are unchanged in v0.51.0, serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
+whose pages shown here are unchanged in v0.52.0, serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
 from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.51.0'
+VERSION = 'v0.52.0'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 # The Docket release the screenshots were taken of. It stays behind VERSION while Docket's pages are unchanged.
 SHOTS_VERSION = 'v0.44.0'
@@ -33,12 +33,12 @@ LIMITS = [
     'From v0.38.0, each call\'s answer is described so that fields added later still fit, so an agent that stays connected across a later upgrade keeps working. An agent connected to an earlier build must reconnect once after upgrading to v0.38.0, since some answers changed shape.',
     'An agent\'s answers are smaller by default, but still large on a large record. Answers that place work or change a release list now give only what changed, and the answers to reporting a suite\'s run and QA\'s run are short, saying where the rest is read. An agent can ask for counts alone, or a page at a time.',
     'Work built on another work item\'s branch cannot be listed in a release, or shown as released from the merges; it is set done by hand.',
-    'On Docket\'s own record of about 800 work items, measured on v0.37.0 on a quiet Mac, the Work page and a work item\'s page each answer in about a second. Since then only opening a work item through the agent interface has been timed: at v0.44.0, on a busy Mac, it takes about half a second, down from about 1.4 seconds at v0.43.0. The pages were not timed at v0.44.0.',
+    'On Docket\'s own record of about 800 work items, measured on v0.37.0 on a quiet Mac, the Work page and a work item\'s page each answered in about a second; a work item\'s page has not been timed since. With about 1,000 work items, on a busy Mac, the Work page answered in about 0.8 seconds at v0.52.0. Opening a work item through the agent interface took about half a second at v0.44.0, on a busy Mac. On a copy of that record, a repeat answer of the Loop page took about 5 seconds of processor time at v0.51.0 and about 0.9 seconds at v0.52.0. From v0.52.0 Docket keeps the record it has read in memory, so its first answer after it starts, which reads the whole record, takes longer: about 2.5 seconds on the clock for the Loop page, on a busy Mac.',
     'The loop runs only where a project turns it on. Docket starts agents in its lanes: Triage, which takes in everything that comes in and sends each kind where it belongs, then Refinement and Build, and at a release QA and an integrity check. Where the owner confirms a release list in Waiting on you, stage is built from it; where the list and story gates are on, the release waits there for the owner, and a project\'s release steps that deploy or touch real data wait for the owner\'s word. Docket starts agents with the claude or codex program on the machine\'s PATH, under the machine\'s own login.',
     'Where Docket commits the record itself, the project\'s own Git hooks do not run for those commits.',
     'Docket\'s pages are not yet laid out for a phone. At phone width the Work and Loop pages are cut off or scroll sideways, and every page opens with the full sidebar.',
     'The flow\'s skills this build delivers are taken from the development standards of December 8, 2026. They do not have the standards\' changes of December 10, 2026: that a fix on stage after a run of the whole suite that ran to its end and failed only in tests the fix corrects runs only what it reaches, and that a rework of wording alone runs only the tests of that wording. Docket\'s own guide states three of the method\'s testing rules as they stood before the standards of December 8 and 10, 2026. It has the whole suite run on stage again whenever stage changes, a fix merged on top included (the suite\'s entry in its table of the checks, and its section and figure on a failure on stage), and a fix on top run only what it reaches only after a passing run, without the case where the project cannot tell which tests a fix reaches (its step 7). It has QA after a fix check only the feature that was fixed (its step 9), or that and what its fix touched (its figure on a failure on stage), where QA now also checks any scenario whose words changed and any the earlier check failed or found no test for. And it has any rework run all of the feature\'s own tests (its step 2, and the Test entry in its table of the checks), where a rework of wording alone now runs only the tests of that wording. The Feature Promotion Flow tab states the method as it now is.',
-    'Docket v0.51.0 is behind the method\'s changes of December 13, 2026. Its guide and the flow\'s skills it delivers say that no test is run on development. Where Docket brings a feature into development it builds and lints development but does not run the tests the feature shares with another unreleased feature; the agent runs them after it and notes it on each work item. Docket can record a failure only against one work item at a time, and it makes that one ineligible; it has no way to record a fault of the pair, so the agent records it against each, which makes each ineligible alone, where the method now leaves each eligible alone and keeps only the two off one release list. Where Docket promotes, it checks only that stage has changed since the commit QA checked in nothing but record files and the workspace, then tags at once; it does not check that main\'s files are exactly stage\'s, and the agent can check it only after the tags. Where the agent promotes by hand, it checks before the tags.',
+    'Docket v0.52.0 is behind the method\'s changes of December 13, 2026. Its guide and the flow\'s skills it delivers say that no test is run on development. Where Docket brings a feature into development it builds and lints development but does not run the tests the feature shares with another unreleased feature; the agent runs them after it and notes it on each work item. Docket can record a failure only against one work item at a time, and it makes that one ineligible; it has no way to record a fault of the pair, so the agent records it against each, which makes each ineligible alone, where the method now leaves each eligible alone and keeps only the two off one release list. Where Docket promotes, it checks only that stage has changed since the commit QA checked in nothing but record files and the workspace, then tags at once; it does not check that main\'s files are exactly stage\'s, and the agent can check it only after the tags. Where the agent promotes by hand, it checks before the tags.',
     'A decision that is accepted and then set back to proposed forgets whom it waits on.',
     'Once the release list is confirmed, no page lets the owner change it before stage is built. Agents and the agent interface can.',
     'In the loop, the starter for Codex refuses, so work that needs a plan cannot pass plan review there.',
@@ -58,6 +58,7 @@ LIMITS = [
     'Several faults recorded against one unreleased work item each open a rework attempt of their own.',
     'Docket does not work out what a fix on stage reaches. The agent works it out with the project\'s own tools and reports the commands it ran; Docket records them as stated.',
     'A rerun of what a fix reaches is refused only on the grounds Docket can read from Git and the record: where it stands on a rerun, on a run that failed or was withdrawn, on another environment\'s run, on a commit the new one does not hold, on a run whose work items differ, or on a run of the same commit. It does not check that the commands reported cover what the fix reaches. Since December 10, 2026 the method also lets a fix run only what it reaches after a run of the whole suite that ran to its end and failed only in tests the fix corrects; Docket refuses a rerun standing on that run, so it cannot yet record one.',
+    'Since December 16, 2026 the method lets a fix that changes only tests go onto stage without being on the release list, where a test fails there and the release is not at fault. Docket\'s own step for building stage takes only what is on the release list, so such a fix goes on the list on the owner\'s word; and Docket records a failure against a work item, not against a test.',
     'Where the earlier run of the whole suite made no regression count, a rerun is recorded with only its own count, and nothing stands from the earlier run.',
     'The chart of how long the suite takes leaves reruns out, and counts them among what it left out.',
     'A coordination whose last member was released before 0.40.0 is not set done by it; set it done by hand.',
@@ -68,7 +69,7 @@ SHOT_SIZE = (800, 692)
 # The made-up project the screenshots are taken from, published as a repository of its own, and the Docket release
 # its README says to serve it with. The suite fails when that is not VERSION, so the two cannot drift apart.
 SAMPLE = 'https://github.com/Lucidex-Group/docket-sample-lending-library'
-SAMPLE_DOCKET = 'v0.51.0'
+SAMPLE_DOCKET = 'v0.52.0'
 
 
 def cards(rows, cls='gives'):
