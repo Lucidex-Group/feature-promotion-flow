@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.22.0",
+    "date": "2026-12-16",
+    "title": "Docket v0.53.0, and two additions to the flow",
+    "skills": "0.12.1",
+    "docket": "v0.53.0",
+    "summary": "Get Docket offers Docket v0.53.0, whose Reports and Release planning pages answer faster on a large record. The flow says whose word covers a fix that changes only tests in a hotfix, and what the maintainer is told about development with a release list.",
+    "changes": [
+      "With the release list, the maintainer is told whether development was built and linted with every listed feature in it, and whether that passed. It is for the maintainer to know and does not hold stage, since a feature outside the release could be what failed it.",
+      "In a hotfix, which has no release list, the maintainer's word for its pull request into stage covers a fix that changes only tests. Such a fix skips development, as the hotfix does, and reaches it with the hotfix. The flow's skill now lists that kind of fix among what the confirmation of a release list covers, as the release skill did.",
+      "Get Docket offers Docket v0.53.0, and the sample project is served with it. Its pages keep what they have read, so Reports, Release planning and the work table answer faster when opened again. It keeps each build and lint of development in the record, can finish a merge after a conflict was resolved on a branch of its own, and fetches from the Git host less often when no one is looking.",
+      "The known limit on Docket's speed is rewritten: how long Reports, Release planning and a work item's page take on a large record.",
+      "Known limits brought up to date with v0.53.0. One is new: Docket's step that builds stage waits for a passing build and lint of development, which the method does not ask. One is gone, since the owner can change a confirmed release list on the Release planning page until stage is built. What is said of how Docket falls behind the method's changes of December 13 is corrected.",
+      "Docket's guide is the same in v0.53.0 as in v0.52.0. The screenshot of the release list waiting on the owner is retaken; the others stand."
+    ]
+  },
+  {
     "version": "v0.21.0",
     "date": "2026-12-16",
     "title": "A test at fault on stage, and Docket v0.52.0",
