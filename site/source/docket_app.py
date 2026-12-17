@@ -1,7 +1,7 @@
 """The third tab: Docket, the application. What it is, what it does, what it looks like, and how it runs Feature Promotion Flow.
 
 The screenshots are files in site/images/docket/, taken of Docket v0.44.0, the released program, on December 13, 2026,
-whose pages shown here are unchanged in v0.55.0 but for the release list waiting on the owner (waiting-list.jpg),
+whose pages shown here are unchanged in v0.55.1 but for the release list waiting on the owner (waiting-list.jpg),
 taken of v0.53.0 on December 16, 2026, serving a made-up project, a lending library, written for this guide, with a remote of its own. Each page was reached by
 clicking through the app.
 """
@@ -9,7 +9,7 @@ from html import escape as esc
 
 SHOTS = 'images/docket/'
 # The Docket release this tab describes, and where its files are published.
-VERSION = 'v0.55.0'
+VERSION = 'v0.55.1'
 RELEASE = f'https://github.com/Lucidex-Group/feature-promotion-flow/releases/tag/docket-{VERSION}'
 # The Docket release the screenshots were taken of, but for the release list waiting on the owner, taken of v0.53.0.
 # It stays behind VERSION while the other pages shown are unchanged.
@@ -40,12 +40,14 @@ LIMITS = [
     'Where Docket commits the record itself, the project\'s own Git hooks do not run for those commits.',
     'Docket\'s pages are not yet laid out for a phone. At phone width the Work and Loop pages are cut off or scroll sideways, and every page opens with the full sidebar.',
     'The flow\'s skills this build delivers are taken from the development standards of December 8, 2026. They do not have the standards\' changes of December 10, 2026: that a fix on stage after a run of the whole suite that ran to its end and failed only in tests the fix corrects runs only what it reaches, and that a rework of wording alone runs only the tests of that wording. Docket\'s own guide states three of the method\'s testing rules as they stood before the standards of December 8 and 10, 2026. It has the whole suite run on stage again whenever stage changes, a fix merged on top included (the suite\'s entry in its table of the checks, and its section and figure on a failure on stage), and a fix on top run only what it reaches only after a passing run, without the case where the project cannot tell which tests a fix reaches (its step 7). It has QA after a fix check only the feature that was fixed (its step 9), or that and what its fix touched (its figure on a failure on stage), where QA now also checks any scenario whose words changed and any the earlier check failed or found no test for. And it has any rework run all of the feature\'s own tests (its step 2, and the Test entry in its table of the checks), where a rework of wording alone now runs only the tests of that wording. The Feature Promotion Flow tab states the method as it now is.',
-    'Docket v0.55.0 is behind the method\'s changes of December 13, 2026. Its guide and the flow\'s skills it delivers say that no test is run on development. Where Docket brings a feature into development, it builds and lints development if the setup names a quick build or a linter, and otherwise notes that it did not. It runs no tests on development, so a test the feature shares with another unreleased feature is not run there; the agent runs those after it and notes it on each work item. Docket has no way to record a fault of the pair. It records a failure against one work item at a time and sends that feature back for rework; that does not by itself take it off a release list, and nothing ties the pair together. Before promoting, Docket checks the owner\'s word, the suite\'s and QA\'s runs at that commit, the answered observations and the integrity check, and that stage changed since in nothing but record files and the workspace; it then merges stage into main and tags main at once, and does not check afterward that main\'s files are exactly stage\'s. Where the agent promotes by hand, it checks before the tags.',
+    'Docket v0.55.1 is behind the method\'s changes of December 13, 2026. Its guide and the flow\'s skills it delivers say that no test is run on development. Where Docket brings a feature into development, it builds and lints development if the setup names a quick build or a linter, and otherwise notes that it did not. It runs no tests on development, so a test the feature shares with another unreleased feature is not run there; the agent runs those after it and notes it on each work item. Docket has no way to record a fault of the pair. It records a failure against one work item at a time and sends that feature back for rework; that does not by itself take it off a release list, and nothing ties the pair together. Before promoting, Docket checks the owner\'s word, the suite\'s and QA\'s runs at that commit, the answered observations and the integrity check, and that stage changed since in nothing but record files and the workspace; it then merges stage into main and tags main at once, and does not check afterward that main\'s files are exactly stage\'s. Where the agent promotes by hand, it checks before the tags.',
     'Where a project\'s setup names a quick build or a linter, Docket\'s step that builds stage refuses until the latest build and lint of development at a commit holding every listed feature has passed; the list waiting on the owner shows that state but does not refuse. Since December 16, 2026 the method has the maintainer told whether it was done and passed, and does not hold stage for it.',
     'A decision that is accepted and then set back to proposed forgets whom it waits on.',
-    'The loop cannot yet start an agent with Codex, the default tool for three of its steps: reviewing a plan, reviewing the code and the integrity check. Until a project sets those steps to Claude, work waits at them while the loop runs. Docket then warns that the reviewer is the same kind of model as the author, and keeps the setting.',
+    'The loop cannot yet start an agent with Codex, the default tool for three of its steps: reviewing a plan, reviewing the code and the integrity check. Where the codex program is missing or not signed in, the loop does not start at all while a step is set to it; where the loop does start, work waits at those steps. Set the three to Claude before starting the loop: Claude then reads the code there and changes nothing. Docket warns that the reviewer is the same kind of model as the author, and keeps the setting.',
+    'On Claude, the loop starts the agents that work on the code or read it (those that build, resolve a merge conflict, do QA, review a plan, review the code or check integrity) only where the machine gives the sandbox Claude Code runs commands in. macOS has one; Linux needs the programs bubblewrap and socat. Where it is missing, those agents are not started, and the Loop page says why.',
+    'The loop\'s agents that work on the code, such as those that build and do QA, cannot open a network port on their own machine, so they cannot run tests that start a local server. The agent that builds then reports that it cannot go on, and the work waits for the owner with its account.',
     'A judge of the loop cannot be set to the very model of the agent whose work it judges: Docket refuses that, where for a reviewer it only warns.',
-    'A loop started for one release does not move on when that release ships: from then on it starts nothing outside Triage. Stop the loop, and start it again for the next release or for the whole project.',
+    'A loop started for one release does not move on when that release ships. From then on it takes up no other work outside Triage, though it can still bring development level after that release and run the project\'s own steps that follow its promotion. Stop the loop, and start it again for the next release or for the whole project.',
     'While the loop works one release, it does not take a hotfix that cannot wait to stage. Stop the loop first, or take the hotfix through by hand.',
     'Where work on the list of the release the loop works needs other work that is already planned for an earlier release, Docket advises putting that other work on this list, which would take it off the earlier one. Leave it where it is: the earlier release ships first.',
     'Docket\'s guide does not yet describe starting the loop for one release, or switching a step off.',
@@ -53,7 +55,8 @@ LIMITS = [
     'On the Work table\'s shaded rows, the status marks fall under a contrast of 3 to 1. This is worked out from the stylesheet, not measured on the page.',
     'On the Release planning page, the search for work to add also offers work that is on stage; choosing it is refused, and nothing is written.',
     'The explanation of a development-time estimate says "counted by its type" where it names several items.',
-    'Refusals shown on the Release planning page run two sentences together with no full stop between them.',
+    'Refusals shown on the Release planning page run two sentences together with no full stop between them, and a refused change shows its refusal twice, in two wordings.',
+    'Leaving the Release planning page while a change is being saved loses the message saying whether the changes waiting were made. Open the page again to see what the list holds.',
     'Where finished work took under a minute of agent time, a release\'s development time reads "0 minutes to 0 minutes".',
     'A work item\'s page does not show a test run or code review that cannot be read.',
     'Where Git fails to read which branches were merged into the released branch, or how far a branch has gone, Docket can show a work item as not yet released instead of saying it could not tell.',
@@ -76,7 +79,7 @@ SHOT_SIZE = (800, 692)
 # The made-up project the screenshots are taken from, published as a repository of its own, and the Docket release
 # its README says to serve it with. The suite fails when that is not VERSION, so the two cannot drift apart.
 SAMPLE = 'https://github.com/Lucidex-Group/docket-sample-lending-library'
-SAMPLE_DOCKET = 'v0.55.0'
+SAMPLE_DOCKET = 'v0.55.1'
 
 
 def cards(rows, cls='gives'):
