@@ -1,5 +1,20 @@
 [
   {
+    "version": "v0.22.1",
+    "date": "2026-12-17",
+    "title": "Docket v0.54.0, and its speed said more plainly",
+    "skills": "0.12.1",
+    "docket": "v0.54.0",
+    "summary": "Get Docket offers Docket v0.54.0, which sets aside a conflict with the record and says which files conflict. The known limits say more plainly how long its pages take, and what it cannot do in a hotfix.",
+    "changes": [
+      "Get Docket offers Docket v0.54.0, and the sample project is served with it. Where bringing the record into a feature meets a conflict, Docket abandons the merge, leaves the folder as it was, and lists the conflict in Waiting on you with each file that conflicts.",
+      "The known limit on Docket's speed says what sets a page's first answer, one worked out again and one that has not changed apart, and gives times for the Work page and the Loop page, which is the slowest.",
+      "The known limit on a fix that changes only tests now says what happens in a hotfix: Docket's own hotfix step cannot take such a fix onto stage.",
+      "One known limit is new: where Docket's step that rebuilds development meets a conflict with the record, the features from that one on are left out of development.",
+      "Docket's guide and pages are the same in v0.54.0 as in v0.53.0, so the screenshots stand. The skills package is unchanged."
+    ]
+  },
+  {
     "version": "v0.22.0",
     "date": "2026-12-16",
     "title": "Docket v0.53.0, and two additions to the flow",
