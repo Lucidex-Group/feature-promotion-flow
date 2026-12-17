@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.22.2",
+    "date": "2026-12-17",
+    "title": "Docket v0.55.0, whose loop can work one release",
+    "skills": "0.12.1",
+    "docket": "v0.55.0",
+    "summary": "Get Docket offers Docket v0.55.0, whose loop can work one planned release's list alone, and any step of which can be switched off. The known limits say what to do where a hotfix needs a fix that changes only tests.",
+    "changes": [
+      "Get Docket offers Docket v0.55.0, and the sample project is served with it. When the owner starts the loop, it can be given one planned release to work: it then works that release's list alone, while Triage still takes in everything that comes in. Any step of the loop can be switched off.",
+      "A reviewer in the loop can be set to the same kind of model as the author it reviews. Docket warns that another kind is advised, and keeps the setting, where it used to refuse it.",
+      "The known limit on Docket's speed gives newer and fuller times, measured at v0.54.0, for six of its pages.",
+      "The known limit on a fix that changes only tests now says how to ship a hotfix that needs one: with the loop stopped, by hand, by the flow's own steps.",
+      "Known limits brought up to date with v0.55.0. Five are new: four on the loop's new choices, and one on what Docket's guide does not yet describe. The one on Codex now names all three steps of the loop it holds. One is gone: on the Release planning page, a change made while an earlier one is being saved is no longer lost.",
+      "Docket's guide is the same in v0.55.0 as in v0.54.0, and so is what each screenshot shows, so the screenshots stand. The skills package is unchanged."
+    ]
+  },
+  {
     "version": "v0.22.1",
     "date": "2026-12-17",
     "title": "Docket v0.54.0, and its speed said more plainly",
