@@ -1,5 +1,20 @@
 [
   {
+    "version": "v0.22.3",
+    "date": "2026-12-17",
+    "title": "Docket v0.55.1, whose reviewers on Claude can read the code",
+    "skills": "0.12.1",
+    "docket": "v0.55.1",
+    "summary": "Get Docket offers Docket v0.55.1. The guide advises setting three of the loop's steps to Claude while the loop cannot start Codex; in v0.55.0 a reviewer on Claude could not read the code, and now it can.",
+    "changes": [
+      "Get Docket offers Docket v0.55.1, and the sample project is served with it. In the loop, an agent on Claude that reviews a plan, reviews the code or checks integrity can now read files, search them and run Git. It can change nothing there and has no network. In v0.55.0 it could read none of the code, so anyone who runs the loop on v0.55.0 with those steps set to Claude should move to v0.55.1.",
+      "Three known limits are new: the sandbox those agents and the one that builds need, and what Linux needs for it; tests that start a local server, which the agent that builds cannot run; and the message lost on leaving the Release planning page while a change is being saved.",
+      "Three known limits are corrected. The loop does not start at all where a step is set to Codex and the codex program is missing or not signed in. A loop whose release has shipped can still finish that release's last steps. A refused change on the Release planning page shows its refusal twice.",
+      "The entry for v0.22.2 now says rightly what its five new limits were on.",
+      "Docket's guide and pages are the same in v0.55.1 as in v0.55.0, so the screenshots stand. The skills package is unchanged."
+    ]
+  },
+  {
     "version": "v0.22.2",
     "date": "2026-12-17",
     "title": "Docket v0.55.0, whose loop can work one release",
@@ -11,7 +26,7 @@
       "A reviewer in the loop can be set to the same kind of model as the author it reviews. Docket warns that another kind is advised, and keeps the setting, where it used to refuse it.",
       "The known limit on Docket's speed gives newer and fuller times, measured at v0.54.0, for six of its pages.",
       "The known limit on a fix that changes only tests now says how to ship a hotfix that needs one: with the loop stopped, by hand, by the flow's own steps.",
-      "Known limits brought up to date with v0.55.0. Five are new: four on the loop's new choices, and one on what Docket's guide does not yet describe. The one on Codex now names all three steps of the loop it holds. One is gone: on the Release planning page, a change made while an earlier one is being saved is no longer lost.",
+      "Known limits brought up to date with v0.55.0. Five are new: three on starting the loop for one release, one on which models can judge, and one on what Docket's guide does not yet describe. The one on Codex now names all three steps of the loop it holds. One is gone: on the Release planning page, a change made while an earlier one is being saved is no longer lost.",
       "Docket's guide is the same in v0.55.0 as in v0.54.0, and so is what each screenshot shows, so the screenshots stand. The skills package is unchanged."
     ]
   },
