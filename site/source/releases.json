@@ -8,7 +8,7 @@
     "summary": "Get Docket offers Docket v0.55.1. The guide advises setting three of the loop's steps to Claude while the loop cannot start Codex; in v0.55.0 a reviewer on Claude could not read the code, and now it can.",
     "changes": [
       "Get Docket offers Docket v0.55.1, and the sample project is served with it. In the loop, an agent on Claude that reviews a plan, reviews the code or checks integrity can now read files, search them and run Git. It can change nothing there and has no network. In v0.55.0 it could read none of the code, so anyone who runs the loop on v0.55.0 with those steps set to Claude should move to v0.55.1.",
-      "Three known limits are new: the sandbox those agents and the one that builds need, and what Linux needs for it; tests that start a local server, which the agent that builds cannot run; and the message lost on leaving the Release planning page while a change is being saved.",
+      "Three known limits are new: the sandbox that the loop's agents on Claude need to work on the code or read it, and what Linux needs for it; tests that start a local server, which the loop's agents cannot run; and the message lost on leaving the Release planning page while a change is being saved.",
       "Three known limits are corrected. The loop does not start at all where a step is set to Codex and the codex program is missing or not signed in. A loop whose release has shipped can still finish that release's last steps. A refused change on the Release planning page shows its refusal twice.",
       "The entry for v0.22.2 now says rightly what its five new limits were on.",
       "Docket's guide and pages are the same in v0.55.1 as in v0.55.0, so the screenshots stand. The skills package is unchanged."
