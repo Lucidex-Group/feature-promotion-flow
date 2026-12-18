@@ -1,5 +1,17 @@
 [
   {
+    "version": "v0.22.4",
+    "date": "2026-12-18",
+    "title": "The limit on tests that start a local server, narrowed to macOS",
+    "skills": "0.12.1",
+    "docket": "v0.55.1",
+    "summary": "One known limit of Docket v0.55.1 is corrected. The loop's agents cannot run tests that start a local server on macOS; the guide said so of every system.",
+    "changes": [
+      "The known limit on tests that start a local server now says it holds on macOS. There the loop's agents that work on the code cannot open a network port on their own machine, so the agent that builds reports that it cannot go on, and the work waits for the owner. On Linux the sandbox does not stop a test from starting a server and reaching it within the same command; this has not been tried there.",
+      "Get Docket still offers Docket v0.55.1. The screenshots and the skills package are unchanged."
+    ]
+  },
+  {
     "version": "v0.22.3",
     "date": "2026-12-17",
     "title": "Docket v0.55.1, whose reviewers on Claude can read the code",
