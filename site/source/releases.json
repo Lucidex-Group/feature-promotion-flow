@@ -1,5 +1,20 @@
 [
   {
+    "version": "v0.23.0",
+    "date": "2026-12-21",
+    "title": "Docket v0.58.0, with the loop rebuilt as steps in eleven stages",
+    "skills": "0.12.1",
+    "docket": "v0.58.0",
+    "summary": "Get Docket offers Docket v0.58.0. Since v0.55.1 Docket's loop has been rebuilt, so the Docket tab's account of the loop, its screenshots and its known limits are rewritten.",
+    "changes": [
+      "Get Docket offers Docket v0.58.0, and the sample project is served with it. No v0.56.0 or v0.57.0 is offered: v0.57.0 was not released, and v0.58.0 followed v0.56.0 by a day. A new paragraph says what happens the first time this Docket serves a project: it makes the loop's database in the project's Git folder, brings across what an earlier loop recorded, and starts stopped.",
+      "The loop is now a catalog of steps in eleven stages, from Intake to Owner. Each step is either Docket's own code, switched on or off, or a judgment set to a fresh agent or to a person. The cards on what Docket does say so: every wait on a person is a step of its own, tests are written first and locked, the flow's fixed steps are run by the loop and no longer offered as buttons, and what waits on you is at the top of the Loop page. A new card says who has a request and how one is declined.",
+      "The section on the Loop page is new, with three screenshots: the loop as a whole with its ring of stages, one stage with its steps, and one step opened. The screenshots of the release list waiting on the owner, of the old loop's path and of the fixed steps are removed, because Docket no longer has those panels. The Setup page has a second screenshot, of the facts the loop's steps read. Every screenshot is retaken from v0.58.0.",
+      "The known limits are brought up to the new loop. New among them: the loop does not start until the project's setup declares five facts; its state is kept on the machine and in the folder that serves the project; an item a step cannot check is put to the owner in Waiting on you, which no longer lists record files that are not committed or pushed; and three faults seen running it, such as research work sent to the test writer.",
+      "Docket's own guide no longer has its part on reading the Loop page, so the second tab's copy of it has seven parts and its sources, and the Docket tab no longer shows that key. Docket's guide now says a release is reported to Docket with report_release. The skills package is unchanged."
+    ]
+  },
+  {
     "version": "v0.22.4",
     "date": "2026-12-18",
     "title": "The limit on tests that start a local server, narrowed to macOS",
