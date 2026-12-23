@@ -52,7 +52,7 @@ def link_tip(fc, fid, tc, tid, dash):
     if fc == 'main' and tc in ('feat', 'hot'):
         return f'{tid} is cut from main as it is on GitHub, and named for {"the fault it fixes" if tc == "hot" else "its work"}.', CUT.format(kind=kind)
     if fc == 'stage' and tc == 'main':
-        return ('stage is promoted to main by pull request, on the maintainer\'s word, by the agent that assembled stage. main\'s files are then checked to be exactly stage\'s, before the tags.',
+        return ('stage is promoted to main by pull request, on the word to promote, by the agent that assembled stage. main\'s files are then checked to be exactly stage\'s, before the tags.',
                 'gh pr create --base main --head stage --title "Merge branch \'stage\' into main"\n'
                 'gh pr merge <number> --merge --subject "Merge branch \'stage\' into main" --body "Pull-request: <the pull request\'s URL>"')
     if tc == 'main':
@@ -99,7 +99,7 @@ READY = 'The work is readied: what is to be built is written down, with a story 
 SUITE_SAY = 'The suite\'s run: the project\'s whole suite is run on stage, once, by the agent assembling the release. It is mechanical, and each command and its result is noted. It is run again in full only when stage is rebuilt, or where the project cannot tell which tests a fix reaches; otherwise a fix merged on top of the suite\'s run, where that run passed, or ran to its end and failed only in tests the fix is meant to correct, runs only what it reaches, every test that failed in that run among them.'
 SUITE_TIP = 'The suite\'s run: the project\'s whole suite, run once on the named commit of stage, taken from GitHub without a local branch. Each command and its result is noted.'
 QA_SAY = 'QA: a fresh agent that has built nothing in the project reads each scenario the release names against the tests that name it, checks by hand what they do not check, and gives a result for each. It starts from the suite\'s results and does not run the suite. It reports to the agent that started it, and fixes nothing and pushes nothing.'
-ACCEPT_SAY = 'QA\'s report is put in front of the maintainer, whose word to promote is acceptance. On that word, the agent that assembled stage promotes it to main by pull request and tags the release twice: a name of version, pull request and date for people, and the bare version for tools.'
+ACCEPT_SAY = 'QA\'s report is put in front of the maintainer, or the agent the maintainer has set that point to, whose word to promote is acceptance. On that word, the agent that assembled stage promotes it to main by pull request and tags the release twice: a name of version, pull request and date for people, and the bare version for tools.'
 JOIN = 'development is rebuilt, on the word to promote: reset to main, which now holds the release. By then most of what it held is released, so the reset costs little, and a development left running for many releases gathers merges GitHub reads as conflicts Git does not have.'
 AGAIN = 'Each feature still in progress that was on development is merged into it again, from its own branch by pull request, without being tested or code reviewed again.'
 STAY = 'stage stays as it is: it already holds what main holds.'
@@ -688,7 +688,7 @@ STEPS = [
     ('stage', 'On the release list', 'An agent recommends the release list and the maintainer confirms it, before the work where possible. Each time a feature on it lands, the list is checked against the bar for stage.', 'word'),
     ('stage', 'Built on stage', 'Once every feature on the list meets the bar and the list is confirmed, one pull request into stage for each, in the order they first went into development. No candidate is built first.', ''),
     ('stage', 'Run and checked', 'The whole suite is run on stage, once, and reports its regression count. Then QA: a fresh agent that has built nothing in the project reads each scenario against its tests and checks by hand what they miss.', ''),
-    ('main', 'Promoted', 'QA\'s report is put in front of the maintainer. On the maintainer\'s word stage is promoted to main, main\'s files are checked to be exactly stage\'s, it is tagged, and development is rebuilt from main.', 'word'),
+    ('main', 'Promoted', 'QA\'s report is put in front of the maintainer, or the agent the maintainer has set that point to. On the word to promote stage is promoted to main, main\'s files are checked to be exactly stage\'s, it is tagged, and development is rebuilt from main.', 'word'),
 ]
 
 
