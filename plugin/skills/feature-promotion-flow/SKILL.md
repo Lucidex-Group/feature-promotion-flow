@@ -68,7 +68,7 @@ Until a project's first release nothing is released, so nothing has to be chosen
 - **For work the user has said to work,** push the feature branch, open its pull request into `development` and merge it.
 - **Everything else on a Git host waits for the maintainer's word:** pull requests into `stage` and `main`, resets, tags and settings. The maintainer's confirmation of the release list covers its pull requests into `stage`, each reset and rebuild of `stage` until it can be merged, and a fix that changes only tests (step 9 in the `fpf-release` skill); for a hotfix, the maintainer's word for its pull request into `stage` covers such a fix. Promotion waits for its own word.
 - Clear a shared branch with `git push --force-with-lease`, never a plain force.
-- **A point that waits on the maintainer's or the product owner's word may be switched off for a project,** by the maintainer, in the project's settings. Each is on unless the maintainer has switched it off. Switched off, it is passed by the rule or the judge's question the project records for it, and every passing is recorded with what decided it. Two refuse when switched off and never accept: a risk is fixed, never accepted, and a feature below the bar never reaches `stage`. The points and their off rules are in [reference/points-that-wait.md](reference/points-that-wait.md).
+- **A point that waits on the maintainer's or the product owner's word is a step set to a person or to an agent,** by the maintainer, in the project's settings. Each is set to the person the method names unless the maintainer has set it to an agent. Set to an agent, the agent decides, and its decision is recorded as the agent's, never as the person's. Three are never set to an agent: opening the first release, accepting a risk (a risk is fixed, unless the maintainer accepts it), and putting a feature below the bar on the list. The points, and what an agent set to each goes by, are in [reference/points-that-wait.md](reference/points-that-wait.md).
 
 ## Two standards
 
@@ -107,13 +107,13 @@ Each word means one thing. "Review" on its own is not used: say plan review or c
 
 | Word | What it is | When | Who does it |
 | --- | --- | --- | --- |
-| Plan | The files, the changes, their order, the risks and how the result will be verified. | Before building, where a wrong call would be costly after it is merged. | The agent that will build. Nothing is built until the user approves, or, where the maintainer has switched that point off, until the plan reviewer accepts. |
+| Plan | The files, the changes, their order, the risks and how the result will be verified. | Before building, where a wrong call would be costly after it is merged. | The agent that will build. Nothing is built until the user approves, or, where the maintainer has set that point to an agent, until that agent approves. |
 | Plan review | A reading of the plan against the code. | When a plan needs further input or a second opinion. | A second agent, or a person, that did not write the plan. |
 | Test | The feature's own tests, those that name its scenarios, run in the feature's own folder. | All of them when its code is ready for review, and again when a rework changes its code; a rework that changes only wording runs only the tests that check that wording; while the code is being written, only those of the scenarios a change touches. | The agent that built it. |
 | Code review | A reading of the feature's own code and tests. | On the feature's branch, before it is first merged into `development`, and for a hotfix. Elsewhere, when the work needs a second opinion. | An agent that did not write the code, of a different kind of model wherever one is available. |
 | The suite's run | The project's whole suite, run on `stage`, reported with its regression count. | Once the release list is merged into `stage`, and again only when `stage` is rebuilt; after a fix, only what the fix reaches, or the whole suite where the project cannot tell which tests it reaches. | The agent assembling the release. |
 | QA | The independent check of `stage`: each scenario the release names read against the tests that name it, and checked by hand where they fall short, with a result for each. | After the suite has passed on `stage`, before promotion. | A fresh agent that has built nothing in the project. |
-| Acceptance | The maintainer's word to promote `stage` to `main`. | After QA. | The maintainer, or, where the maintainer has switched that point off, its rule in [reference/points-that-wait.md](reference/points-that-wait.md). |
+| Acceptance | The maintainer's word to promote `stage` to `main`. | After QA. | The maintainer, or, where the maintainer has set that point to an agent, that agent, by what [reference/points-that-wait.md](reference/points-that-wait.md) gives for it. |
 
 ## When something fails
 
@@ -177,4 +177,4 @@ The Git features the method uses, with what each does, are in [reference/git-fea
 
 Every step is plain Git.
 
-Drawn from Lucidex Group's development standards, as they stood on December 16, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 22, 2026.
