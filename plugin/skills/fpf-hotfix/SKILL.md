@@ -38,4 +38,4 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
    Only if that check succeeds, tag the release. If it fails, make no tag, and tell the maintainer what differs.
 10. **`main` goes into `development` by pull request,** as the end of that step. That pull request is how `development` gets the fix; the features on it stay where they are, and a conflict with one of them shows in that pull request and is yours to resolve.
 
-Drawn from Lucidex Group's development standards, as they stood on December 22, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 23, 2026.
