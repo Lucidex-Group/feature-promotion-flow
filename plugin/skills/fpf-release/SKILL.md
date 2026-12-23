@@ -12,7 +12,7 @@ The method these steps belong to is in the `feature-promotion-flow` skill; load 
 - Each feature's own tests and code review were done once, at the feature (the `fpf-build-to-development` skill). The release does not repeat them. It runs the whole suite once on what will ship, and has a fresh agent say what each scenario of the release has behind it.
 - What is verified on `stage` is what ships; being merged into `development` proves nothing about the release.
 - A `stage` with a known failure is never left standing or offered for promotion. Nothing is changed on `stage` itself.
-- Promotion to `main` is on the maintainer's word only.
+- Promotion to `main` is on the word to promote, given at its own point and covered by no earlier word. Here, as in the steps below, the maintainer's word at a point the maintainer has set to an agent is that agent's word ("Who may do what without asking" in the `feature-promotion-flow` skill); opening the first release, accepting a risk and putting a feature below the bar on the list are the maintainer's alone.
 
 ## The steps
 
@@ -132,4 +132,4 @@ Do this:
 Fix nothing, commit nothing and push nothing. Do not write in any message file the project's agents share. Report to the agent that started you: the commit checked, the result for each scenario, what you checked by hand, and what you could not do.
 ```
 
-Drawn from Lucidex Group's development standards, as they stood on December 22, 2026.
+Drawn from Lucidex Group's development standards, as they stood on December 23, 2026.

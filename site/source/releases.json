@@ -1,5 +1,17 @@
 [
   {
+    "version": "v0.24.1",
+    "date": "2026-12-23",
+    "title": "Promotion is on the word to promote, which may be an agent's",
+    "skills": "0.13.1",
+    "docket": "v0.59.1",
+    "summary": "A correction to the method after v0.24.0. The release skill and the table of steps still named only the maintainer at acceptance and promotion, though the word to promote is a point the maintainer may set to an agent.",
+    "changes": [
+      "The release skill no longer says promotion is on the maintainer's word only. It says promotion is on the word to promote, given at its own point and covered by no earlier word, and that throughout the skill the maintainer's word at a point set to an agent is that agent's word. Opening the first release, accepting a risk and putting a feature below the bar on the list stay the maintainer's alone.",
+      "In the table of steps, in the main skill and in the guide, acceptance is given by the maintainer or the agent the maintainer has set that point to, and promotion starts on the word to promote. The skills are now version 0.13.1."
+    ]
+  },
+  {
     "version": "v0.24.0",
     "date": "2026-12-23",
     "title": "Docket v0.59.1, and points that wait on a person as steps set to a person or an agent",
