@@ -1,7 +1,8 @@
 """The second tab: Feature Promotion Flow as a project on Docket runs it, built from Docket's own guide.
 
 Docket carries its guide, and a running Docket gives it at GET /api/guide. A copy taken from the released program is
-pinned for each Docket release this site describes, in docket-guide/<version>.json, and this module lays it out as the
+pinned for the one Docket release this site describes, in docket-guide/<version>.json (a new copy replaces it, and
+earlier ones are in this repository's version tags), and this module lays it out as the
 public guide's other tabs are laid out. The words, figures and tables are Docket's, under CC BY 4.0. What is the public
 site's alone is here: the card that points to the Docket tab, the repository line, and the footer.
 
