@@ -1,5 +1,20 @@
 [
   {
+    "version": "v0.24.3",
+    "date": "2026-12-26",
+    "title": "Docket v0.59.3, whose loop is a flow chart",
+    "skills": "0.13.1",
+    "docket": "v0.59.3",
+    "summary": "Get Docket offers Docket v0.59.3: a new Loop page, one look for every page, a search by meaning, a report on each release, what the loop spends, and many repairs to the loop. Upgrading is one way for the loop's saved state.",
+    "changes": [
+      "Get Docket offers Docket v0.59.3, and the sample project is served with it. Every screenshot is retaken from it. The pages have a new look, and the Loop page is now a flow chart, so its pictures and their captions are new.",
+      "Before you upgrade: Docket v0.59.3 brings the loop's saved state to a new form that an older Docket cannot open. The known limits say what to copy first, and that the first start uses several processor cores for a while, once.",
+      "Two cards are new: how the loop reviews a plan once and a fix again, and what the loop spends, with a ceiling the owner can set. Others say what is new: a search by meaning, a report on each release, the time agents worked apart from the time work was open, that every failed test run is explained and judged before anything is changed, and that an agent's ruling cannot carry work past an approval kept for a person.",
+      "The known limits are brought up to it. A step that only reads can now run with Codex, and the limit says how little that is proven. The advice to keep the ruling on stuck work and the word to promote with a person for now is gone, because Docket corrected its causes. New are the one-way upgrade, a failed run that is counted twice, and what the ceiling on cost covers and does not count.",
+      "The second tab, copied from Docket's own guide, says where a release's figures are kept. Three points in the note on v0.24.2 and the cards are worded more exactly. The skills package is unchanged."
+    ]
+  },
+  {
     "version": "v0.24.2",
     "date": "2026-12-25",
     "title": "Docket v0.59.2, whose loop carries out your answers while it is stopped",
@@ -7,9 +22,9 @@
     "docket": "v0.59.2",
     "summary": "Get Docket offers Docket v0.59.2, which corrects seven faults in the loop, most of them met when running it one step at a time. The Docket tab's cards and known limits are brought up to it.",
     "changes": [
-      "Get Docket offers Docket v0.59.2, and the sample project is served with it. Every screenshot is retaken from it; the pages shown look as they did.",
-      "The cards on the loop say what changed. The owner's answer is carried out whether the loop is running or stopped. The number beside the Loop page matches its list, which now holds a question from a step run by itself for work outside the selected releases, marked so. A release that has shipped, or was taken off the plan, leaves the loop's selection by itself. An agent is held to its limit of minutes while Docket is stopped, and what it started is ended with its run. The agents that write and review plans read the project's code. When work is refined, a scenario with a table of example values is accepted.",
-      "Three known limits on running one step by itself are gone, because Docket corrected them. Four are new: which questions are left out while only selected releases are worked; that earlier answers are carried out by themselves when this Docket first serves a project; that a file made after a planning agent starts is not blocked from it; and that a program an agent started and that cut itself off is not ended. Others are reworded: the Loop page is slower than in v0.59.1; one more reason to keep the ruling on stuck work with a person; and the skills Docket delivers do not yet say that the word to promote may be an agent's.",
+      "Get Docket offers Docket v0.59.2, and the sample project is served with it. Every screenshot is retaken from it; the pages shown look as they did. That Docket also accepts, when work is refined, a scenario with a table of example values.",
+      "The cards on the loop say what changed. The owner's answer is carried out whether the loop is running or stopped. The number beside the Loop page matches its list, which now holds a question from a step run by itself for work outside the selected releases, marked so. A release that has shipped, or was taken off the plan, leaves the loop's selection by itself. An agent is held to its limit of minutes while Docket is stopped, and what it started is ended with its run. The agents that write and review plans read the project's code.",
+      "Three known limits on running one step by itself are gone, because Docket corrected them. Four are new: which questions are left out while only selected releases are worked; that earlier answers are carried out by themselves when this Docket first serves a project; that a file made after a planning agent starts is not blocked from it; and that a program an agent started and that cut itself off is not ended. Others are reworded: the Loop page is slower than in v0.59.1; one more reason to keep the ruling on stuck work with a person; and the flow's release and hotfix skills Docket delivers do not yet say that the word to promote may be an agent's.",
       "The second tab's section on running one step of the loop by itself, copied from Docket's own guide, says how a step ends, when a person is asked, and what happens to an agent's run. The skills package is unchanged."
     ]
   },
