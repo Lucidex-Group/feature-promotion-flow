@@ -63,6 +63,7 @@ IDS = {
     'the-other-mistakes-in-pairs': 'mistakes',
     'who-may-do-what-without-asking': 'who',
     'running-one-step-of-the-loop-by-itself': 'one-step',
+    'working-one-loop-from-several-machines': 'several-machines',
 }
 # Links inside Docket's app, and where each leads in this tab.
 LINKS = {
