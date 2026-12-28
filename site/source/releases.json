@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.25.0",
+    "date": "2026-12-28",
+    "title": "Docket v0.59.5, with every page redrawn",
+    "skills": "0.13.1",
+    "docket": "v0.59.5",
+    "summary": "Get Docket offers Docket v0.59.5, whose pages are all redrawn: one frame, lists that open in place, a release plan changed by dragging, and the code a work item changed shown file by file. The Docket tab describes the new pages, with every screenshot retaken.",
+    "changes": [
+      "Get Docket offers Docket v0.59.5, and the sample project is served with it. Every page of Docket has a new look, and the Docket tab's description of each page is written again to match.",
+      "Every screenshot is retaken. Two are new: the code a work item changed, and the Reports page. The two pictures of a work item are now one, with the scenarios and their results in it.",
+      "A card is new: Docket shows the code a work item changed, each file in full with its changes marked, or before and after side by side.",
+      "What the loop has spent is now read in Reports, and the ceiling on its cost is set in the loop's settings. The guide says so.",
+      "The known limits are brought up to it. Gone are four: three about the Release planning page's New release button, its search and its refusals, and the Setup page's wrong words on sharing. New are six, such as a branch's card that can show a check of an earlier commit, and what to reload after an upgrade.",
+      "The second tab, copied from Docket's own guide, and the skills package are unchanged."
+    ]
+  },
+  {
     "version": "v0.24.4",
     "date": "2026-12-27",
     "title": "Docket v0.59.4, whose loop several computers can share",
