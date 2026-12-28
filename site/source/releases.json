@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.24.4",
+    "date": "2026-12-27",
+    "title": "Docket v0.59.4, whose loop several computers can share",
+    "skills": "0.13.1",
+    "docket": "v0.59.4",
+    "summary": "Get Docket offers Docket v0.59.4: several computers can work one loop, the Loop page shows where each branch stands, an idle loop uses little of the computer, and a feature's tests run in any language. Turning sharing on cannot be undone, and upgrading is one way for the loop's saved state.",
+    "changes": [
+      "Get Docket offers Docket v0.59.4, and the sample project is served with it. Every screenshot is retaken from it. One is new: the top of the Loop page, where development, stage, main and the record each have a card.",
+      "A card is new: several computers can work one loop, each on different work. The known limits say what to know before turning that on: it cannot be turned off again, what it sends stays in the project's Git history, and an older Docket cannot open the project afterwards.",
+      "Before you upgrade: Docket v0.59.4 brings the loop's saved state to a new form that an older Docket cannot open. The known limits say what to stop and copy first.",
+      "The known limits are brought up to it. Gone are a failed run that was counted twice, an ambiguous Cucumber step that counted as passing, the word \"tickets\" on the Loop page, and the flow's skills being behind the method: the ones Docket delivers are now as of December 26, 2026. New are the limits of sharing, that what a failed test prints goes into the record unchecked for secrets, a test command that is stopped after 30 minutes, and how a scenario tied only by a comment is left out of a run by tags.",
+      "Five points are worded more exactly: which programs the loop starts agents with, what its agents may write, the answers that lead on from one step, how often a plan is reviewed, and why the numbers on the Work page's tabs do not add up to its total.",
+      "The second tab, copied from Docket's own guide, has a new section on working one loop from several machines, and says that the tests a feature shares with another are run on development. The skills package is unchanged."
+    ]
+  },
+  {
     "version": "v0.24.3",
     "date": "2026-12-26",
     "title": "Docket v0.59.3, whose loop is a flow chart",
