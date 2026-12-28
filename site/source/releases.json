@@ -11,7 +11,7 @@
       "Every screenshot is retaken. Two are new: the code a work item changed, and the Reports page. The two pictures of a work item are now one, with the scenarios and their results in it.",
       "A card is new: Docket shows the code a work item changed, each file in full with its changes marked, or before and after side by side.",
       "What the loop has spent is now read in Reports, and the ceiling on its cost is set in the loop's settings. The guide says so.",
-      "The known limits are brought up to it. Gone are six about the Release planning page's buttons, search and messages, the contrast of status marks, and the Setup page's wrong words on sharing. New are five about the pages, such as a branch's card that can show a check of an earlier commit.",
+      "The known limits are brought up to it. Gone are four: three about the Release planning page's New release button, its search and its refusals, and the Setup page's wrong words on sharing. New are six, such as a branch's card that can show a check of an earlier commit, and what to reload after an upgrade.",
       "The second tab, copied from Docket's own guide, and the skills package are unchanged."
     ]
   },
