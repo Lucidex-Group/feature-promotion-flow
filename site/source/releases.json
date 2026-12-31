@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.26.0",
+    "date": "2026-12-31",
+    "title": "Docket v0.59.7, which finds what a project already has",
+    "skills": "0.13.1",
+    "docket": "v0.59.7",
+    "summary": "Get Docket offers Docket v0.59.7. Agents can search a project's code for a function it already has, and its decisions by what they are about. The loop checks each build for functions close to existing ones, and a judge rules on what a plan assumes before the plan is reviewed.",
+    "changes": [
+      "Get Docket offers Docket v0.59.7, and the sample project is served with it. It takes in v0.59.6 too, which this guide did not offer.",
+      "The second tab, copied from Docket's own guide, has a new section: Searching the project's code.",
+      "Three cards are new on the Docket tab: finding code the project already has, keeping the loop from writing the same function twice, and what the loop's story writer is given to start from. The card on plans now tells of the judge, and the card on searching says that decisions are found by meaning too.",
+      "The known limits are brought up to it. Nine are new, on the two searches and the loop's agents. The loop's saved state changes form again, so upgrading from v0.59.5 or earlier is one way for the loop.",
+      "Every screenshot is retaken from Docket v0.59.7. The Refinement stage of the loop now has 18 steps.",
+      "The skills package is unchanged."
+    ]
+  },
+  {
     "version": "v0.25.0",
     "date": "2026-12-28",
     "title": "Docket v0.59.5, with every page redrawn",
